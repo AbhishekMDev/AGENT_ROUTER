@@ -1,0 +1,31 @@
+[pr_reviewer]
+# Enable/disable features
+enable_review=true
+enable_suggestions=true
+enable_security_review=true
+enable_code_quality_review=true
+enable_performance_review=true
+
+# Review behavior
+require_score_review=false
+focus_review_on_changed_files=true
+ignore_generated_code=true
+
+# Output format
+output_format=markdown
+show_summary=true
+show_detailed_feedback=true
+
+# Custom instructions
+review_instructions="Focus on security vulnerabilities, code quality, and best practices for Node.js/Express applications"
+
+[pr_description]
+enable_auto_description=true
+enable_ticket_linking=true
+
+[pr_questions]
+enable_auto_answer=true
+
+[pr_code_suggestions]
+enable_auto_improve=true
+suggestion_limit=10
