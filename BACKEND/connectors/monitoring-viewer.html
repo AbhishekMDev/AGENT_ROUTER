@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Router - Monitoring Dashboard</title>
+    <link rel="stylesheet" href="icons.css">
+    <link rel="stylesheet" href="monitoring-icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .monitoring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .monitoring-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .monitoring-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .monitoring-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .monitoring-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: white;
+            font-size: 20px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .monitoring-info h3 {
+            color: #333;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .monitoring-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .monitoring-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .monitoring-features li {
+            padding: 8px 0;
+            color: #555;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .monitoring-features li::before {
+            content: "✓";
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .monitoring-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .primary-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .secondary-btn {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .secondary-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .success-btn {
+            background: #4caf50;
+            color: white;
+        }
+
+        .success-btn:hover {
+            background: #45a049;
+        }
+
+        .warning-btn {
+            background: #ff9800;
+            color: white;
+        }
+
+        .warning-btn:hover {
+            background: #fb8c00;
+        }
+
+        .error-btn {
+            background: #f44336;
+            color: white;
+        }
+
+        .error-btn:hover {
+            background: #da190b;
+        }
+
+        .stats-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .live-demo {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .demo-section {
+            margin-bottom: 30px;
+        }
+
+        .demo-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .yaml-block {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .badge-success {
+            background: #e8f5e8;
+            color: #4caf50;
+        }
+
+        .badge-warning {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .badge-error {
+            background: #ffebee;
+            color: #f44336;
+        }
+
+        .badge-info {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .alert-success {
+            background: #e8f5e8;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            color: #f57c00;
+            border-left: 4px solid #ff9800;
+        }
+
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #f44336;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #2196f3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 AI Agent Router Monitoring</h1>
+            <p>Comprehensive logging, error tracking, and agent termination monitoring with YAML reports</p>
+        </div>
+
+        <div class="stats-section">
+            <h2 style="color: #333; margin-bottom: 20px;">📊 Monitoring Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">61+</div>
+                    <div class="stat-label">Total Connectors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2</div>
+                    <div class="stat-label">Monitoring Tools</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Log Entries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Agent Tracking</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="monitoring-grid">
+            <div class="monitoring-card">
+                <div class="monitoring-header">
+                    <div class="monitoring-icon icon-logger"></div>
+                    <div class="monitoring-info">
+                        <h3>Logger Connector</h3>
+                        <span class="badge badge-success">File-Based</span>
+                        <span class="badge badge-info">YAML Reports</span>
+                    </div>
+                </div>
+                <div class="monitoring-description">
+                    Comprehensive logging system with file management, metrics collection, and YAML report generation for agent termination tracking.
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #333; font-size: 14px; margin-bottom: 10px;">📋 Step-by-Step Setup</h4>
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-size: 12px;">
+                        <div style="margin-bottom: 8px;"><strong>Step 1:</strong> Initialize Logger with log file path</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 2:</strong> Configure log level and rotation settings</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 3:</strong> Use logMessage() for standard logging</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 4:</strong> Use logError() for error tracking</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 5:</strong> Generate YAML reports with generateReport()</div>
+                        <div><strong>Step 6:</strong> Manage logs with clearLogs() and rotateLogs()</div>
+                    </div>
+                </div>
+
+                <ul class="monitoring-features">
+                    <li>File-based logging with automatic rotation</li>
+                    <li>Metrics collection and performance analysis</li>
+                    <li>YAML termination reports generation</li>
+                    <li>Log cleanup and management</li>
+                    <li>Real-time performance monitoring</li>
+                    <li>Agent termination tracking</li>
+                </ul>
+                <div class="monitoring-actions">
+                    <button class="action-btn primary-btn" onclick="showLoggerDemo()">View Demo</button>
+                    <button class="action-btn secondary-btn" onclick="viewCode('logger')">View Code</button>
+                    <button class="action-btn success-btn" onclick="showLoggerSteps()">Setup Guide</button>
+                </div>
+            </div>
+
+            <div class="monitoring-card">
+                <div class="monitoring-header">
+                    <div class="monitoring-icon icon-sentry"></div>
+                    <div class="monitoring-info">
+                        <h3>Sentry Connector</h3>
+                        <span class="badge badge-error">Error Tracking</span>
+                        <span class="badge badge-warning">Production</span>
+                    </div>
+                </div>
+                <div class="monitoring-description">
+                    Production-grade error tracking and performance monitoring with Sentry integration for real-time issue detection and alerting.
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #333; font-size: 14px; margin-bottom: 10px;">📋 Step-by-Step Setup</h4>
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-size: 12px;">
+                        <div style="margin-bottom: 8px;"><strong>Step 1:</strong> Get Sentry DSN and authentication token</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 2:</strong> Configure organization and project details</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 3:</strong> Initialize Sentry connector with config</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 4:</strong> Use captureError() for error reporting</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 5:</strong> Use captureException() for exceptions</div>
+                        <div><strong>Step 6:</strong> Monitor issues and events via API</div>
+                    </div>
+                </div>
+
+                <ul class="monitoring-features">
+                    <li>Error and exception tracking with stack traces</li>
+                    <li>Performance monitoring and metrics</li>
+                    <li>Issue management and resolution tracking</li>
+                    <li>Real-time alerts and notifications</li>
+                    <li>Production environment support</li>
+                    <li>Agent termination error reporting</li>
+                </ul>
+                <div class="monitoring-actions">
+                    <button class="action-btn primary-btn" onclick="showSentryDemo()">View Demo</button>
+                    <button class="action-btn secondary-btn" onclick="viewCode('sentry')">View Code</button>
+                    <button class="action-btn success-btn" onclick="showSentrySteps()">Setup Guide</button>
+                </div>
+            </div>
+
+            <div class="monitoring-card">
+                <div class="monitoring-header">
+                    <div class="monitoring-icon icon-monitoring"></div>
+                    <div class="monitoring-info">
+                        <h3>Agent Monitor</h3>
+                        <span class="badge badge-info">Health Checks</span>
+                        <span class="badge badge-success">Auto-Termination</span>
+                    </div>
+                </div>
+                <div class="monitoring-description">
+                    Advanced agent lifecycle monitoring with automatic health checks, timeout detection, and comprehensive YAML reporting system.
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #333; font-size: 14px; margin-bottom: 10px;">📋 Step-by-Step Setup</h4>
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; font-size: 12px;">
+                        <div style="margin-bottom: 8px;"><strong>Step 1:</strong> Initialize Agent Monitor with config</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 2:</strong> Configure health check interval and timeout</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 3:</strong> Register agents with registerAgent()</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 4:</strong> Update heartbeats with updateAgentHeartbeat()</div>
+                        <div style="margin-bottom: 8px;"><strong>Step 5:</strong> Handle errors with handleAgentError()</div>
+                        <div><strong>Step 6:</strong> Terminate agents with terminateAgent()</div>
+                    </div>
+                </div>
+
+                <ul class="monitoring-features">
+                    <li>Agent registration and lifecycle tracking</li>
+                    <li>Automatic health checks with configurable intervals</li>
+                    <li>Timeout detection and auto-termination</li>
+                    <li>YAML report generation for all terminations</li>
+                    <li>Multi-connector integration (Logger + Sentry)</li>
+                    <li>System-wide monitoring and reporting</li>
+                </ul>
+                <div class="monitoring-actions">
+                    <button class="action-btn primary-btn" onclick="showMonitorDemo()">View Demo</button>
+                    <button class="action-btn secondary-btn" onclick="viewCode('monitor')">View Code</button>
+                    <button class="action-btn success-btn" onclick="showMonitorSteps()">Setup Guide</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="live-demo">
+            <h2 style="color: #333; margin-bottom: 20px;">🚀 Live Monitoring Demo</h2>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('usage')">Usage Example</button>
+                <button class="tab" onclick="switchTab('yaml')">YAML Reports</button>
+                <button class="tab" onclick="switchTab('alerts')">Alert System</button>
+                <button class="tab" onclick="switchTab('metrics')">Metrics Dashboard</button>
+            </div>
+
+            <div id="usage" class="tab-content active">
+                <div class="demo-section">
+                    <h3>🚀 Complete Agent Monitoring Setup</h3>
+                    <div class="code-block">
+// Step 1: Initialize monitoring system
+const AgentMonitor = require('./agent-monitor');
+
+const monitor = new AgentMonitor({
+  logFile: './logs/agent-monitor.log',
+  reportsDir: './reports',
+  sentry: {
+    organization: 'your-org',
+    project: 'agent-router',
+    token: 'your-sentry-token',
+    environment: 'production'
+  }
+});
+
+// Step 2: Register an agent
+const agent = await monitor.registerAgent('agent-001', {
+  type: 'chatbot',
+  version: '1.0.0',
+  environment: 'production'
+});
+
+// Step 3: Update agent heartbeat during execution
+await monitor.updateAgentHeartbeat('agent-001');
+
+// Step 4: Handle errors if they occur
+await monitor.handleAgentError('agent-001', new Error('API Error'), {
+  operation: 'fetch_data',
+  retryCount: 3
+});
+
+// Step 5: Terminate agent with YAML report
+const result = await monitor.terminateAgent(
+  'agent-001', 
+  'Task completed successfully', 
+  'completed'
+);
+console.log('Report saved:', result.report.filename);
+
+// Step 6: Generate system-wide report
+const systemReport = await monitor.generateSystemReport();
+console.log('System report:', systemReport.filename);
+                    </div>
+                </div>
+            </div>
+
+            <div id="yaml" class="tab-content">
+                <div class="demo-section">
+                    <h3>Sample YAML Termination Report</h3>
+                    <div class="yaml-block">
+agent_termination_report:
+  generated_at: "2026-04-26T10:30:00.000Z"
+  agent:
+    id: "agent-001"
+    start_time: "2026-04-26T10:15:00.000Z"
+    end_time: "2026-04-26T10:30:00.000Z"
+    duration_ms: 900000
+    status: "completed"
+    termination_reason: "Task completed successfully"
+  context:
+    type: "chatbot"
+    version: "1.0.0"
+    environment: "production"
+  metrics:
+    total_runtime_ms: 900000
+    total_runtime_formatted: "15m 0s"
+    heartbeat_count: 15
+    last_heartbeat: "2026-04-26T10:29:55.000Z"
+  recommendations:
+    - priority: "medium"
+      message: "Agent completed successfully. No issues detected."
+      action: "monitor_performance"
+                    </div>
+                </div>
+            </div>
+
+            <div id="alerts" class="tab-content">
+                <div class="demo-section">
+                    <h3>Alert System Examples</h3>
+                    <div class="alert alert-success">
+                        <strong>✅ Success:</strong> Agent agent-001 completed successfully
+                    </div>
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Warning:</strong> Agent agent-002 timeout detected (no heartbeat for 30 minutes)
+                    </div>
+                    <div class="alert alert-error">
+                        <strong>❌ Error:</strong> Agent agent-003 failed due to database connection error
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>ℹ️ Info:</strong> System health check completed - 3 agents active
+                    </div>
+                </div>
+            </div>
+
+            <div id="metrics" class="tab-content">
+                <div class="demo-section">
+                    <h3>Real-time Metrics</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <div style="padding: 15px; background: #e8f5e8; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold; color: #4caf50;">98.5%</div>
+                            <div style="font-size: 12px; color: #666;">Success Rate</div>
+                        </div>
+                        <div style="padding: 15px; background: #e3f2fd; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold; color: #2196f3;">1.2s</div>
+                            <div style="font-size: 12px; color: #666;">Avg Response Time</div>
+                        </div>
+                        <div style="padding: 15px; background: #fff3e0; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold; color: #ff9800;">3</div>
+                            <div style="font-size: 12px; color: #666;">Active Agents</div>
+                        </div>
+                        <div style="padding: 15px; background: #ffebee; border-radius: 8px; text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold; color: #f44336;">2</div>
+                            <div style="font-size: 12px; color: #666;">Failed Requests</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="monitoring-grid">
+            <div class="monitoring-card">
+                <h3 style="color: #333; margin-bottom: 15px;">🔧 Key Features</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;">
+                    <span class="badge badge-success">File Logging</span>
+                    <span class="badge badge-info">YAML Reports</span>
+                    <span class="badge badge-warning">Health Checks</span>
+                    <span class="badge badge-error">Error Tracking</span>
+                    <span class="badge badge-info">Sentry Integration</span>
+                    <span class="badge badge-success">Auto-rotation</span>
+                </div>
+                <p style="color: #666; font-size: 14px; line-height: 1.6;">
+                    Complete monitoring solution for AI agents with comprehensive logging, error tracking, and automated YAML report generation for termination events.
+                </p>
+            </div>
+
+            <div class="monitoring-card">
+                <h3 style="color: #333; margin-bottom: 15px;">📊 Integration Ready</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px;">
+                    <span class="badge badge-info">Node.js</span>
+                    <span class="badge badge-success">Production</span>
+                    <span class="badge badge-warning">Docker</span>
+                    <span class="badge badge-error">Cloud</span>
+                </div>
+                <p style="color: #666; font-size: 14px; line-height: 1.6;">
+                    Seamlessly integrates with existing AI Agent Router infrastructure and supports deployment in production environments with full monitoring capabilities.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        function showLoggerDemo() {
+            alert('Logger Demo: File-based logging with automatic rotation and YAML report generation for agent termination events.');
+        }
+
+        function showSentryDemo() {
+            alert('Sentry Demo: Production-grade error tracking with real-time alerts and issue management for AI agents.');
+        }
+
+        function showMonitorDemo() {
+            alert('Agent Monitor Demo: Comprehensive agent lifecycle monitoring with health checks and automated termination reporting.');
+        }
+
+        function showLoggerSteps() {
+            const steps = `
+📋 Logger Connector - Complete Setup Guide
+
+Step 1: Initialize Logger
+const logger = create('logger', {
+  logFile: './logs/agent-monitor.log',
+  logLevel: 'info',
+  maxFileSize: 10 * 1024 * 1024
+});
+
+Step 2: Log messages
+await logger.execute('log', {
+  message: 'Agent started',
+  level: 'info',
+  context: { agentId: 'agent-001' }
+});
+
+Step 3: Log errors
+await logger.execute('error', {
+  error: new Error('API failed'),
+  context: { endpoint: '/api/chat' }
+});
+
+Step 4: Get metrics
+const metrics = await logger.execute('metrics', { timeRange: '1h' });
+
+Step 5: Generate YAML report
+const report = await logger.execute('report', { 
+  format: 'yaml',
+  timeRange: '24h' 
+});
+
+Step 6: Manage logs
+await logger.execute('clear', { olderThan: '7d' });
+await logger.execute('rotate');
+            `;
+            alert(steps);
+        }
+
+        function showSentrySteps() {
+            const steps = `
+📋 Sentry Connector - Complete Setup Guide
+
+Step 1: Get Sentry credentials
+- Create account at sentry.io
+- Create new project
+- Get DSN and authentication token
+
+Step 2: Initialize Sentry connector
+const sentry = create('sentry', {
+  organization: 'your-org',
+  project: 'agent-router',
+  token: 'your-token',
+  environment: 'production'
+});
+
+Step 3: Capture errors
+await sentry.execute('captureError', {
+  error: new Error('Database failed'),
+  context: { operation: 'fetch_user' },
+  tags: { component: 'database' }
+});
+
+Step 4: Capture exceptions
+await sentry.execute('captureException', {
+  exception: error,
+  context: { agentId: 'agent-001' },
+  tags: { severity: 'critical' }
+});
+
+Step 5: Monitor issues
+const issues = await sentry.execute('issues', { 
+  limit: 20,
+  statsPeriod: '24h' 
+});
+
+Step 6: Get events
+const events = await sentry.execute('events', { 
+  limit: 50,
+  query: 'is:unresolved' 
+});
+            `;
+            alert(steps);
+        }
+
+        function showMonitorSteps() {
+            const steps = `
+📋 Agent Monitor - Complete Setup Guide
+
+Step 1: Initialize monitor
+const monitor = new AgentMonitor({
+  logFile: './logs/agent-monitor.log',
+  reportsDir: './reports',
+  autoTerminateTimeout: 30 * 60 * 1000,
+  healthCheckInterval: 60 * 1000,
+  sentry: {
+    organization: 'your-org',
+    project: 'agent-router',
+    token: 'your-token'
+  }
+});
+
+Step 2: Register agent
+const agent = await monitor.registerAgent('agent-001', {
+  type: 'chatbot',
+  version: '1.0.0'
+});
+
+Step 3: Update heartbeat
+await monitor.updateAgentHeartbeat('agent-001');
+
+Step 4: Handle errors
+await monitor.handleAgentError('agent-001', error, {
+  operation: 'process_request'
+});
+
+Step 5: Terminate agent
+const result = await monitor.terminateAgent(
+  'agent-001',
+  'Task completed',
+  'completed'
+);
+
+Step 6: Generate reports
+const systemReport = await monitor.generateSystemReport();
+            `;
+            alert(steps);
+        }
+
+        function viewCode(type) {
+            const urls = {
+                'logger': './logger-connector.js',
+                'sentry': './sentry-connector.js',
+                'monitor': './agent-monitor.js'
+            };
+            window.open(urls[type], '_blank');
+        }
+    </script>
+</body>
+</html>

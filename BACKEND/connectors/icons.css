@@ -1,0 +1,367 @@
+/* Base connector icon styles */
+.connector-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-weight: bold;
+    color: white;
+    font-size: 18px;
+    background-size: 60%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* AI Provider Icons */
+.icon-openai {
+    background-color: #10a37f;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/openai.svg');
+}
+
+.icon-anthropic {
+    background-color: #d97757;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/anthropic.svg');
+}
+
+.icon-google-gemini {
+    background: linear-gradient(135deg, #4285f4 0%, #9333ea 100%);
+    background-image: url('https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gemini.svg');
+}
+
+.icon-cohere {
+    background-color: #395ffd;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/cohere.svg');
+}
+
+.icon-ai21 {
+    background-color: #1a1a1a;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/ai21.svg');
+}
+
+.icon-mistral {
+    background-color: #ff6600;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mistralai.svg');
+}
+
+.icon-perplexity {
+    background-color: #20b2aa;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/perplexity.svg');
+}
+
+.icon-grok {
+    background-color: #000000;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg');
+}
+
+/* Database Icons */
+.icon-supabase {
+    background-color: #3ecf8e;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/supabase.svg');
+}
+
+.icon-neon {
+    background-color: #00ccff;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/neon.svg');
+}
+
+.icon-mongodb {
+    background-color: #47a248;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mongodb.svg');
+}
+
+.icon-postgresql {
+    background-color: #336791;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/postgresql.svg');
+}
+
+.icon-mysql {
+    background-color: #4479a1;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mysql.svg');
+}
+
+.icon-redis {
+    background-color: #dc2626;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/redis.svg');
+}
+
+.icon-pinecone {
+    background-color: #6b21a8;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/pinecone.svg');
+}
+
+.icon-weaviate {
+    background-color: #0066ff;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/weaviate.svg');
+}
+
+/* Project Management Icons */
+.icon-jira {
+    background-color: #0052cc;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/jira.svg');
+}
+
+.icon-notion {
+    background-color: #000000;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/notion.svg');
+}
+
+.icon-todoist {
+    background-color: #e05344;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/todoist.svg');
+}
+
+.icon-asana {
+    background-color: #27334d;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/asana.svg');
+}
+
+.icon-trello {
+    background-color: #0079bf;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/trello.svg');
+}
+
+.icon-linear {
+    background-color: #5e6ad2;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linear.svg');
+}
+
+/* Communication Icons */
+.icon-slack {
+    background-color: #4a154b;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/slack.svg');
+}
+
+.icon-discord {
+    background-color: #5865f2;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg');
+}
+
+.icon-teams {
+    background-color: #6264a7;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/microsoftteams.svg');
+}
+
+.icon-twilio {
+    background-color: #f22f46;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/twilio.svg');
+}
+
+.icon-sendgrid {
+    background-color: #4d8ad4;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/sendgrid.svg');
+}
+
+/* Dev Tools Icons */
+.icon-github {
+    background-color: #181717;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg');
+}
+
+.icon-gitlab {
+    background-color: #fc6d26;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gitlab.svg');
+}
+
+.icon-vercel {
+    background-color: #000000;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/vercel.svg');
+}
+
+.icon-netlify {
+    background-color: #00c7b7;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/netlify.svg');
+}
+
+.icon-docker {
+    background-color: #2496ed;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/docker.svg');
+}
+
+.icon-kubernetes {
+    background-color: #326ce5;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/kubernetes.svg');
+}
+
+.icon-terraform {
+    background-color: #7b42bc;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/terraform.svg');
+}
+
+.icon-pulumi {
+    background-color: #8a33e3;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/pulumi.svg');
+}
+
+/* Cloud Provider Icons */
+.icon-aws {
+    background-color: #ff9900;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/amazonaws.svg');
+}
+
+.icon-gcp {
+    background-color: #4285f4;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/googlecloud.svg');
+}
+
+.icon-azure {
+    background-color: #0078d4;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/microsoftazure.svg');
+}
+
+.icon-digitalocean {
+    background-color: #0080ff;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/digitalocean.svg');
+}
+
+/* Payment Icons */
+.icon-stripe {
+    background-color: #635bff;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/stripe.svg');
+}
+
+.icon-paypal {
+    background-color: #003087;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/paypal.svg');
+}
+
+.icon-square {
+    background-color: #3e4348;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/square.svg');
+}
+
+/* Food Delivery Icons */
+.icon-deliveroo {
+    background-color: #00cc66;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/deliveroo.svg');
+}
+
+.icon-zomato {
+    background-color: #e23744;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/zomato.svg');
+}
+
+.icon-swiggy {
+    background-color: #fc8019;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/swiggy.svg');
+}
+
+.icon-ubereats {
+    background-color: #06c167;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/ubereats.svg');
+}
+
+/* Fallback for any other icons - moved to bottom with lower specificity */
+.connector-icon.default-icon {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* Indian Logistics Icons */
+.icon-bluedart {
+    background-color: #FF6B00;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/dhl.svg');
+}
+
+.icon-dtdc {
+    background-color: #ED1C24;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/fedex.svg');
+}
+
+.icon-ecomexpress {
+    background-color: #0078D7;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/ups.svg');
+}
+
+.icon-xpressbees {
+    background-color: #FF9900;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/dhl.svg');
+}
+
+.icon-indiapost {
+    background-color: #FF6600;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/fedex.svg');
+}
+
+.icon-safexpress {
+    background-color: #008000;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/ups.svg');
+}
+
+.icon-ekart {
+    background-color: #2874E0;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/dhl.svg');
+}
+
+.icon-delhivery {
+    background-color: #E60012;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/fedex.svg');
+}
+
+/* Analytics Icons */
+.icon-google-analytics {
+    background-color: #F4B400;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/googleanalytics.svg');
+}
+
+.icon-mixpanel {
+    background-color: #335EE6;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mixpanel.svg');
+}
+
+.icon-amplitude {
+    background-color: #613EEA;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/amplitude.svg');
+}
+
+.icon-segment {
+    background-color: #25F4EE;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/segment.svg');
+}
+
+/* Marketing Icons */
+.icon-mailchimp {
+    background-color: #FFE01B;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/mailchimp.svg');
+}
+
+.icon-hubspot {
+    background-color: #FF7A59;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/hubspot.svg');
+}
+
+.icon-salesforce {
+    background-color: #00A1E0;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/salesforce.svg');
+}
+
+/* Automation Icons */
+.icon-zapier {
+    background-color: #FF4A00;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/zapier.svg');
+}
+
+.icon-make {
+    background-color: #6B33FF;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/make.svg');
+}
+
+.icon-calendly {
+    background-color: #0066FF;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/calendly.svg');
+}
+
+.icon-dropbox {
+    background-color: #0061FF;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/dropbox.svg');
+}
+
+.icon-google-drive {
+    background-color: #4285F4;
+    background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/googledrive.svg');
+}

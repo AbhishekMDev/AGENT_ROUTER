@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Router Connectors</title>
+    <link rel="stylesheet" href="icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            width: 400px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid white;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .filter-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .connectors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .connector-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .connector-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .connector-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .connector-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: white;
+            font-size: 18px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .icon-slack {
+            background-color: #4a154b;
+            background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/slack.svg');
+        }
+
+        .icon-discord {
+            background-color: #5865f2;
+            background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/discord.svg');
+        }
+
+        .icon-twilio {
+            background-color: #f22f46;
+            background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/twilio.svg');
+        }
+
+        .icon-sendgrid {
+            background-color: #4d8ad4;
+            background-image: url('https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/sendgrid.svg');
+        }
+
+        .icon-google-gemini {
+            background: linear-gradient(135deg, #4285f4 0%, #9333ea 100%);
+            background-image: url('https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gemini.svg');
+        }
+
+        .connector-info h3 {
+            color: #333;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .connector-category {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .configured-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #10b981;
+            color: white;
+            border-radius: 12px;
+            font-size: 11px;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+
+        .connector-card.configured {
+            border: 2px solid #10b981;
+        }
+
+        .connector-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .connector-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-btn {
+            background: #10b981;
+            color: white;
+        }
+
+        .add-btn:hover {
+            background: #059669;
+        }
+
+        .view-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #5a6fd8;
+        }
+
+        .copy-btn {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .copy-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .stats {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .config-modal {
+            max-width: 500px;
+        }
+
+        .config-form {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .cancel-btn {
+            background: #f0f0f0;
+            color: #666;
+            flex: 1;
+        }
+
+        .cancel-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .save-btn {
+            background: #10b981;
+            color: white;
+            flex: 1;
+        }
+
+        .save-btn:hover {
+            background: #059669;
+        }
+
+        /* Setup Wizard Styles */
+        .setup-wizard {
+            padding: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            transition: width 0.3s ease;
+        }
+
+        .step-indicator {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .step-content {
+            margin-bottom: 30px;
+        }
+
+        .step-content h3 {
+            color: #333;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .step-content p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .step-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .setup-complete {
+            text-align: center;
+            padding: 30px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #10b98120, #05966920);
+            border-radius: 12px;
+            border: 2px solid #10b981;
+        }
+
+        .check-icon {
+            font-size: 4rem;
+            color: #10b981;
+            margin-bottom: 15px;
+        }
+
+        .setup-complete h3 {
+            color: #10b981;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .setup-complete p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Connection Confirmation Styles */
+        .connection-confirmation {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .confirmation-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            background-size: 50%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .connection-confirmation h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .connection-confirmation p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .confirmation-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* Permission Screen Styles */
+        .permission-screen {
+            padding: 20px;
+        }
+
+        .permission-screen h3 {
+            color: #333;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .permission-screen > p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .permissions-list {
+            margin-bottom: 25px;
+        }
+
+        .permission-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .permission-checkbox {
+            margin-top: 5px;
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .permission-item label {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .permission-item label strong {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .permission-item label span {
+            display: block;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .permission-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Workspace Screen Styles */
+        .workspace-screen {
+            padding: 20px;
+        }
+
+        .workspace-screen h3 {
+            color: #333;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .workspace-screen > p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .workspace-list {
+            margin-bottom: 25px;
+        }
+
+        .workspace-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .workspace-item:hover {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .workspace-radio input {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .workspace-radio label {
+            cursor: pointer;
+        }
+
+        .workspace-radio label strong {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .workspace-radio label span {
+            display: block;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .workspace-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Resource Screen Styles */
+        .resource-screen {
+            padding: 20px;
+        }
+
+        .resource-screen h3 {
+            color: #333;
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .resource-screen > p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .resource-list {
+            margin-bottom: 25px;
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .resource-item:hover {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+
+        .resource-checkbox {
+            margin-top: 5px;
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .resource-item label {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .resource-item label strong {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .resource-item label span {
+            display: block;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .resource-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        /* Allow Access Screen Styles */
+        .allow-access-screen {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .access-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            background-size: 50%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .allow-access-screen h3 {
+            color: #333;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .allow-access-screen > p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .access-summary {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .access-summary h4 {
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .access-summary ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .access-summary ul li {
+            color: #666;
+            font-size: 14px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .access-summary ul li:last-child {
+            border-bottom: none;
+        }
+
+        .access-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* Connector Overview Styles */
+        .connector-overview {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .overview-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 12px;
+            background-size: 50%;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .connector-overview h3 {
+            color: #333;
+            font-size: 1.75rem;
+            margin-bottom: 25px;
+        }
+
+        .capabilities-section,
+        .overview-section,
+        .links-section {
+            text-align: left;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .capabilities-section h4,
+        .overview-section h4,
+        .links-section h4 {
+            color: #333;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .capabilities-section p,
+        .overview-section p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .links-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .link-item {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            color: #10b981;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .link-item:hover {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .overview-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 14px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 15px;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .stat-label {
+                font-size: 12px;
+            }
+
+            .category-filters {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .filter-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .connectors-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .connector-card {
+                padding: 15px;
+            }
+
+            .connector-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .connector-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .connector-info h3 {
+                font-size: 1rem;
+            }
+
+            .connector-description {
+                font-size: 13px;
+            }
+
+            .connector-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .action-btn {
+                width: 100%;
+                padding: 8px 12px;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-width: none;
+                margin: 10px auto;
+            }
+
+            .config-modal {
+                max-width: 95%;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                font-size: 16px; /* Prevent zoom on iOS */
+            }
+
+            .configured-badge {
+                display: block;
+                margin-left: 0;
+                margin-top: 5px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.25rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+
+            .connector-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .connector-info h3 {
+                font-size: 0.95rem;
+            }
+
+            .connector-category {
+                font-size: 11px;
+                padding: 3px 6px;
+            }
+
+            .configured-badge {
+                font-size: 10px;
+                padding: 3px 6px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .connectors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .category-filters {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Agent Router Connectors</h1>
+            <p>Connect your AI agents with tools and services</p>
+        </div>
+
+        <div class="stats">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalConnectors">62</div>
+                    <div class="stat-label">Total Connectors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCategories">12</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Possibilities</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="🔍 Search connectors..." id="searchInput">
+        </div>
+
+        <div class="category-filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="ai">AI</button>
+            <button class="filter-btn" data-category="database">Database</button>
+            <button class="filter-btn" data-category="project-management">Project Mgmt</button>
+            <button class="filter-btn" data-category="communication">Communication</button>
+            <button class="filter-btn" data-category="dev-tools">Dev Tools</button>
+            <button class="filter-btn" data-category="cloud">Cloud</button>
+            <button class="filter-btn" data-category="payments">Payments</button>
+            <button class="filter-btn" data-category="analytics">Analytics</button>
+            <button class="filter-btn" data-category="marketing">Marketing</button>
+            <button class="filter-btn" data-category="food-delivery">🍔 Food Delivery</button>
+            <button class="filter-btn" data-category="logistics">📦 Logistics</button>
+        </div>
+
+        <div class="connectors-grid" id="connectorsGrid">
+            <!-- Connectors will be loaded here -->
+        </div>
+    </div>
+
+    <div class="modal" id="codeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Connector Code</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="modalBody">
+                <!-- Code will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="configModal">
+        <div class="modal-content config-modal">
+            <div class="modal-header">
+                <h2 id="configTitle">Configure Connector</h2>
+                <button class="close-btn" onclick="closeConfigModal()">&times;</button>
+            </div>
+            <div id="configBody">
+                <!-- Configuration form will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const connectors = [
+            // AI Providers (API-only)
+            { id: 'openai', name: 'OpenAI', category: 'ai', description: 'ChatGPT and OpenAI API integration for GPT models, DALL-E, Whisper, and embeddings', icon: 'openai', connectionType: 'api',
+              capabilities: 'Access GPT models for chat completion, DALL-E for image generation, Whisper for speech-to-text, and embeddings for semantic search. Manage API keys and usage limits.',
+              links: { website: 'https://openai.com', documentation: 'https://platform.openai.com/docs', support: 'https://help.openai.com/' },
+              setupSteps: [
+                { title: 'Create OpenAI Account', description: 'Go to https://platform.openai.com/signup and create an account' },
+                { title: 'Get API Key', description: 'Navigate to https://platform.openai.com/api-keys and click "Create new secret key"' },
+                { title: 'Configure', description: 'Copy your API key and paste it below' }
+              ]
+            },
+            { id: 'anthropic', name: 'Anthropic Claude', category: 'ai', description: 'Claude AI models with chat, streaming, tool use, and vision capabilities', icon: 'anthropic', connectionType: 'api',
+              capabilities: 'Access Claude models for intelligent conversations, document analysis, code generation, and tool use. Support for streaming responses and vision capabilities.',
+              links: { website: 'https://www.anthropic.com', documentation: 'https://docs.anthropic.com', support: 'https://support.anthropic.com/' },
+              setupSteps: [
+                { title: 'Create Anthropic Account', description: 'Go to https://console.anthropic.com/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to https://console.anthropic.com/settings/keys and create an API key' },
+                { title: 'Configure', description: 'Copy your API key and paste it below' }
+              ]
+            },
+            { id: 'google-gemini', name: 'Google Gemini', category: 'ai', description: 'Google Gemini AI models with multimodal capabilities', icon: 'google-gemini', connectionType: 'api',
+              capabilities: 'Access Google Gemini models for multimodal AI including text, images, and code. Generate content, analyze documents, and build intelligent applications.',
+              links: { website: 'https://gemini.google.com', documentation: 'https://ai.google.dev/docs', support: 'https://support.google.com/' },
+              setupSteps: [
+                { title: 'Create Google Cloud Project', description: 'Go to Google Cloud Console and create a new project' },
+                { title: 'Enable Gemini API', description: 'Enable the Generative Language API in your project' },
+                { title: 'Get API Key', description: 'Create an API key in Google Cloud Console' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'cohere', name: 'Cohere', category: 'ai', description: 'Cohere AI models for chat, generation, embeddings, and classification', icon: 'cohere', connectionType: 'api',
+              capabilities: 'Access Cohere models for text generation, chat, embeddings, and classification. Build search applications, chatbots, and content generation tools.',
+              links: { website: 'https://cohere.com', documentation: 'https://docs.cohere.com', support: 'https://help.cohere.com/' },
+              setupSteps: [
+                { title: 'Create Cohere Account', description: 'Go to https://dashboard.cohere.ai/ and sign up' },
+                { title: 'Get API Key', description: 'Navigate to API Keys section and create a new key' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'ai21', name: 'AI21 Labs', category: 'ai', description: 'AI21 Labs Jurassic-2 models with specialized APIs', icon: 'ai21', connectionType: 'api',
+              capabilities: 'Access Jurassic-2 models for text generation, summarization, and question answering. Specialized APIs for specific use cases.',
+              links: { website: 'https://www.ai21.com', documentation: 'https://docs.ai21.com', support: 'https://support.ai21.com/' },
+              setupSteps: [
+                { title: 'Create AI21 Account', description: 'Go to https://www.ai21.com/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to the API Keys section in your dashboard' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'mistral', name: 'Mistral AI', category: 'ai', description: 'Mistral AI models with chat, completion, and embeddings', icon: 'mistral', connectionType: 'api',
+              capabilities: 'Access Mistral models for chat, text completion, and embeddings. Open-source models with customizable options.',
+              links: { website: 'https://mistral.ai', documentation: 'https://docs.mistral.ai', support: 'https://docs.mistral.ai/' },
+              setupSteps: [
+                { title: 'Create Mistral Account', description: 'Go to https://console.mistral.ai/ and sign up' },
+                { title: 'Get API Key', description: 'Navigate to API Keys section and create a new key' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'perplexity', name: 'Perplexity', category: 'ai', description: 'Perplexity AI search with citations and real-time data', icon: 'perplexity', connectionType: 'api',
+              capabilities: 'Access Perplexity AI for real-time web search with citations. Get up-to-date information from the internet with source attribution.',
+              links: { website: 'https://www.perplexity.ai', documentation: 'https://docs.perplexity.ai', support: 'https://support.perplexity.ai/' },
+              setupSteps: [
+                { title: 'Create Perplexity Account', description: 'Go to https://www.perplexity.ai/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to settings and generate an API key' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'grok', name: 'Grok', category: 'ai', description: 'xAI Grok models for advanced AI interactions', icon: 'grok', connectionType: 'api',
+              capabilities: 'Access Grok models for advanced AI interactions with real-time knowledge. Chat with AI that has access to current information.',
+              links: { website: 'https://x.ai', documentation: 'https://docs.x.ai', support: 'https://help.x.ai/' },
+              setupSteps: [
+                { title: 'Create xAI Account', description: 'Go to https://x.ai/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to API settings and create an API key' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            
+            // Databases (Database connection type)
+            { id: 'supabase', name: 'Supabase', category: 'database', description: 'Open source Firebase alternative with PostgreSQL, auth, storage', icon: 'supabase', connectionType: 'database',
+              capabilities: 'Full PostgreSQL database with real-time subscriptions, authentication, storage, and edge functions. Manage tables, rows, and relationships with SQL or client SDKs.',
+              links: { website: 'https://supabase.com', documentation: 'https://supabase.com/docs', support: 'https://supabase.com/support' },
+              setupSteps: [
+                { title: 'Create Supabase Account', description: 'Go to https://supabase.com/ and create an account' },
+                { title: 'Create Project', description: 'Create a new project in Supabase dashboard' },
+                { title: 'Get API Keys', description: 'Navigate to Settings > API to get anon and service_role keys' },
+                { title: 'Configure', description: 'Paste your API keys below' }
+              ]
+            },
+            { id: 'neon', name: 'Neon', category: 'database', description: 'Serverless PostgreSQL with branching and autoscaling', icon: 'neon', connectionType: 'database',
+              capabilities: 'Serverless PostgreSQL with database branching, autoscaling, and instant scaling. Create isolated development environments with branch-per-feature workflow.',
+              links: { website: 'https://neon.tech', documentation: 'https://neon.tech/docs', support: 'https://neon.tech/support' },
+              setupSteps: [
+                { title: 'Create Neon Account', description: 'Go to https://neon.tech/ and create an account' },
+                { title: 'Create Project', description: 'Create a new PostgreSQL project' },
+                { title: 'Get Connection String', description: 'Copy the connection string from project details' },
+                { title: 'Configure', description: 'Paste your connection string below' }
+              ]
+            },
+            { id: 'mongodb', name: 'MongoDB', category: 'database', description: 'MongoDB Atlas and MongoDB Data API for document databases', icon: 'mongodb', connectionType: 'database',
+              capabilities: 'Managed MongoDB Atlas with automatic backups, sharding, and global distribution. Use Data API for serverless access or standard MongoDB drivers.',
+              links: { website: 'https://www.mongodb.com', documentation: 'https://docs.mongodb.com', support: 'https://support.mongodb.com/' },
+              setupSteps: [
+                { title: 'Create MongoDB Account', description: 'Go to https://www.mongodb.com/cloud/atlas and create an account' },
+                { title: 'Create Cluster', description: 'Create a new cluster in MongoDB Atlas' },
+                { title: 'Get Connection String', description: 'Navigate to Connect > Connect your application' },
+                { title: 'Configure', description: 'Paste your connection string below' }
+              ]
+            },
+            { id: 'postgresql', name: 'PostgreSQL', category: 'database', description: 'PostgreSQL database connection and management', icon: 'postgresql', connectionType: 'database',
+              capabilities: 'Connect to any PostgreSQL database for querying, data manipulation, and administration. Support for advanced features like JSON, full-text search, and extensions.',
+              links: { website: 'https://www.postgresql.org', documentation: 'https://www.postgresql.org/docs', support: 'https://www.postgresql.org/support/' },
+              setupSteps: [
+                { title: 'Set up PostgreSQL', description: 'Install PostgreSQL or use a cloud provider like AWS RDS' },
+                { title: 'Get Connection Details', description: 'Get host, port, database name, username, and password' },
+                { title: 'Configure', description: 'Enter your database connection details below' }
+              ]
+            },
+            { id: 'mysql', name: 'MySQL', category: 'database', description: 'MySQL database connection and management', icon: 'mysql', connectionType: 'database',
+              capabilities: 'Connect to MySQL databases for data operations, queries, and management. Support for stored procedures, triggers, and replication.',
+              links: { website: 'https://www.mysql.com', documentation: 'https://dev.mysql.com/doc', support: 'https://www.mysql.com/support/' },
+              setupSteps: [
+                { title: 'Set up MySQL', description: 'Install MySQL or use a cloud provider like AWS RDS' },
+                { title: 'Get Connection Details', description: 'Get host, port, database name, username, and password' },
+                { title: 'Configure', description: 'Enter your database connection details below' }
+              ]
+            },
+            { id: 'redis', name: 'Redis', category: 'database', description: 'Redis key-value store for caching and data storage', icon: 'redis', connectionType: 'database',
+              capabilities: 'Redis in-memory data store for caching, session management, pub/sub, and real-time analytics. Support for data structures, persistence, and clustering.',
+              links: { website: 'https://redis.io', documentation: 'https://redis.io/docs', support: 'https://redis.io/support' },
+              setupSteps: [
+                { title: 'Set up Redis', description: 'Install Redis or use a cloud provider like Redis Cloud' },
+                { title: 'Get Connection Details', description: 'Get host, port, and password if configured' },
+                { title: 'Configure', description: 'Enter your Redis connection details below' }
+              ]
+            },
+            { id: 'pinecone', name: 'Pinecone', category: 'database', description: 'Vector database for AI applications and similarity search', icon: 'pinecone', connectionType: 'api',
+              capabilities: 'Managed vector database for semantic search, recommendation systems, and AI applications. High-performance similarity search with automatic scaling.',
+              links: { website: 'https://www.pinecone.io', documentation: 'https://docs.pinecone.io', support: 'https://support.pinecone.io/' },
+              setupSteps: [
+                { title: 'Create Pinecone Account', description: 'Go to https://www.pinecone.io/ and create an account' },
+                { title: 'Create Index', description: 'Create a new vector index in Pinecone dashboard' },
+                { title: 'Get API Key', description: 'Copy your API key from API Keys section' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'weaviate', name: 'Weaviate', category: 'database', description: 'AI-native vector database with GraphQL API', icon: 'weaviate', connectionType: 'api',
+              capabilities: 'AI-native vector database with GraphQL, REST, and gRPC APIs. Semantic search, classification, and generative AI with multimodal support.',
+              links: { website: 'https://weaviate.io', documentation: 'https://weaviate.io/developers/weaviate', support: 'https://weaviate.io/support' },
+              setupSteps: [
+                { title: 'Create Weaviate Account', description: 'Go to https://weaviate.io/ and create an account' },
+                { title: 'Deploy Weaviate', description: 'Deploy Weaviate Cloud or self-host' },
+                { title: 'Get API Key', description: 'Get your API key from Weaviate Cloud dashboard' },
+                { title: 'Configure', description: 'Paste your API key and endpoint below' }
+              ]
+            },
+            
+            // Project Management (Workspace-based)
+            { id: 'jira', name: 'Jira', category: 'project-management', description: 'Atlassian Jira issue tracking and project management', icon: 'jira', connectionType: 'workspace',
+              capabilities: 'Create and manage issues, track project progress, manage sprints and epics. Access boards, workflows, and project configurations.',
+              links: { website: 'https://www.atlassian.com/jira', documentation: 'https://developer.atlassian.com/cloud/jira/platform/rest/', support: 'https://support.atlassian.com/jira/' },
+              setupSteps: [
+                { title: 'Create Atlassian Account', description: 'Go to https://www.atlassian.com/ and create an account' },
+                { title: 'Create Jira Project', description: 'Create a new Jira project in your workspace' },
+                { title: 'Get API Token', description: 'Navigate to https://id.atlassian.com/manage-profile/security/api-tokens and create a token' },
+                { title: 'Configure', description: 'Enter your email and API token below' }
+              ]
+            },
+            { id: 'notion', name: 'Notion', category: 'project-management', description: 'Notion workspace integration for pages, databases, wikis', icon: 'notion', connectionType: 'workspace',
+              capabilities: 'Access and manage Notion pages, databases, and wikis. Create, update, and query content. Work with blocks, properties, and page relationships.',
+              links: { website: 'https://www.notion.so', documentation: 'https://developers.notion.com', support: 'https://www.notion.so/help' },
+              setupSteps: [
+                { title: 'Create Notion Account', description: 'Go to https://www.notion.so/ and create an account' },
+                { title: 'Create Workspace', description: 'Create a team workspace in Notion (not a personal workspace)' },
+                { title: 'Get Integration Token', description: 'Go to https://www.notion.so/my-integrations and create a new integration' },
+                { title: 'Share Pages', description: 'Share your workspace or specific pages with the integration' },
+                { title: 'Configure', description: 'Paste your Integration Secret below' }
+              ]
+            },
+            { id: 'todoist', name: 'Todoist', category: 'project-management', description: 'Todoist task management with projects and collaboration', icon: 'todoist', connectionType: 'workspace',
+              capabilities: 'Manage tasks, projects, labels, and filters. Create, complete, and organize tasks with due dates, priorities, and comments.',
+              links: { website: 'https://todoist.com', documentation: 'https://developer.todoist.com', support: 'https://todoist.com/help' },
+              setupSteps: [
+                { title: 'Create Todoist Account', description: 'Go to https://todoist.com/ and create an account' },
+                { title: 'Get API Token', description: 'Navigate to https://todoist.com/app/settings/integrations/developer' },
+                { title: 'Create Token', description: 'Click "Create a new token" and give it a name' },
+                { title: 'Configure', description: 'Copy your token and paste it below' }
+              ]
+            },
+            { id: 'asana', name: 'Asana', category: 'project-management', description: 'Project and task management for teams', icon: 'asana', connectionType: 'workspace',
+              capabilities: 'Manage tasks, projects, teams, and workspaces. Create, update, and organize work with dependencies, custom fields, and timeline views.',
+              links: { website: 'https://asana.com', documentation: 'https://developers.asana.com', support: 'https://asana.com/help' },
+              setupSteps: [
+                { title: 'Create Asana Account', description: 'Go to https://asana.com/ and create an account' },
+                { title: 'Get Personal Access Token', description: 'Navigate to https://app.asana.com/0/my-apps' },
+                { title: 'Create Token', description: 'Click "Create New Personal Access Token"' },
+                { title: 'Configure', description: 'Paste your token below' }
+              ]
+            },
+            { id: 'trello', name: 'Trello', category: 'project-management', description: 'Kanban boards and card-based project management', icon: 'trello', connectionType: 'workspace',
+              capabilities: 'Manage boards, lists, cards, and checklists. Create, move, and update cards with labels, attachments, and due dates.',
+              links: { website: 'https://trello.com', documentation: 'https://developer.atlassian.com/cloud/trello/', support: 'https://help.trello.com/' },
+              setupSteps: [
+                { title: 'Create Trello Account', description: 'Go to https://trello.com/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to https://trello.com/app-key' },
+                { title: 'Generate Token', description: 'Click "Token" link and authorize the app' },
+                { title: 'Configure', description: 'Enter your API Key and Token below' }
+              ]
+            },
+            { id: 'linear', name: 'Linear', category: 'project-management', description: 'Issue tracking for software development teams', icon: 'linear', connectionType: 'workspace',
+              capabilities: 'Manage issues, projects, and workflows. Create, update, and track issues with labels, cycles, and roadmaps.',
+              links: { website: 'https://linear.app', documentation: 'https://developers.linear.app', support: 'https://linear.app/help' },
+              setupSteps: [
+                { title: 'Create Linear Account', description: 'Go to https://linear.app/ and create an account' },
+                { title: 'Create Workspace', description: 'Create a workspace in Linear' },
+                { title: 'Get API Key', description: 'Navigate to Settings > API and create a new API key' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            
+            // Communication (Workspace-based)
+            { id: 'slack', name: 'Slack', category: 'communication', description: 'Slack workspace messaging and collaboration', icon: 'slack', connectionType: 'workspace',
+              capabilities: 'Send and receive messages, manage channels, users, and files. Create bots, slash commands, and interactive components.',
+              links: { website: 'https://slack.com', documentation: 'https://api.slack.com', support: 'https://slack.com/help' },
+              setupSteps: [
+                { title: 'Create Slack Workspace', description: 'Go to https://slack.com/create and create a workspace' },
+                { title: 'Create App', description: 'Navigate to https://api.slack.com/apps and click "Create New App"' },
+                { title: 'Get Bot Token', description: 'Navigate to OAuth & Permissions and create a Bot Token' },
+                { title: 'Configure', description: 'Paste your Bot Token below' }
+              ]
+            },
+            { id: 'discord', name: 'Discord', category: 'communication', description: 'Discord messaging and guild management', icon: 'discord', connectionType: 'workspace',
+              capabilities: 'Send messages, manage servers, channels, and roles. Create bots with slash commands and interactions.',
+              links: { website: 'https://discord.com', documentation: 'https://discord.com/developers/docs', support: 'https://support.discord.com/' },
+              setupSteps: [
+                { title: 'Create Discord Server', description: 'Create or have access to a Discord server' },
+                { title: 'Create Application', description: 'Go to https://discord.com/developers/applications and create an app' },
+                { title: 'Create Bot', description: 'Navigate to Bot section and create a bot' },
+                { title: 'Get Token', description: 'Copy the bot token' },
+                { title: 'Configure', description: 'Paste your Bot Token below' }
+              ]
+            },
+            { id: 'twilio', name: 'Twilio', category: 'communication', description: 'SMS, voice, and messaging services', icon: 'twilio', connectionType: 'api',
+              capabilities: 'Send SMS, voice calls, and WhatsApp messages. Manage phone numbers, call recordings, and messaging services.',
+              links: { website: 'https://www.twilio.com', documentation: 'https://www.twilio.com/docs', support: 'https://support.twilio.com/' },
+              setupSteps: [
+                { title: 'Create Twilio Account', description: 'Go to https://www.twilio.com/ and create an account' },
+                { title: 'Get Account SID', description: 'Navigate to Console Settings to get your Account SID' },
+                { title: 'Get Auth Token', description: 'Generate an Auth Token in Console Settings' },
+                { title: 'Configure', description: 'Enter your Account SID and Auth Token below' }
+              ]
+            },
+            { id: 'sendgrid', name: 'SendGrid', category: 'communication', description: 'Email delivery and marketing automation', icon: 'sendgrid', connectionType: 'api',
+              capabilities: 'Send transactional and marketing emails. Manage templates, contacts, lists, and campaign analytics.',
+              links: { website: 'https://sendgrid.com', documentation: 'https://docs.sendgrid.com', support: 'https://support.sendgrid.com/' },
+              setupSteps: [
+                { title: 'Create SendGrid Account', description: 'Go to https://sendgrid.com/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to Settings > API Keys and create a new API key' },
+                { title: 'Configure', description: 'Paste your API Key below' }
+              ]
+            },
+            
+            // Dev Tools (Mixed types)
+            { id: 'github', name: 'GitHub', category: 'dev-tools', description: 'GitHub repository management, issues, pull requests', icon: 'github', connectionType: 'workspace',
+              capabilities: 'Manage repositories, issues, pull requests, and actions. Access code, commits, branches, and collaborations.',
+              links: { website: 'https://github.com', documentation: 'https://docs.github.com', support: 'https://support.github.com/' },
+              setupSteps: [
+                { title: 'Create GitHub Account', description: 'Go to https://github.com/ and create an account' },
+                { title: 'Get Personal Access Token', description: 'Navigate to Settings > Developer settings > Personal access tokens' },
+                { title: 'Generate Token', description: 'Click "Generate new token" and select required scopes' },
+                { title: 'Configure', description: 'Paste your Personal Access Token below' }
+              ]
+            },
+            { id: 'gitlab', name: 'GitLab', category: 'dev-tools', description: 'GitLab repository management and CI/CD pipelines', icon: 'gitlab', connectionType: 'workspace',
+              capabilities: 'Manage repositories, issues, merge requests, and CI/CD pipelines. Access code, pipelines, and project management features.',
+              links: { website: 'https://gitlab.com', documentation: 'https://docs.gitlab.com', support: 'https://about.gitlab.com/support/' },
+              setupSteps: [
+                { title: 'Create GitLab Account', description: 'Go to https://gitlab.com/ and create an account' },
+                { title: 'Get Personal Access Token', description: 'Navigate to Settings > Access Tokens' },
+                { title: 'Generate Token', description: 'Click "Add new token" and select required scopes' },
+                { title: 'Configure', description: 'Paste your Personal Access Token below' }
+              ]
+            },
+            { id: 'vercel', name: 'Vercel', category: 'dev-tools', description: 'Vercel deployment platform for frontend applications', icon: 'vercel', connectionType: 'api',
+              capabilities: 'Deploy and manage frontend applications. Access deployments, domains, environment variables, and edge functions.',
+              links: { website: 'https://vercel.com', documentation: 'https://vercel.com/docs', support: 'https://vercel.com/support' },
+              setupSteps: [
+                { title: 'Create Vercel Account', description: 'Go to https://vercel.com/ and create an account' },
+                { title: 'Get API Token', description: 'Navigate to Settings > Tokens and create a new token' },
+                { title: 'Configure', description: 'Paste your API Token below' }
+              ]
+            },
+            { id: 'netlify', name: 'Netlify', category: 'dev-tools', description: 'Netlify web hosting and serverless functions', icon: 'netlify', connectionType: 'api',
+              capabilities: 'Deploy and manage web applications. Access deployments, functions, forms, and site configurations.',
+              links: { website: 'https://www.netlify.com', documentation: 'https://docs.netlify.com', support: 'https://www.netlify.com/support/' },
+              setupSteps: [
+                { title: 'Create Netlify Account', description: 'Go to https://www.netlify.com/ and create an account' },
+                { title: 'Get Personal Access Token', description: 'Navigate to User Settings > Applications > Personal access tokens' },
+                { title: 'Generate Token', description: 'Click "New access token" and give it a name' },
+                { title: 'Configure', description: 'Paste your Personal Access Token below' }
+              ]
+            },
+            { id: 'docker', name: 'Docker', category: 'dev-tools', description: 'Docker container management and orchestration', icon: 'docker', connectionType: 'api',
+              capabilities: 'Manage Docker containers, images, and registries. Build, push, and run containers with Docker Hub integration.',
+              links: { website: 'https://www.docker.com', documentation: 'https://docs.docker.com', support: 'https://www.docker.com/support/' },
+              setupSteps: [
+                { title: 'Install Docker', description: 'Install Docker Desktop or Docker Engine on your system' },
+                { title: 'Get Docker Hub Account', description: 'Go to https://hub.docker.com/ and create an account' },
+                { title: 'Configure', description: 'Enter your Docker Hub credentials or registry details below' }
+              ]
+            },
+            { id: 'kubernetes', name: 'Kubernetes', category: 'dev-tools', description: 'Kubernetes cluster management and orchestration', icon: 'kubernetes', connectionType: 'api',
+              capabilities: 'Manage Kubernetes clusters, pods, services, and deployments. Access cluster resources and configurations.',
+              links: { website: 'https://kubernetes.io', documentation: 'https://kubernetes.io/docs', support: 'https://kubernetes.io/docs/tasks/debug/' },
+              setupSteps: [
+                { title: 'Set up Kubernetes Cluster', description: 'Set up a Kubernetes cluster (local with minikube or cloud provider)' },
+                { title: 'Get kubeconfig', description: 'Get your kubeconfig file from your cluster provider' },
+                { title: 'Configure', description: 'Enter your cluster connection details below' }
+              ]
+            },
+            { id: 'terraform', name: 'Terraform', category: 'dev-tools', description: 'Infrastructure as code with Terraform Cloud', icon: 'terraform', connectionType: 'api',
+              capabilities: 'Manage infrastructure as code with Terraform. Access state, workspaces, and configuration management.',
+              links: { website: 'https://www.terraform.io', documentation: 'https://www.terraform.io/docs', support: 'https://support.hashicorp.com/' },
+              setupSteps: [
+                { title: 'Create Terraform Cloud Account', description: 'Go to https://app.terraform.io/ and create an account' },
+                { title: 'Get API Token', description: 'Navigate to Settings > API Tokens and generate a new token' },
+                { title: 'Configure', description: 'Paste your Terraform Cloud API token below' }
+              ]
+            },
+            { id: 'pulumi', name: 'Pulumi', category: 'dev-tools', description: 'Infrastructure as code with Pulumi Cloud', icon: 'pulumi', connectionType: 'api',
+              capabilities: 'Manage infrastructure as code with Pulumi. Access state, stacks, and resources using familiar programming languages.',
+              links: { website: 'https://www.pulumi.com', documentation: 'https://www.pulumi.com/docs', support: 'https://www.pulumi.com/support/' },
+              setupSteps: [
+                { title: 'Create Pulumi Account', description: 'Go to https://app.pulumi.com/ and create an account' },
+                { title: 'Get Access Token', description: 'Navigate to Settings > Access Tokens and generate a new token' },
+                { title: 'Configure', description: 'Paste your Pulumi access token below' }
+              ]
+            },
+            
+            // Cloud (API-based)
+            { id: 'aws', name: 'AWS', category: 'cloud', description: 'Amazon Web Services - S3, Lambda, EC2, DynamoDB', icon: 'aws', connectionType: 'api',
+              capabilities: 'Access AWS services including S3 for storage, Lambda for serverless functions, EC2 for compute, DynamoDB for databases, and many more.',
+              links: { website: 'https://aws.amazon.com', documentation: 'https://docs.aws.amazon.com', support: 'https://aws.amazon.com/support/' },
+              setupSteps: [
+                { title: 'Create AWS Account', description: 'Go to https://aws.amazon.com/ and create an account' },
+                { title: 'Create IAM User', description: 'Navigate to IAM > Users and create a new user with programmatic access' },
+                { title: 'Get Access Keys', description: 'Copy the Access Key ID and Secret Access Key' },
+                { title: 'Configure', description: 'Paste your AWS credentials below' }
+              ]
+            },
+            { id: 'gcp', name: 'Google Cloud', category: 'cloud', description: 'Google Cloud Platform - Storage, Functions, BigQuery', icon: 'gcp', connectionType: 'api',
+              capabilities: 'Access GCP services including Cloud Storage, Cloud Functions, BigQuery, Compute Engine, and AI/ML services.',
+              links: { website: 'https://cloud.google.com', documentation: 'https://cloud.google.com/docs', support: 'https://cloud.google.com/support/' },
+              setupSteps: [
+                { title: 'Create GCP Account', description: 'Go to https://cloud.google.com/ and create an account' },
+                { title: 'Create Project', description: 'Create a new project in Google Cloud Console' },
+                { title: 'Create Service Account', description: 'Navigate to IAM & Admin > Service Accounts and create a service account' },
+                { title: 'Get Key', description: 'Create and download the JSON key file' },
+                { title: 'Configure', description: 'Paste your service account JSON or credentials below' }
+              ]
+            },
+            { id: 'azure', name: 'Azure', category: 'cloud', description: 'Microsoft Azure cloud services and infrastructure', icon: 'azure', connectionType: 'api',
+              capabilities: 'Access Azure services including Blob Storage, Functions, SQL Database, VMs, and AI/ML services.',
+              links: { website: 'https://azure.microsoft.com', documentation: 'https://docs.microsoft.com/azure', support: 'https://azure.microsoft.com/support/' },
+              setupSteps: [
+                { title: 'Create Azure Account', description: 'Go to https://azure.microsoft.com/ and create an account' },
+                { title: 'Create App Registration', description: 'Navigate to Azure AD > App registrations and create a new app' },
+                { title: 'Get Credentials', description: 'Generate Client ID and Client Secret' },
+                { title: 'Configure', description: 'Paste your Azure credentials below' }
+              ]
+            },
+            { id: 'digitalocean', name: 'DigitalOcean', category: 'cloud', description: 'DigitalOcean cloud infrastructure and services', icon: 'digitalocean', connectionType: 'api',
+              capabilities: 'Manage DigitalOcean droplets, spaces, databases, and Kubernetes clusters. Access simple, predictable cloud infrastructure.',
+              links: { website: 'https://www.digitalocean.com', documentation: 'https://docs.digitalocean.com', support: 'https://www.digitalocean.com/support/' },
+              setupSteps: [
+                { title: 'Create DigitalOcean Account', description: 'Go to https://www.digitalocean.com/ and create an account' },
+                { title: 'Get API Token', description: 'Navigate to API > Tokens/Keys and generate a new token' },
+                { title: 'Configure', description: 'Paste your API token below' }
+              ]
+            },
+            
+            // Payments (API-only)
+            { id: 'stripe', name: 'Stripe', category: 'payments', description: 'Payment processing with charges, customers, subscriptions', icon: 'stripe', connectionType: 'api',
+              capabilities: 'Process payments, manage customers, subscriptions, invoices, and products. Handle webhooks and payment methods.',
+              links: { website: 'https://stripe.com', documentation: 'https://stripe.com/docs', support: 'https://support.stripe.com/' },
+              setupSteps: [
+                { title: 'Create Stripe Account', description: 'Go to https://stripe.com/ and create an account' },
+                { title: 'Get API Keys', description: 'Navigate to Developers > API keys to get publishable and secret keys' },
+                { title: 'Configure', description: 'Paste your API keys below' }
+              ]
+            },
+            { id: 'paypal', name: 'PayPal', category: 'payments', description: 'PayPal payment processing and invoicing', icon: 'paypal', connectionType: 'api',
+              capabilities: 'Process payments, manage orders, invoices, and subscriptions. Handle PayPal checkout and payment methods.',
+              links: { website: 'https://www.paypal.com', documentation: 'https://developer.paypal.com/docs', support: 'https://www.paypal.com/support/' },
+              setupSteps: [
+                { title: 'Create PayPal Account', description: 'Go to https://www.paypal.com/ and create a business account' },
+                { title: 'Get API Credentials', description: 'Navigate to Developer > My Apps & Credentials' },
+                { title: 'Configure', description: 'Paste your Client ID and Secret below' }
+              ]
+            },
+            { id: 'square', name: 'Square', category: 'payments', description: 'Square payment processing and POS systems', icon: 'square', connectionType: 'api',
+              capabilities: 'Process payments, manage orders, customers, and inventory. Handle Square POS integration and payment methods.',
+              links: { website: 'https://squareup.com', documentation: 'https://developer.squareup.com/docs', support: 'https://squareup.com/help/' },
+              setupSteps: [
+                { title: 'Create Square Account', description: 'Go to https://squareup.com/ and create an account' },
+                { title: 'Get API Credentials', description: 'Navigate to Developer Portal and create an application' },
+                { title: 'Configure', description: 'Paste your Access Token below' }
+              ]
+            },
+            
+            // Analytics (API-only)
+            { id: 'google-analytics', name: 'Google Analytics', category: 'analytics', description: 'Google Analytics reporting and data analysis', icon: 'google-analytics', connectionType: 'api',
+              capabilities: 'Track and analyze website/app traffic, user behavior, and conversions. Access real-time data, custom reports, and audience insights.',
+              links: { website: 'https://analytics.google.com', documentation: 'https://developers.google.com/analytics', support: 'https://support.google.com/analytics/' },
+              setupSteps: [
+                { title: 'Create Google Analytics Account', description: 'Go to https://analytics.google.com/ and create an account' },
+                { title: 'Create Property', description: 'Create a new property for your website/app' },
+                { title: 'Get Measurement ID', description: 'Copy the Measurement ID from Admin > Data Streams' },
+                { title: 'Configure', description: 'Paste your Measurement ID below' }
+              ]
+            },
+            { id: 'mixpanel', name: 'Mixpanel', category: 'analytics', description: 'Mixpanel product analytics and user insights', icon: 'mixpanel', connectionType: 'api',
+              capabilities: 'Track user events, analyze product usage, and understand user behavior. Access funnel analysis, retention, and cohort reports.',
+              links: { website: 'https://mixpanel.com', documentation: 'https://developer.mixpanel.com', support: 'https://help.mixpanel.com/' },
+              setupSteps: [
+                { title: 'Create Mixpanel Account', description: 'Go to https://mixpanel.com/ and create an account' },
+                { title: 'Create Project', description: 'Create a new project in Mixpanel dashboard' },
+                { title: 'Get Project Token', description: 'Copy the project token from Settings > Project' },
+                { title: 'Configure', description: 'Paste your project token below' }
+              ]
+            },
+            { id: 'amplitude', name: 'Amplitude', category: 'analytics', description: 'Amplitude product analytics and event tracking', icon: 'amplitude', connectionType: 'api',
+              capabilities: 'Track events, analyze user journeys, and understand product adoption. Access behavioral cohorts, retention analysis, and real-time insights.',
+              links: { website: 'https://amplitude.com', documentation: 'https://developers.amplitude.com', support: 'https://amplitude.com/support' },
+              setupSteps: [
+                { title: 'Create Amplitude Account', description: 'Go to https://amplitude.com/ and create an account' },
+                { title: 'Create Project', description: 'Create a new project in Amplitude dashboard' },
+                { title: 'Get API Key', description: 'Copy the API Key from Settings' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'segment', name: 'Segment', category: 'analytics', description: 'Segment customer data platform and analytics', icon: 'segment', connectionType: 'api',
+              capabilities: 'Collect customer data from multiple sources and send to analytics tools. Manage data pipelines, transformations, and integrations.',
+              links: { website: 'https://segment.com', documentation: 'https://segment.com/docs', support: 'https://segment.com/help' },
+              setupSteps: [
+                { title: 'Create Segment Account', description: 'Go to https://segment.com/ and create an account' },
+                { title: 'Create Workspace', description: 'Create a new workspace in Segment' },
+                { title: 'Get Write Key', description: 'Copy the Write Key from Connections > API' },
+                { title: 'Configure', description: 'Paste your Write Key below' }
+              ]
+            },
+            
+            // Marketing (API-only)
+            { id: 'mailchimp', name: 'Mailchimp', category: 'marketing', description: 'Mailchimp email marketing and automation', icon: 'mailchimp', connectionType: 'api',
+              capabilities: 'Create and manage email campaigns, lists, subscribers, and automation workflows. Track campaign performance and manage audience segments.',
+              links: { website: 'https://mailchimp.com', documentation: 'https://mailchimp.com/developer/marketing-api/', support: 'https://mailchimp.com/help/' },
+              setupSteps: [
+                { title: 'Create Mailchimp Account', description: 'Go to https://mailchimp.com/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to Account > Extras > API keys and generate a new key' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'hubspot', name: 'HubSpot', category: 'marketing', description: 'HubSpot CRM and marketing automation', icon: 'hubspot', connectionType: 'api',
+              capabilities: 'Retrieve, create, and update CRM objects; manage contacts, companies, deals, tasks, and notes. Search and filter CRM contacts, companies, and deals. Create tasks, notes, and manage object associations. Access invoices, products, and subscription data.',
+              links: { website: 'https://www.hubspot.com', documentation: 'https://developers.hubspot.com/', support: 'https://help.hubspot.com/' },
+              setupSteps: [
+                { title: 'Create HubSpot Account', description: 'Go to https://www.hubspot.com/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to Settings > Integrations > API Key' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'salesforce', name: 'Salesforce', category: 'marketing', description: 'Salesforce CRM and customer management', icon: 'salesforce', connectionType: 'api',
+              capabilities: 'Manage Salesforce CRM objects including accounts, contacts, opportunities, leads, and cases. Create, update, and query records using Salesforce REST API.',
+              links: { website: 'https://www.salesforce.com', documentation: 'https://developer.salesforce.com/docs', support: 'https://help.salesforce.com/' },
+              setupSteps: [
+                { title: 'Create Salesforce Account', description: 'Go to https://www.salesforce.com/ and create an account' },
+                { title: 'Get Connected App', description: 'Create a Connected App in Setup > App Manager' },
+                { title: 'Get Consumer Key/Secret', description: 'Copy Consumer Key and Consumer Secret from the app' },
+                { title: 'Configure', description: 'Enter your Salesforce credentials below' }
+              ]
+            },
+            
+            // Food Delivery Services (API-only)
+            { id: 'zomato', name: 'Zomato', category: 'food-delivery', description: 'Food delivery and restaurant discovery platform', icon: 'zomato', connectionType: 'api',
+              capabilities: 'Access restaurant data, menus, reviews, and order tracking. Manage food delivery integration and restaurant listings.',
+              links: { website: 'https://www.zomato.com', documentation: 'https://developers.zomato.com', support: 'https://www.zomato.com/contact' },
+              setupSteps: [
+                { title: 'Create Zomato Partner Account', description: 'Go to https://www.zoma.to/partner and create a partner account' },
+                { title: 'Get API Key', description: 'Navigate to Developer Portal and apply for API access' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'swiggy', name: 'Swiggy', category: 'food-delivery', description: 'Food delivery platform - restaurants, orders, delivery tracking', icon: 'swiggy', connectionType: 'api',
+              capabilities: 'Access restaurant data, menu items, and order information. Manage food delivery orders and tracking.',
+              links: { website: 'https://www.swiggy.com', documentation: 'https://developers.swiggy.com', support: 'https://support.swiggy.com/' },
+              setupSteps: [
+                { title: 'Create Swiggy Partner Account', description: 'Go to https://partner.swiggy.com/ and create a partner account' },
+                { title: 'Get API Credentials', description: 'Contact Swiggy for API access credentials' },
+                { title: 'Configure', description: 'Enter your API credentials below' }
+              ]
+            },
+            { id: 'ubereats', name: 'Uber Eats', category: 'food-delivery', description: 'Food delivery platform - restaurants, orders, delivery tracking', icon: 'ubereats', connectionType: 'api',
+              capabilities: 'Access restaurant data, menus, and order information. Manage food delivery orders and real-time tracking.',
+              links: { website: 'https://www.ubereats.com', documentation: 'https://developer.uber.com', support: 'https://help.uber.com/' },
+              setupSteps: [
+                { title: 'Create Uber Eats Partner Account', description: 'Go to https://www.ubereats.com/ and create a restaurant partner account' },
+                { title: 'Get API Access', description: 'Navigate to Uber Developer Portal and apply for Eats API' },
+                { title: 'Configure', description: 'Enter your Uber API credentials below' }
+              ]
+            },
+            
+            // Logistics Services (API-only)
+            { id: 'bluedart', name: 'Blue Dart Express', category: 'logistics', description: 'Indian logistics and courier services with shipment tracking', icon: 'bluedart', connectionType: 'api',
+              capabilities: 'Track shipments, create bookings, and manage logistics operations. Access courier services across India.',
+              links: { website: 'https://www.bluedart.com', documentation: 'https://www.bluedart.com/api', support: 'https://www.bluedart.com/support' },
+              setupSteps: [
+                { title: 'Create Blue Dart Account', description: 'Go to https://www.bluedart.com/ and create a shipper account' },
+                { title: 'Get API Credentials', description: 'Contact Blue Dart for API access credentials' },
+                { title: 'Configure', description: 'Enter your Blue Dart API credentials below' }
+              ]
+            },
+            { id: 'dtdc', name: 'DTDC', category: 'logistics', description: 'Indian logistics and courier services with shipment tracking', icon: 'dtdc', connectionType: 'api',
+              capabilities: 'Track shipments, create bookings, and manage logistics operations. Access courier services across India.',
+              links: { website: 'https://www.dtdc.in', documentation: 'https://www.dtdc.in/api', support: 'https://www.dtdc.in/support' },
+              setupSteps: [
+                { title: 'Create DTDC Account', description: 'Go to https://www.dtdc.in/ and create a business account' },
+                { title: 'Get API Credentials', description: 'Contact DTDC for API access credentials' },
+                { title: 'Configure', description: 'Enter your DTDC API credentials below' }
+              ]
+            },
+            { id: 'ecomexpress', name: 'Ecom Express', category: 'logistics', description: 'Indian logistics and e-commerce delivery services', icon: 'ecomexpress', connectionType: 'api',
+              capabilities: 'Track e-commerce shipments, create bookings, and manage logistics operations. Access delivery services across India.',
+              links: { website: 'https://www.ecomexpress.in', documentation: 'https://www.ecomexpress.in/api', support: 'https://www.ecomexpress.in/support' },
+              setupSteps: [
+                { title: 'Create Ecom Express Account', description: 'Go to https://www.ecomexpress.in/ and create a shipper account' },
+                { title: 'Get API Credentials', description: 'Contact Ecom Express for API access credentials' },
+                { title: 'Configure', description: 'Enter your Ecom Express API credentials below' }
+              ]
+            },
+            { id: 'xpressbees', name: 'Xpressbees', category: 'logistics', description: 'Indian logistics and e-commerce delivery services', icon: 'xpressbees', connectionType: 'api',
+              capabilities: 'Track e-commerce shipments, create bookings, and manage logistics operations. Access delivery services across India.',
+              links: { website: 'https://www.xpressbees.com', documentation: 'https://www.xpressbees.com/api', support: 'https://www.xpressbees.com/support' },
+              setupSteps: [
+                { title: 'Create Xpressbees Account', description: 'Go to https://www.xpressbees.com/ and create a shipper account' },
+                { title: 'Get API Credentials', description: 'Contact Xpressbees for API access credentials' },
+                { title: 'Configure', description: 'Enter your Xpressbees API credentials below' }
+              ]
+            },
+            { id: 'indiapost', name: 'India Post', category: 'logistics', description: 'Indian postal services and logistics', icon: 'indiapost', connectionType: 'api',
+              capabilities: 'Track postal shipments, manage logistics operations, and access India Post services across the country.',
+              links: { website: 'https://www.indiapost.gov.in', documentation: 'https://www.indiapost.gov.in/api', support: 'https://www.indiapost.gov.in/support' },
+              setupSteps: [
+                { title: 'Create India Post Account', description: 'Go to https://www.indiapost.gov.in/ and create a business account' },
+                { title: 'Get API Access', description: 'Contact India Post for API access credentials' },
+                { title: 'Configure', description: 'Enter your India Post API credentials below' }
+              ]
+            },
+            { id: 'safexpress', name: 'Safexpress', category: 'logistics', description: 'Indian logistics and supply chain services', icon: 'safexpress', connectionType: 'api',
+              capabilities: 'Track shipments, manage supply chain operations, and access logistics services across India.',
+              links: { website: 'https://www.safexpress.com', documentation: 'https://www.safexpress.com/api', support: 'https://www.safexpress.com/support' },
+              setupSteps: [
+                { title: 'Create Safexpress Account', description: 'Go to https://www.safexpress.com/ and create a shipper account' },
+                { title: 'Get API Credentials', description: 'Contact Safexpress for API access credentials' },
+                { title: 'Configure', description: 'Enter your Safexpress API credentials below' }
+              ]
+            },
+            { id: 'ekart', name: 'Ekart Logistics', category: 'logistics', description: 'Indian logistics and e-commerce delivery services', icon: 'ekart', connectionType: 'api',
+              capabilities: 'Track e-commerce shipments, manage logistics operations, and access delivery services across India.',
+              links: { website: 'https://www.ekartlogistics.com', documentation: 'https://www.ekartlogistics.com/api', support: 'https://www.ekartlogistics.com/support' },
+              setupSteps: [
+                { title: 'Create Ekart Account', description: 'Go to https://www.ekartlogistics.com/ and create a partner account' },
+                { title: 'Get API Credentials', description: 'Contact Ekart for API access credentials' },
+                { title: 'Configure', description: 'Enter your Ekart API credentials below' }
+              ]
+            },
+            { id: 'delhivery', name: 'Delhivery', category: 'logistics', description: 'Indian logistics and e-commerce delivery services', icon: 'delhivery', connectionType: 'api',
+              capabilities: 'Track e-commerce shipments, manage logistics operations, and access delivery services across India.',
+              links: { website: 'https://www.delhivery.com', documentation: 'https://www.delhivery.com/api', support: 'https://www.delhivery.com/support' },
+              setupSteps: [
+                { title: 'Create Delhivery Account', description: 'Go to https://www.delhivery.com/ and create a shipper account' },
+                { title: 'Get API Credentials', description: 'Contact Delhivery for API access credentials' },
+                { title: 'Configure', description: 'Enter your Delhivery API credentials below' }
+              ]
+            },
+            
+            // Storage & Scheduling (API-based)
+            { id: 'calendly', name: 'Calendly', category: 'cloud', description: 'Calendly scheduling and appointment automation', icon: 'calendly', connectionType: 'api',
+              capabilities: 'Manage scheduling, calendar events, and appointments. Create booking pages and integrate with calendar systems.',
+              links: { website: 'https://calendly.com', documentation: 'https://developer.calendly.com', support: 'https://help.calendly.com/' },
+              setupSteps: [
+                { title: 'Create Calendly Account', description: 'Go to https://calendly.com/ and create an account' },
+                { title: 'Get API Key', description: 'Navigate to Integrations > API & Webhooks and create an API key' },
+                { title: 'Configure', description: 'Paste your API key below' }
+              ]
+            },
+            { id: 'dropbox', name: 'Dropbox', category: 'cloud', description: 'Dropbox file storage and collaboration', icon: 'dropbox', connectionType: 'workspace',
+              capabilities: 'Access and manage files, folders, and shared content. Upload, download, and collaborate on documents.',
+              links: { website: 'https://www.dropbox.com', documentation: 'https://www.dropbox.com/developers', support: 'https://help.dropbox.com/' },
+              setupSteps: [
+                { title: 'Create Dropbox Account', description: 'Go to https://www.dropbox.com/ and create an account' },
+                { title: 'Create App', description: 'Navigate to https://www.dropbox.com/developers/apps and create a new app' },
+                { title: 'Generate Token', description: 'Generate an access token from the app settings' },
+                { title: 'Configure', description: 'Paste your access token below' }
+              ]
+            },
+            { id: 'google-drive', name: 'Google Drive', category: 'cloud', description: 'Google Drive cloud storage and file management', icon: 'google-drive', connectionType: 'workspace',
+              capabilities: 'Access and manage Google Drive files, folders, and shared content. Upload, download, and collaborate on documents.',
+              links: { website: 'https://www.google.com/drive', documentation: 'https://developers.google.com/drive', support: 'https://support.google.com/drive/' },
+              setupSteps: [
+                { title: 'Create Google Account', description: 'Go to https://www.google.com/ and create an account' },
+                { title: 'Create Project', description: 'Go to Google Cloud Console and create a new project' },
+                { title: 'Enable Drive API', description: 'Enable Google Drive API in the project' },
+                { title: 'Create OAuth Credentials', description: 'Create OAuth 2.0 credentials in Google Cloud Console' },
+                { title: 'Configure', description: 'Paste your OAuth credentials below' }
+              ]
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let configuredConnectors = new Set();
+        let currentSetupStep = 0;
+
+        function updateStats() {
+            const totalConnectors = connectors.length;
+            const uniqueCategories = [...new Set(connectors.map(c => c.category))];
+            const totalCategories = uniqueCategories.length;
+            
+            document.getElementById('totalConnectors').textContent = totalConnectors;
+            document.getElementById('totalCategories').textContent = totalCategories;
+        }
+
+        function renderConnectors() {
+            const grid = document.getElementById('connectorsGrid');
+            const filteredConnectors = connectors.filter(connector => {
+                const matchesFilter = currentFilter === 'all' || connector.category === currentFilter;
+                const matchesSearch = connector.name.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                                  connector.description.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            grid.innerHTML = filteredConnectors.map(connector => {
+                const isConfigured = configuredConnectors.has(connector.id);
+                return `
+                <div class="connector-card ${isConfigured ? 'configured' : ''}" onclick="viewConnector('${connector.id}')">
+                    <div class="connector-header">
+                        <div class="connector-icon icon-${connector.id}"></div>
+                        <div class="connector-info">
+                            <h3>${connector.name}</h3>
+                            <span class="connector-category">${connector.category}</span>
+                            ${isConfigured ? '<span class="configured-badge">✓ Configured</span>' : ''}
+                        </div>
+                    </div>
+                    <div class="connector-description">${connector.description}</div>
+                    <div class="connector-actions">
+                        <button class="action-btn add-btn" onclick="event.stopPropagation(); openConfigModal('${connector.id}')">
+                            ${isConfigured ? 'Edit Config' : 'Add'}
+                        </button>
+                        <button class="action-btn view-btn" onclick="event.stopPropagation(); viewConnector('${connector.id}')">View Code</button>
+                        <button class="action-btn copy-btn" onclick="event.stopPropagation(); copyCode('${connector.id}')">Copy</button>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function viewConnector(id) {
+            const modal = document.getElementById('codeModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            
+            const connector = connectors.find(c => c.id === id);
+            title.textContent = `${connector.name} - Agent Router Connector`;
+            
+            body.innerHTML = `
+                <div style="margin-bottom: 15px;">
+                    <strong>Category:</strong> ${connector.category}<br>
+                    <strong>Description:</strong> ${connector.description}
+                </div>
+                <div>
+                    <strong>Agent Router Integration:</strong>
+                    <div class="code-block">
+const { create } = require('./CONNECTOR');
+const ${connector.id} = create('${connector.id}', { 
+    apiKey: 'your-api-key'
+});
+
+// Authenticate with the service
+await ${connector.id}.authenticate();
+
+// Use the connector in your agent
+const result = await ${connector.id}.execute('action', { 
+    // Your agent's parameters
+});
+                    </div>
+                </div>
+                <div style="margin-top: 15px;">
+                    <button class="action-btn view-btn" onclick="window.open('./${connector.id}-connector.js', '_blank')">Open File</button>
+                    <button class="action-btn copy-btn" onclick="copyCode('${connector.id}')">Copy Code</button>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('codeModal').style.display = 'none';
+        }
+
+        function copyCode(id) {
+            const text = `const { create } = require('./CONNECTOR');
+const ${id} = create('${id}', { 
+    apiKey: 'your-api-key'
+});
+await ${id}.authenticate();
+const result = await ${id}.execute('action', {});`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Code copied to clipboard!');
+            });
+        }
+
+        function openConfigModal(id) {
+            const modal = document.getElementById('configModal');
+            const title = document.getElementById('configTitle');
+            const body = document.getElementById('configBody');
+            const connector = connectors.find(c => c.id === id);
+            
+            title.textContent = `Configure ${connector.name}`;
+            currentSetupStep = 0;
+            
+            // Show connection confirmation first
+            renderConnectionConfirmation(connector);
+            modal.style.display = 'block';
+        }
+
+        function renderConnectionConfirmation(connector) {
+            const body = document.getElementById('configBody');
+            
+            body.innerHTML = `
+                <div class="connection-confirmation">
+                    <div class="confirmation-icon icon-${connector.id}"></div>
+                    <h3>Connect ${connector.name} with Agent Router?</h3>
+                    <p>Allow Agent Router to access your ${connector.name} account to enable integration features.</p>
+                    <div class="confirmation-actions">
+                        <button class="action-btn cancel-btn" onclick="closeConfigModal()">No, Go Back</button>
+                        <button class="action-btn save-btn" onclick="showPermissionScreen('${connector.id}')">Yes, Connect</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showPermissionScreen(id) {
+            const connector = connectors.find(c => c.id === id);
+            
+            // Show connector overview with capabilities and documentation links
+            renderConnectorOverview(connector);
+        }
+
+        function renderConnectorOverview(connector) {
+            const body = document.getElementById('configBody');
+            
+            const capabilities = connector.capabilities || `Connect your ${connector.name} account to enable integration features.`;
+            const links = connector.links || { website: '', documentation: '', support: '' };
+            
+            body.innerHTML = `
+                <div class="connector-overview">
+                    <div class="overview-icon icon-${connector.id}"></div>
+                    <h3>${connector.name}</h3>
+                    <div class="capabilities-section">
+                        <h4>Capabilities</h4>
+                        <p>${capabilities}</p>
+                    </div>
+                    <div class="overview-section">
+                        <h4>Overview</h4>
+                        <p>${connector.description}</p>
+                    </div>
+                    <div class="links-section">
+                        <h4>Links</h4>
+                        <div class="links-list">
+                            ${links.website ? `<a href="${links.website}" target="_blank" rel="noopener noreferrer" class="link-item">🌐 Website</a>` : ''}
+                            ${links.documentation ? `<a href="${links.documentation}" target="_blank" rel="noopener noreferrer" class="link-item">📚 Documentation</a>` : ''}
+                            ${links.support ? `<a href="${links.support}" target="_blank" rel="noopener noreferrer" class="link-item">💬 Support</a>` : ''}
+                        </div>
+                    </div>
+                    <div class="overview-actions">
+                        <button class="action-btn cancel-btn" onclick="closeConfigModal()">Cancel</button>
+                        <button class="action-btn save-btn" onclick="proceedToSetup('${connector.id}')">Connect</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showWorkspaceScreen(id) {
+            const connector = connectors.find(c => c.id === id);
+            
+            // Skip workspace screen for API-only connectors
+            if (connector.connectionType === 'api') {
+                showAllowAccessScreen(id);
+            } else {
+                renderWorkspaceScreen(connector);
+            }
+        }
+
+        function showResourceScreen(id) {
+            const connector = connectors.find(c => c.id === id);
+            
+            // Skip resource screen for API-only connectors
+            if (connector.connectionType === 'api') {
+                showAllowAccessScreen(id);
+            } else {
+                renderResourceScreen(connector);
+            }
+        }
+
+        function renderPermissionScreen(connector) {
+            const body = document.getElementById('configBody');
+            
+            // Define permissions based on connector category
+            const permissions = getConnectorPermissions(connector);
+            
+            body.innerHTML = `
+                <div class="permission-screen">
+                    <h3>Grant Permissions to Agent Router</h3>
+                    <p>Select the permissions you want to grant to Agent Router for ${connector.name}:</p>
+                    <div class="permissions-list">
+                        ${permissions.map((perm, index) => `
+                            <div class="permission-item">
+                                <input type="checkbox" id="perm-${index}" class="permission-checkbox" ${perm.required ? 'checked disabled' : ''}>
+                                <label for="perm-${index}">
+                                    <strong>${perm.title}</strong>
+                                    <span>${perm.description}</span>
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="permission-actions">
+                        <button class="action-btn cancel-btn" onclick="closeConfigModal()">Cancel</button>
+                        <button class="action-btn save-btn" onclick="showWorkspaceScreen('${connector.id}')">Next</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getConnectorPermissions(connector) {
+            const permissionMap = {
+                'notion': [
+                    { title: 'View Pages', description: 'Agent Router will be able to view pages you select in the next step. You can also share pages later with Agent Router in Notion.', required: true },
+                    { title: 'Edit Pages', description: 'Agent Router will be able to edit pages you select in the next step. You can also share pages later with Agent Router in Notion.', required: false },
+                    { title: 'Add Content', description: 'Agent Router will be able to add new content or sub-pages to pages you select in the next step. You can also share pages later with Agent Router in Notion.', required: false },
+                    { title: 'Workspace Member Info', description: 'Agent Router will be able to see basic information about all workspace members and guest data, including their names, profile images, and email addresses.', required: false }
+                ],
+                'google-drive': [
+                    { title: 'View Files', description: 'Agent Router will be able to view files and folders you select.', required: true },
+                    { title: 'Edit Files', description: 'Agent Router will be able to edit files you select.', required: false },
+                    { title: 'Upload Files', description: 'Agent Router will be able to upload new files to folders you select.', required: false }
+                ],
+                'dropbox': [
+                    { title: 'View Files', description: 'Agent Router will be able to view files and folders you select.', required: true },
+                    { title: 'Edit Files', description: 'Agent Router will be able to edit files you select.', required: false },
+                    { title: 'Upload Files', description: 'Agent Router will be able to upload new files to folders you select.', required: false }
+                ],
+                'slack': [
+                    { title: 'Read Messages', description: 'Agent Router will be able to read messages from channels you select.', required: true },
+                    { title: 'Post Messages', description: 'Agent Router will be able to post messages to channels you select.', required: false },
+                    { title: 'Channel Info', description: 'Agent Router will be able to see channel information and member lists.', required: false }
+                ],
+                'github': [
+                    { title: 'View Repositories', description: 'Agent Router will be able to view repositories you select.', required: true },
+                    { title: 'Edit Repositories', description: 'Agent Router will be able to edit repositories you select.', required: false },
+                    { title: 'Create Issues', description: 'Agent Router will be able to create issues in repositories you select.', required: false }
+                ],
+                'default': [
+                    { title: 'Read Access', description: `Agent Router will be able to read data from your ${connector.name} account.`, required: true },
+                    { title: 'Write Access', description: `Agent Router will be able to write data to your ${connector.name} account.`, required: false }
+                ]
+            };
+            
+            return permissionMap[connector.id] || permissionMap[connector.category] || permissionMap['default'];
+        }
+
+        function showWorkspaceScreen(id) {
+            const connector = connectors.find(c => c.id === id);
+            renderWorkspaceScreen(connector);
+        }
+
+        function renderWorkspaceScreen(connector) {
+            const body = document.getElementById('configBody');
+            
+            const workspaceOptions = getWorkspaceOptions(connector);
+            
+            body.innerHTML = `
+                <div class="workspace-screen">
+                    <h3>Select Workspace or Account</h3>
+                    <p>Choose the workspace or account you want to connect with Agent Router:</p>
+                    <div class="workspace-list">
+                        ${workspaceOptions.map((ws, index) => `
+                            <div class="workspace-item" onclick="selectWorkspace('${connector.id}', ${index})">
+                                <div class="workspace-radio">
+                                    <input type="radio" name="workspace" id="workspace-${index}" ${index === 0 ? 'checked' : ''}>
+                                    <label for="workspace-${index}">
+                                        <strong>${ws.name}</strong>
+                                        <span>${ws.type}</span>
+                                    </label>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="workspace-actions">
+                        <button class="action-btn cancel-btn" onclick="showPermissionScreen('${connector.id}')">Back</button>
+                        <button class="action-btn save-btn" onclick="showResourceScreen('${connector.id}')">Next</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getWorkspaceOptions(connector) {
+            const workspaceMap = {
+                'notion': [
+                    { name: 'Personal Workspace', type: 'Private - Only you' },
+                    { name: 'Team Workspace', type: 'Shared with team members' }
+                ],
+                'google-drive': [
+                    { name: 'My Drive', type: 'Personal storage' },
+                    { name: 'Shared Drives', type: 'Team storage' }
+                ],
+                'dropbox': [
+                    { name: 'Personal Dropbox', type: 'Private storage' },
+                    { name: 'Team Dropbox', type: 'Shared team storage' }
+                ],
+                'slack': [
+                    { name: 'Personal Workspace', type: 'Your own workspace' },
+                    { name: 'Team Workspace', type: 'Shared with team' }
+                ],
+                'default': [
+                    { name: 'Personal Account', type: 'Private access' },
+                    { name: 'Team Account', type: 'Shared access' }
+                ]
+            };
+            
+            return workspaceMap[connector.id] || workspaceMap[connector.category] || workspaceMap['default'];
+        }
+
+        function selectWorkspace(id, index) {
+            // Handle workspace selection
+            const radios = document.querySelectorAll('input[name="workspace"]');
+            radios.forEach((radio, i) => {
+                radio.checked = (i === index);
+            });
+        }
+
+        function showResourceScreen(id) {
+            const connector = connectors.find(c => c.id === id);
+            renderResourceScreen(connector);
+        }
+
+        function renderResourceScreen(connector) {
+            const body = document.getElementById('configBody');
+            
+            const resourceLabel = getResourceLabel(connector);
+            
+            body.innerHTML = `
+                <div class="resource-screen">
+                    <h3>Select ${resourceLabel}</h3>
+                    <p>Choose the ${resourceLabel.toLowerCase()} you want Agent Router to access:</p>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <input type="checkbox" id="resource-all" class="resource-checkbox">
+                            <label for="resource-all">
+                                <strong>All ${resourceLabel}</strong>
+                                <span>Grant access to all ${resourceLabel.toLowerCase()}</span>
+                            </label>
+                        </div>
+                        <div class="resource-item">
+                            <input type="checkbox" id="resource-select" class="resource-checkbox">
+                            <label for="resource-select">
+                                <strong>Select Specific ${resourceLabel}</strong>
+                                <span>Choose specific ${resourceLabel.toLowerCase()} to share</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="resource-actions">
+                        <button class="action-btn cancel-btn" onclick="showWorkspaceScreen('${connector.id}')">Back</button>
+                        <button class="action-btn save-btn" onclick="showAllowAccessScreen('${connector.id}')">Next</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getResourceLabel(connector) {
+            const labelMap = {
+                'notion': 'Pages',
+                'google-drive': 'Files/Folders',
+                'dropbox': 'Files/Folders',
+                'slack': 'Channels',
+                'github': 'Repositories',
+                'default': 'Resources'
+            };
+            
+            return labelMap[connector.id] || labelMap[connector.category] || labelMap['default'];
+        }
+
+        function showAllowAccessScreen(id) {
+            const connector = connectors.find(c => c.id === id);
+            renderAllowAccessScreen(connector);
+        }
+
+        function renderAllowAccessScreen(connector) {
+            const body = document.getElementById('configBody');
+            
+            body.innerHTML = `
+                <div class="allow-access-screen">
+                    <div class="access-icon icon-${connector.id}"></div>
+                    <h3>Allow Agent Router to access ${connector.name}?</h3>
+                    <p>Agent Router will have access to your ${connector.name} account based on the permissions and resources you've selected.</p>
+                    <div class="access-summary">
+                        <h4>Summary of Access:</h4>
+                        <ul>
+                            <li>✓ Connection to ${connector.name}</li>
+                            <li>✓ Selected permissions granted</li>
+                            <li>✓ Workspace/Account selected</li>
+                            <li>✓ Resources selected for access</li>
+                        </ul>
+                    </div>
+                    <div class="access-actions">
+                        <button class="action-btn cancel-btn" onclick="closeConfigModal()">Cancel</button>
+                        <button class="action-btn save-btn" onclick="proceedToSetup('${connector.id}')">Allow Access</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function proceedToSetup(id) {
+            const connector = connectors.find(c => c.id === id);
+            currentSetupStep = 0;
+            renderSetupWizard(connector);
+        }
+
+        function renderSetupWizard(connector) {
+            const body = document.getElementById('configBody');
+            const steps = connector.setupSteps || [
+                { title: 'Get API Key', description: `Go to ${connector.name} and get your API key` },
+                { title: 'Configure', description: 'Paste your API key below' }
+            ];
+            
+            if (currentSetupStep >= steps.length) {
+                // Show configuration form
+                body.innerHTML = `
+                    <div class="config-form">
+                        <div class="setup-complete">
+                            <div class="check-icon">✓</div>
+                            <h3>Setup Complete!</h3>
+                            <p>You've completed all the setup steps. Now configure your connector.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="apiKey">API Key *</label>
+                            <input type="password" id="apiKey" placeholder="Enter your API key" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apiSecret">API Secret (optional)</label>
+                            <input type="password" id="apiSecret" placeholder="Enter your API secret">
+                        </div>
+                        <div class="form-group">
+                            <label for="environment">Environment</label>
+                            <select id="environment">
+                                <option value="production">Production</option>
+                                <option value="sandbox" selected>Sandbox</option>
+                                <option value="development">Development</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="customConfig">Custom Configuration (JSON)</label>
+                            <textarea id="customConfig" rows="3" placeholder='{"custom": "settings"}'></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button class="action-btn cancel-btn" onclick="closeConfigModal()">Cancel</button>
+                            <button class="action-btn save-btn" onclick="saveConfig('${connector.id}')">Save Configuration</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Show current step
+                const step = steps[currentSetupStep];
+                const progress = ((currentSetupStep + 1) / steps.length) * 100;
+                
+                // Convert URLs to clickable links
+                const linkifiedDescription = step.description.replace(
+                    /(https?:\/\/[^\s]+)/g,
+                    '<a href="$1" target="_blank" rel="noopener noreferrer" style="color: #10b981; text-decoration: underline;">$1</a>'
+                );
+                
+                body.innerHTML = `
+                    <div class="setup-wizard">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${progress}%"></div>
+                        </div>
+                        <div class="step-indicator">Step ${currentSetupStep + 1} of ${steps.length}</div>
+                        
+                        <div class="step-content">
+                            <h3>${step.title}</h3>
+                            <p>${linkifiedDescription}</p>
+                        </div>
+                        
+                        <div class="step-actions">
+                            ${currentSetupStep > 0 ? 
+                                `<button class="action-btn cancel-btn" onclick="previousStep()">Previous</button>` : 
+                                ''}
+                            ${currentSetupStep < steps.length - 1 ? 
+                                `<button class="action-btn save-btn" onclick="nextStep('${connector.id}')">Next</button>` : 
+                                `<button class="action-btn save-btn" onclick="nextStep('${connector.id}')">Complete Setup</button>`}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function nextStep(id) {
+            const connector = connectors.find(c => c.id === id);
+            currentSetupStep++;
+            renderSetupWizard(connector);
+        }
+
+        function previousStep() {
+            currentSetupStep--;
+            const connector = connectors.find(c => c.id === document.getElementById('configTitle').textContent.replace('Configure ', ''));
+            renderSetupWizard(connector);
+        }
+
+        function closeConfigModal() {
+            document.getElementById('configModal').style.display = 'none';
+        }
+
+        function saveConfig(id) {
+            const apiKey = document.getElementById('apiKey').value;
+            const apiSecret = document.getElementById('apiSecret').value;
+            const environment = document.getElementById('environment').value;
+            const customConfig = document.getElementById('customConfig').value;
+            
+            if (!apiKey) {
+                alert('API Key is required!');
+                return;
+            }
+            
+            // Save configuration (in a real app, this would be sent to a backend)
+            const config = {
+                apiKey,
+                apiSecret,
+                environment,
+                customConfig: customConfig ? JSON.parse(customConfig) : null,
+                configuredAt: new Date().toISOString()
+            };
+            
+            // Store in localStorage
+            localStorage.setItem(`connector_${id}_config`, JSON.stringify(config));
+            
+            // Mark as configured
+            configuredConnectors.add(id);
+            localStorage.setItem('configuredConnectors', JSON.stringify([...configuredConnectors]));
+            
+            // Update UI
+            renderConnectors();
+            closeConfigModal();
+            
+            alert(`${connectors.find(c => c.id === id).name} configured successfully!`);
+        }
+
+        // Load saved configurations on page load
+        function loadConfigurations() {
+            const saved = localStorage.getItem('configuredConnectors');
+            if (saved) {
+                configuredConnectors = new Set(JSON.parse(saved));
+            }
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderConnectors();
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.category;
+                renderConnectors();
+            });
+        });
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('codeModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Initial render
+        loadConfigurations();
+        updateStats();
+        renderConnectors();
+    </script>
+</body>
+</html>
