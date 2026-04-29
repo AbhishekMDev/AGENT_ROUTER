@@ -73,13 +73,16 @@
 
         .workflow-container {
             width: 100%;
-            height: calc(100vh - 70px);
+            height: calc(100vh - 122px);
             position: relative;
             overflow: auto;
-            margin-top: 70px;
+            margin-top: 122px;
             background: 
                 radial-gradient(circle at 1px 1px, var(--grid-dot) 1px, transparent 0);
             background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
         }
 
         .header {
@@ -89,13 +92,15 @@
             right: 0;
             background: rgba(30, 30, 30, 0.95);
             backdrop-filter: blur(10px);
-            padding: 15px 30px;
+            padding: 8px 20px;
             display: flex;
             align-items: center;
-            gap: 20px;
+            justify-content: space-between;
+            gap: 12px;
             border-bottom: 1px solid #333;
             z-index: 1000;
             transition: background 0.3s ease, border-color 0.3s ease;
+            height: 64px;
         }
 
         [data-theme="light"] .header {
@@ -103,34 +108,81 @@
             border-bottom: 1px solid var(--border-primary);
         }
 
-        .header h1 {
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .header-left .header-workflow-info {
+            align-items: flex-start;
+        }
+
+        .header-left .header-workflow-info .workflow-name-input {
+            text-align: left;
+            max-width: 220px;
+            font-size: 1em;
+        }
+
+        .header-left .header-workflow-info .workflow-desc-input {
+            text-align: left;
+            max-width: 260px;
+            font-size: 0.75em;
+        }
+
+        .workflow-name-input {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
             color: var(--text-primary);
-            font-size: 1.5em;
-            margin-right: auto;
+            font-size: 1em;
+            font-weight: 600;
+            padding: 4px 8px;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            max-width: 200px;
         }
 
-        .header h1 span {
-            display: inline-block;
-            animation: slideIn 3s ease-in-out infinite;
+        .workflow-name-input:hover {
+            border-color: var(--border-secondary);
         }
 
-        @keyframes slideIn {
-            0% {
-                transform: translateX(-100%) scale(0.8);
-                opacity: 0;
-            }
-            20% {
-                transform: translateX(0) scale(1);
-                opacity: 1;
-            }
-            80% {
-                transform: translateX(0) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translateX(100%) scale(0.8);
-                opacity: 0;
-            }
+        .workflow-name-input:focus {
+            border-color: var(--accent);
+            background: var(--bg-tertiary);
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-workflow-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .header-workflow-info .workflow-name-input {
+            text-align: right;
+            max-width: 180px;
+            font-size: 0.95em;
+        }
+
+        .header-workflow-info .workflow-desc-input {
+            text-align: right;
+            max-width: 200px;
+            font-size: 0.7em;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
         }
 
         .header-actions {
@@ -140,13 +192,13 @@
         }
 
         .action-btn {
-            padding: 6px 10px;
+            padding: 4px 8px;
             border: 1px solid var(--border-secondary);
-            border-radius: 6px;
+            border-radius: 4px;
             background: var(--bg-tertiary);
             color: var(--text-primary);
             cursor: pointer;
-            font-size: 0.75em;
+            font-size: 0.7em;
             font-weight: 500;
             transition: all 0.2s ease;
             white-space: nowrap;
@@ -163,29 +215,370 @@
             transform: scale(0.98);
         }
 
+        .header-dropdown {
+            position: relative;
+        }
+
+        .header-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 4px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-secondary);
+            border-radius: 6px;
+            box-shadow: 0 8px 24px var(--shadow);
+            min-width: 160px;
+            z-index: 2000;
+            overflow: hidden;
+            animation: dropdownFadeIn 0.15s ease;
+        }
+
+        .header-dropdown-menu.show {
+            display: block;
+        }
+
+        @keyframes dropdownFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-dropdown-menu .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            font-size: 0.78em;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background 0.15s ease;
+            white-space: nowrap;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .header-dropdown-menu .dropdown-item:hover {
+            background: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .header-dropdown-menu .dropdown-item.danger:hover {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .header-dropdown-menu .dropdown-divider {
+            height: 1px;
+            background: var(--border-primary);
+            margin: 4px 0;
+        }
+
+        .dropdown-item svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .dropdown-item .icon-purple { color: #a855f7; }
+        .dropdown-item .icon-blue { color: #3b82f6; }
+        .dropdown-item .icon-accent { color: var(--accent); }
+        .dropdown-item .icon-amber { color: #f59e0b; }
+        .dropdown-item .icon-violet { color: #8b5cf6; }
+        .dropdown-item .icon-green { color: #22c55e; }
+        .dropdown-item .icon-red { color: #ef4444; }
+        .dropdown-item .icon-gray { color: #9ca3af; }
+
+        .dropdown-item:hover .icon-purple,
+        .dropdown-item:hover .icon-blue,
+        .dropdown-item:hover .icon-accent,
+        .dropdown-item:hover .icon-amber,
+        .dropdown-item:hover .icon-violet,
+        .dropdown-item:hover .icon-green,
+        .dropdown-item:hover .icon-gray {
+            color: #fff;
+        }
+
+        .dropdown-item.danger:hover .icon-red,
+        .dropdown-item.danger:hover .icon-gray {
+            color: #fff;
+        }
+
+        /* Workflow Description Input */
+        .workflow-desc-input {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            color: var(--text-secondary);
+            font-size: 0.72em;
+            font-weight: 400;
+            padding: 2px 8px;
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            max-width: 260px;
+            width: 100%;
+        }
+
+        .workflow-desc-input:hover {
+            border-color: var(--border-secondary);
+        }
+
+        .workflow-desc-input:focus {
+            border-color: var(--accent);
+            background: var(--bg-tertiary);
+            color: var(--text-tertiary);
+        }
+
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px var(--shadow);
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            font-size: 0.85em;
+        }
+
+        .toast-notification.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+
+        .toast-icon {
+            font-size: 1.2em;
+        }
+
+        .toast-message {
+            color: var(--text-primary);
+        }
+
+        /* Share Modal Overlay */
+        .share-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-modal-overlay.show {
+            display: flex;
+        }
+
+        .share-modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-secondary);
+            border-radius: 12px;
+            padding: 24px;
+            width: 420px;
+            max-width: 90vw;
+            box-shadow: 0 16px 48px var(--shadow);
+        }
+
+        .share-modal h3 {
+            font-size: 1.1em;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .share-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .share-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid var(--border-secondary);
+            border-radius: 8px;
+            background: var(--bg-tertiary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85em;
+            color: var(--text-primary);
+        }
+
+        .share-option:hover {
+            border-color: var(--accent);
+            background: var(--bg-quaternary);
+        }
+
+        .share-option svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .share-link-box {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .share-link-box input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid var(--border-secondary);
+            border-radius: 6px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            font-size: 0.8em;
+            outline: none;
+        }
+
+        .share-link-box button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .share-link-box button:hover {
+            background: var(--accent-hover);
+        }
+
+        .share-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.3em;
+            cursor: pointer;
+        }
+
         .zoom-controls {
             display: flex;
             gap: 5px;
         }
 
         .zoom-btn {
-            padding: 8px 12px;
+            padding: 4px 8px;
             border: 1px solid var(--border-secondary);
-            border-radius: 6px;
+            border-radius: 4px;
             background: var(--bg-tertiary);
             color: var(--text-primary);
             cursor: pointer;
-            font-size: 0.9em;
+            font-size: 0.8em;
         }
 
         .zoom-btn:hover {
             background: var(--bg-quaternary);
         }
 
+        /* Workflow Tabs */
+        .workflow-tabs {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-primary);
+            z-index: 999;
+            height: 36px;
+            padding: 0 20px;
+        }
+
+        .workflow-tab {
+            padding: 8px 18px;
+            font-size: 0.75em;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+
+        .workflow-tab:hover {
+            color: var(--text-primary);
+            background: var(--bg-tertiary);
+        }
+
+        .workflow-tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Background AGENT ROUTER text */
+        .workflow-canvas::before {
+            content: 'AGENT ROUTER';
+            position: fixed;
+            top: 50%;
+            left: calc(50% + 140px);
+            transform: translate(-50%, -50%);
+            font-size: 6em;
+            font-weight: 900;
+            color: var(--text-secondary);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+            letter-spacing: 15px;
+            white-space: nowrap;
+            user-select: none;
+            animation: watermarkPulse 6s ease-in-out infinite;
+            transition: left 0.3s ease;
+        }
+
+        .workflow-canvas.sidebar-collapsed::before {
+            left: 50%;
+        }
+
+        @keyframes watermarkPulse {
+            0%, 100% {
+                opacity: 0.08;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                opacity: 0.15;
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .bg-watermark {
+            display: none;
+        }
+
         .sidebar {
             position: fixed;
             left: 0;
-            top: 70px;
+            top: 106px;
             bottom: 0;
             width: 280px;
             background: var(--bg-secondary);
@@ -201,11 +594,11 @@
 
         .workflow-container {
             width: calc(100% - 280px);
-            height: calc(100vh - 70px);
+            height: calc(100vh - 122px);
             position: relative;
             overflow: auto;
             margin-left: 280px;
-            margin-top: 70px;
+            margin-top: 122px;
             background: 
                 radial-gradient(circle at 1px 1px, #333 1px, transparent 0);
             background-size: 20px 20px;
@@ -310,11 +703,11 @@
 
         .workflow-container {
             width: calc(100% - 280px);
-            height: calc(100vh - 70px);
+            height: calc(100vh - 122px);
             position: relative;
             overflow: auto;
             margin-left: 280px;
-            margin-top: 70px;
+            margin-top: 122px;
             background: 
                 radial-gradient(circle at 1px 1px, #333 1px, transparent 0);
             background-size: 20px 20px;
@@ -609,6 +1002,73 @@
             font-size: 0.6em;
             font-weight: 600;
             margin-bottom: 6px;
+        }
+
+        /* Utility Node Styles */
+        .node.utility-node {
+            width: 160px;
+            padding: 12px 10px;
+            text-align: center;
+            border: 2px solid var(--accent);
+            background: var(--bg-tertiary);
+        }
+
+        .node.utility-node .node-icon {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: var(--bg-quaternary);
+            border: 1px solid var(--border-secondary);
+        }
+
+        .node.utility-node .node-icon svg {
+            width: 20px;
+            height: 20px;
+            color: var(--accent);
+        }
+
+        .node.utility-node .node-title {
+            font-size: 0.8em;
+            text-align: center;
+        }
+
+        .node.utility-node .node-subtitle {
+            font-size: 0.65em;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .node.utility-node .node-badge {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .utility-palette-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+            padding: 8px 10px;
+        }
+
+        .utility-palette-item .palette-icon {
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            font-size: 1.1em;
+            margin-bottom: 0;
+        }
+
+        .utility-palette-item .palette-icon svg {
+            color: var(--accent);
+        }
+
+        .utility-palette-item .palette-name {
+            font-size: 0.7em;
         }
 
         .connection-point {
@@ -1767,20 +2227,31 @@
             }
 
             .header {
-                padding: 10px 15px;
+                padding: 6px 12px;
             }
 
-            .header h1 {
-                font-size: 1.2em;
+            .workflow-name-input {
+                font-size: 0.85em;
+                max-width: 140px;
             }
 
             .header-actions {
-                gap: 8px;
+                gap: 4px;
             }
 
             .header-btn {
-                padding: 6px 10px;
-                font-size: 0.8em;
+                padding: 4px 8px;
+                font-size: 0.75em;
+            }
+
+            .workflow-tabs {
+                top: 64px;
+                height: 32px;
+            }
+
+            .workflow-tab {
+                padding: 6px 12px;
+                font-size: 0.7em;
             }
 
             .modal-content {
@@ -1927,8 +2398,9 @@
                 font-size: 0.65em;
             }
 
-            .header h1 {
-                font-size: 1em;
+            .workflow-name-input {
+                font-size: 0.8em;
+                max-width: 100px;
             }
 
             .header-actions {
@@ -1937,10 +2409,10 @@
             }
 
             .action-btn {
-                padding: 5px 8px;
-                font-size: 0.7em;
+                padding: 3px 6px;
+                font-size: 0.65em;
                 flex: 1 1 auto;
-                min-width: 50px;
+                min-width: 40px;
             }
 
             .zoom-controls {
@@ -1949,8 +2421,19 @@
 
             .header {
                 flex-direction: column;
-                gap: 8px;
-                padding: 10px;
+                gap: 6px;
+                padding: 6px;
+                height: auto;
+            }
+
+            .workflow-tabs {
+                top: auto;
+                position: relative;
+            }
+
+            .workflow-tab {
+                padding: 5px 10px;
+                font-size: 0.65em;
             }
 
             .modal-content {
@@ -2034,25 +2517,78 @@
 </head>
 <body>
     <div class="header">
-        <h1><span>Agent Router</span></h1>
-        <div class="header-actions">
-            <button class="action-btn" onclick="toggleTheme()">Theme</button>
+        <div class="header-left">
+            <div class="header-workflow-info">
+                <input type="text" class="workflow-name-input" value="My Workflow" id="workflowNameInput" spellcheck="false" oninput="saveWorkflowMeta()">
+                <input type="text" class="workflow-desc-input" placeholder="Add description..." id="workflowDescInput" spellcheck="false" oninput="saveWorkflowMeta()">
+            </div>
+        </div>
+        <div class="header-center">
+            <button class="action-btn" onclick="toggleTheme()">🌙 Theme</button>
             <button class="action-btn" onclick="toggleSidebar()">Menu</button>
+            <button class="action-btn" onclick="runWorkflow()" title="Run Workflow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle; margin-right: 4px;"><path d="M8 5v14l11-7z"/></svg>Run
+            </button>
             <button class="action-btn" onclick="toggleLogPanel()">Logs</button>
-            <button class="action-btn" onclick="toggleExecutionPanel()">Execute</button>
             <button class="action-btn" onclick="toggleFeatureFlagsPanel()">Features</button>
             <button class="action-btn" onclick="saveWorkflowVersion()">Version</button>
             <button class="action-btn" onclick="openGuideModal()">Guide</button>
             <button class="action-btn" onclick="saveWorkflow()">Save</button>
-            <button class="action-btn" onclick="deleteAllNodes()">Delete</button>
-            <button class="action-btn" onclick="clearCanvas()">Clear</button>
-            <button class="action-btn" onclick="exportWorkflow()">Export</button>
+            <div class="header-dropdown">
+                <button class="action-btn" onclick="toggleDropdown('actionsMenu')">Actions ▾</button>
+                <div class="header-dropdown-menu" id="actionsMenu">
+                    <button class="dropdown-item" onclick="duplicateWorkflow()">
+                        <svg class="icon-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Duplicate
+                    </button>
+                    <button class="dropdown-item" onclick="downloadWorkflow()">
+                        <svg class="icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Download
+                    </button>
+                    <button class="dropdown-item" onclick="shareViaEmail()">
+                        <svg class="icon-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        Share via Email
+                    </button>
+                    <button class="dropdown-item" onclick="shareViaWhatsApp()">
+                        <svg class="icon-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        WhatsApp
+                    </button>
+                    <button class="dropdown-item" onclick="renameWorkflow()">
+                        <svg class="icon-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                        Rename
+                    </button>
+                    <button class="dropdown-item" onclick="importFromURL()">
+                        <svg class="icon-violet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                        Import from URL
+                    </button>
+                    <button class="dropdown-item" onclick="document.getElementById('importFileInput').click()">
+                        <svg class="icon-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 11 15 14"/></svg>
+                        Import from File
+                    </button>
+                    <input type="file" id="importFileInput" accept=".json" style="display:none" onchange="importFromFile(this.files[0])">
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item danger" onclick="deleteAllNodes()">
+                        <svg class="icon-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        Delete All
+                    </button>
+                    <button class="dropdown-item danger" onclick="clearCanvas()">
+                        <svg class="icon-gray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        Clear Canvas
+                    </button>
+                </div>
+            </div>
+            <div class="zoom-controls" style="margin-left: 8px;">
+                <button class="zoom-btn" onclick="zoomIn()">+</button>
+                <button class="zoom-btn" onclick="zoomOut()">-</button>
+                <button class="zoom-btn" onclick="resetZoom()">⟲</button>
+            </div>
         </div>
-        <div class="zoom-controls">
-            <button class="zoom-btn" onclick="zoomIn()">+</button>
-            <button class="zoom-btn" onclick="zoomOut()">-</button>
-            <button class="zoom-btn" onclick="resetZoom()">⟲</button>
-        </div>
+    </div>
+
+    <div class="workflow-tabs">
+        <button class="workflow-tab active" data-tab="editor" onclick="switchTab('editor')">Editor</button>
+        <button class="workflow-tab" data-tab="executions" onclick="switchTab('executions')">Executions</button>
+        <button class="workflow-tab" data-tab="evaluation" onclick="switchTab('evaluation')">Evaluation</button>
     </div>
 
     <div class="sidebar" id="sidebar">
@@ -2104,12 +2640,91 @@
                 <!-- Agents will be populated by JS based on selected department -->
             </div>
         </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Nodes</div>
+            <div class="node-palette" id="utilityNodePalette">
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="json-extractor">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+                    <div class="palette-name">JSON Extractor</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="if-else">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg></div>
+                    <div class="palette-name">If / Else</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="filter">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></div>
+                    <div class="palette-name">Filter</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="merge">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg></div>
+                    <div class="palette-name">Merge</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="stop">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></div>
+                    <div class="palette-name">Stop</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="error">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+                    <div class="palette-name">Error</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="switch">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg></div>
+                    <div class="palette-name">Switch</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="wait">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                    <div class="palette-name">Wait</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="limit">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+                    <div class="palette-name">Limit</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="data-table">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
+                    <div class="palette-name">Data Table</div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <div class="workflow-container" id="workflowContainer">
         <div class="workflow-canvas" id="workflowCanvas">
+            <div class="bg-watermark">AGENT ROUTER</div>
             <svg class="svg-connections" id="svgConnections"></svg>
             <div id="nodesContainer"></div>
+        </div>
+    </div>
+
+    <!-- Executions View -->
+    <div id="executionsView" style="display:none; margin-top:122px; padding-top:40px; text-align:center; color:var(--text-secondary);">
+        <div style="font-size:3em; margin-bottom:10px;">⚡</div>
+        <div style="font-size:1.2em; font-weight:600; color:var(--text-primary); margin-bottom:8px;">No active executions</div>
+        <div style="font-size:0.85em; margin-bottom:20px;">No executions found.<br>Set up the first step. Then execute your workflow.<br>New workflow executions will show here.</div>
+        <label style="display:flex; align-items:center; gap:8px; justify-content:center; margin-bottom:20px; font-size:0.85em; cursor:pointer;">
+            <input type="checkbox" id="autoRefreshToggle" onchange="toggleAutoRefresh()"> Auto refresh
+        </label>
+        <button style="padding:10px 24px; background:var(--accent); border:none; border-radius:8px; color:white; cursor:pointer; font-size:0.9em;" onclick="switchTab('editor')">Start building</button>
+        <div id="executionList" style="max-width:600px; margin:20px auto 0; text-align:left;"></div>
+    </div>
+
+    <!-- Evaluation View -->
+    <div id="evaluationView" style="display:none; margin-top:122px; padding-top:40px; text-align:center; color:var(--text-secondary);">
+        <div style="font-size:3em; margin-bottom:10px;">📊</div>
+        <div style="font-size:1.2em; font-weight:600; color:var(--text-primary); margin-bottom:8px;">Workflow Evaluation</div>
+        <div style="font-size:0.85em; margin-bottom:20px;">Evaluate your workflow performance and correctness.</div>
+        <div style="max-width:500px; margin:0 auto; text-align:left;">
+            <div style="background:var(--bg-tertiary); border:1px solid var(--border-primary); border-radius:8px; padding:16px; margin-bottom:12px;">
+                <div style="font-weight:600; margin-bottom:8px; color:var(--text-primary);">Evaluation Steps</div>
+                <div style="font-size:0.85em; line-height:1.8;">
+                    1. Validate node connections<br>
+                    2. Check agent roles & tiers<br>
+                    3. Verify workflow structure<br>
+                    4. Test execution paths
+                </div>
+            </div>
+            <button style="width:100%; padding:12px; background:var(--accent); border:none; border-radius:8px; color:white; cursor:pointer; font-size:0.9em; font-weight:600;" onclick="runEvaluation()">Run Evaluation</button>
+            <div id="evaluationResult" style="margin-top:16px; font-size:0.85em;"></div>
         </div>
     </div>
 
@@ -2549,6 +3164,23 @@
             return `person-images/${filename}`;
         }
 
+        // Workflow tab switching
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            const tabs = document.querySelectorAll('.tab');
+            const tabMap = { editor: 0, executions: 1, evaluation: 2 };
+            if (tabs[tabMap[tab]]) tabs[tabMap[tab]].classList.add('active');
+
+            // Show/hide views
+            const editorView = document.getElementById('workflowContainer');
+            const execView = document.getElementById('executionsView');
+            const evalView = document.getElementById('evaluationView');
+
+            if (editorView) editorView.style.display = tab === 'editor' ? '' : 'none';
+            if (execView) execView.style.display = tab === 'executions' ? '' : 'none';
+            if (evalView) evalView.style.display = tab === 'evaluation' ? '' : 'none';
+        }
+
         // Theme toggle functionality
         function toggleTheme() {
             const body = document.body;
@@ -2867,6 +3499,60 @@
                     { title: "System Admin", fullName: "Rakesh Yadav", agentType: "L2", imageUrl: getImagePath("Rakesh Yadav"), agent_id: "A-112" },
                     { title: "Quality Lead", fullName: "Suman Das", agentType: "L2", imageUrl: getImagePath("Suman Das"), agent_id: "A-113" }
                 ]
+            }
+        };
+
+        // Utility node definitions
+        const utilityNodeData = {
+            'json-extractor': {
+                name: 'JSON Extractor',
+                description: 'Extracts structured data from raw JSON input and outputs only the required fields.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`
+            },
+            'if-else': {
+                name: 'If / Else',
+                description: 'Routes data into different branches based on a condition.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>`
+            },
+            'filter': {
+                name: 'Filter',
+                description: 'Keeps only items that match a defined condition.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>`
+            },
+            'merge': {
+                name: 'Merge',
+                description: 'Combines data from multiple streams into a single output.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>`
+            },
+            'stop': {
+                name: 'Stop',
+                description: 'Terminates the workflow execution immediately.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>`
+            },
+            'error': {
+                name: 'Error',
+                description: 'Handles and manages errors in the workflow.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+            },
+            'switch': {
+                name: 'Switch',
+                description: 'Routes items to multiple branches based on defined rules.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>`
+            },
+            'wait': {
+                name: 'Wait',
+                description: 'Pauses execution until a specified time or duration.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+            },
+            'limit': {
+                name: 'Limit',
+                description: 'Restricts the number of items processed.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`
+            },
+            'data-table': {
+                name: 'Data Table',
+                description: 'Provides persistent storage across workflow executions.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>`
             }
         };
 
@@ -4173,6 +4859,7 @@
 
         // ===== NEW FEATURE: Version Control =====
         function saveWorkflowVersion() {
+            closeAllDropdowns();
             const versionData = {
                 version: workflowState.version,
                 timestamp: new Date().toISOString(),
@@ -4192,9 +4879,11 @@
 
             workflowState.versions.push(versionData);
             workflowState.version++;
-            document.getElementById('workflowVersion').textContent = `v${workflowState.version}`;
+            const versionEl = document.getElementById('workflowVersion');
+            if (versionEl) versionEl.textContent = `v${workflowState.version}`;
 
             addLog('admin', 'success', `Workflow version ${workflowState.version} saved`);
+            showToast('💾', 'Version ' + workflowState.version + ' saved');
         }
 
         function rollbackToVersion(versionNumber) {
@@ -4366,36 +5055,30 @@
 
             editingNode = nodeId;
 
-            // Create sandbox modal dynamically
-            const modal = document.createElement('div');
-            modal.className = 'modal active';
-            modal.id = 'sandboxModal';
-            modal.innerHTML = `
-                <div class="modal-content" style="width: 500px;">
-                    <div class="modal-header">
-                        <h2>Test Node: ${node.element.querySelector('.node-title')?.textContent}</h2>
-                        <button class="modal-close" onclick="closeSandboxModal()">×</button>
-                    </div>
-                    <div class="form-group">
-                        <label>Mock Input Data (JSON)</label>
-                        <textarea id="mockDataInput" style="width: 100%; height: 150px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 5px; padding: 10px; color: var(--text-primary); font-family: monospace;">{}</textarea>
-                    </div>
-                    <div class="form-group">
-                        <label>Test Result</label>
-                        <div id="testResult" style="background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 5px; padding: 10px; color: var(--text-primary); font-family: monospace; min-height: 100px;"></div>
-                    </div>
-                    <div class="modal-actions">
-                        <button class="modal-btn cancel" onclick="closeSandboxModal()">Close</button>
-                        <button class="modal-btn save" onclick="runNodeTest('${nodeId}')">Run Test</button>
-                    </div>
+            const content = `
+                <div class="modal-header">
+                    <h2>Test Node: ${node.element.querySelector('.node-title')?.textContent}</h2>
+                    <button class="modal-close" onclick="closeSandboxModal()">×</button>
+                </div>
+                <div class="form-group">
+                    <label>Mock Input Data (JSON)</label>
+                    <textarea id="mockDataInput" style="width: 100%; height: 150px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 5px; padding: 10px; color: var(--text-primary); font-family: monospace;">{}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Test Result</label>
+                    <div id="testResult" style="background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 5px; padding: 10px; color: var(--text-primary); font-family: monospace; min-height: 100px;"></div>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn cancel" onclick="closeSandboxModal()">Close</button>
+                    <button class="modal-btn save" onclick="runNodeTest('${nodeId}')">Run Test</button>
                 </div>
             `;
-            document.body.appendChild(modal);
+
+            createModal('sandboxModal', content, '500px');
         }
 
         function closeSandboxModal() {
-            const modal = document.getElementById('sandboxModal');
-            if (modal) modal.remove();
+            closeModalById('sandboxModal');
         }
 
         async function runNodeTest(nodeId) {
@@ -4936,7 +5619,7 @@
         }
 
         function closeGuideModal() {
-            document.getElementById('guideModal').classList.remove('active');
+            closeModalById('guideModal', true, 'active');
         }
 
         // Role-based connection rules and limits
@@ -5625,45 +6308,40 @@
         function showApprovalModal(taskId) {
             const task = taskSystem.tasks.get(taskId);
             if (!task) return;
-            
-            const modal = document.createElement('div');
-            modal.className = 'modal active';
-            modal.id = 'approvalModal';
-            modal.innerHTML = `
-                <div class="modal-content" style="width: 500px;">
-                    <div class="modal-header">
-                        <h2>Approval Required</h2>
-                        <button class="modal-close" onclick="closeApprovalModal()">×</button>
-                    </div>
-                    <div class="form-group">
-                        <label>Task ID</label>
-                        <input type="text" value="${task.task_id}" readonly style="width: 100%; padding: 8px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 4px; color: var(--text-primary);">
-                    </div>
-                    <div class="form-group">
-                        <label>Title</label>
-                        <input type="text" value="${task.title}" readonly style="width: 100%; padding: 8px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 4px; color: var(--text-primary);">
-                    </div>
-                    <div class="form-group">
-                        <label>Assigned To</label>
-                        <input type="text" value="${task.assigned_to}" readonly style="width: 100%; padding: 8px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 4px; color: var(--text-primary);">
-                    </div>
-                    <div class="form-group">
-                        <label>Description</label>
-                        <textarea readonly style="width: 100%; height: 100px; padding: 8px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 4px; color: var(--text-primary); resize: none;">${task.description}</textarea>
-                    </div>
-                    <div class="modal-actions">
-                        <button class="modal-btn cancel" onclick="rejectTask('${taskId}')">Reject</button>
-                        <button class="modal-btn save" onclick="approveTask('${taskId}')">Approve</button>
-                    </div>
+
+            const content = `
+                <div class="modal-header">
+                    <h2>Approval Required</h2>
+                    <button class="modal-close" onclick="closeApprovalModal()">×</button>
+                </div>
+                <div class="form-group">
+                    <label>Task ID</label>
+                    <input type="text" value="${task.task_id}" readonly style="width: 100%; padding: 8px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 4px; color: var(--text-primary);">
+                </div>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" value="${task.title}" readonly style="width: 100%; padding: 8px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 4px; color: var(--text-primary);">
+                </div>
+                <div class="form-group">
+                    <label>Assigned To</label>
+                    <input type="text" value="${task.assigned_to}" readonly style="width: 100%; padding: 8px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 4px; color: var(--text-primary);">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea readonly style="width: 100%; height: 100px; padding: 8px; background: var(--bg-quaternary); border: 1px solid var(--border-secondary); border-radius: 4px; color: var(--text-primary); resize: none;">${task.description}</textarea>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn cancel" onclick="rejectTask('${taskId}')">Reject</button>
+                    <button class="modal-btn save" onclick="approveTask('${taskId}')">Approve</button>
                 </div>
             `;
-            document.body.appendChild(modal);
+
+            createModal('approvalModal', content, '500px');
             pendingApprovals.push(taskId);
         }
         
         function closeApprovalModal() {
-            const modal = document.getElementById('approvalModal');
-            if (modal) modal.remove();
+            closeModalById('approvalModal');
         }
         
         function approveTask(taskId) {
@@ -6293,6 +6971,27 @@
             document.body.appendChild(guide);
         }
 
+        // Attach common node event handlers
+        function attachNodeEventHandlers(node, nodeId, onClickHandler) {
+            node.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('node-control-btn')) {
+                    onClickHandler(nodeId, e);
+                }
+            });
+
+            node.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                if (!e.target.classList.contains('node-control-btn')) {
+                    openEditModal(nodeId);
+                }
+            });
+
+            node.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                openConfigPanel(nodeId);
+            });
+        }
+
         // Create CEO node
         function createCEO() {
             const node = document.createElement('div');
@@ -6313,23 +7012,7 @@
                 <div class="node-agent-type">Reasoning Model</div>
                 <div class="connection-point output"></div>
             `;
-            node.addEventListener('click', (e) => {
-                if (!e.target.classList.contains('node-control-btn')) {
-                    startConnect('node-0');
-                }
-            });
-
-            node.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                if (!e.target.classList.contains('node-control-btn')) {
-                    openEditModal('node-0');
-                }
-            });
-
-            node.addEventListener('contextmenu', (e) => {
-                e.preventDefault();
-                openConfigPanel('node-0');
-            });
+            attachNodeEventHandlers(node, 'node-0', (nodeId) => startConnect(nodeId));
             return node;
         }
 
@@ -6377,24 +7060,63 @@
                 });
             }
 
-            node.addEventListener('click', (e) => {
+            attachNodeEventHandlers(node, nodeId, (nodeId, e) => {
                 // Only select node on click, don't auto-start connection
                 // Connection only starts via + button or connection points
-                if (!e.target.classList.contains('node-control-btn') && !e.target.classList.contains('connection-point')) {
+                if (!e.target.classList.contains('connection-point')) {
                     selectNode(nodeId);
                 }
             });
 
-            node.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                if (!e.target.classList.contains('node-control-btn')) {
-                    openEditModal(nodeId);
-                }
-            });
+            return node;
+        }
 
-            node.addEventListener('contextmenu', (e) => {
-                e.preventDefault();
-                openConfigPanel(nodeId);
+        // Create utility node (JSON Extractor, If/Else, Filter, etc.)
+        function createUtilityNode(utilityType, x, y) {
+            const data = utilityNodeData[utilityType];
+            if (!data) return null;
+
+            const node = document.createElement('div');
+            const nodeId = `node-${++nodeIdCounter}`;
+            node.className = 'node utility-node';
+            node.id = nodeId;
+            node.style.left = x + 'px';
+            node.style.top = y + 'px';
+            node.innerHTML = `
+                <div class="node-status active"></div>
+                <div class="node-controls">
+                    <button class="node-control-btn connect" onclick="startConnect('${nodeId}')">+</button>
+                    <button class="node-control-btn delete" onclick="deleteNode('${nodeId}')">×</button>
+                </div>
+                <div class="node-icon">${data.icon}</div>
+                <span class="node-badge">Node</span>
+                <div class="node-title">${data.name}</div>
+                <div class="node-subtitle">${data.description}</div>
+                <div class="connection-point input"></div>
+                <div class="connection-point output"></div>
+            `;
+
+            const outputPoint = node.querySelector('.connection-point.output');
+            const inputPoint = node.querySelector('.connection-point.input');
+
+            if (outputPoint) {
+                outputPoint.addEventListener('mousedown', (e) => {
+                    e.stopPropagation();
+                    startConnect(nodeId, 'output');
+                });
+            }
+
+            if (inputPoint) {
+                inputPoint.addEventListener('mousedown', (e) => {
+                    e.stopPropagation();
+                    startConnect(nodeId, 'input');
+                });
+            }
+
+            attachNodeEventHandlers(node, nodeId, (nodeId, e) => {
+                if (!e.target.classList.contains('connection-point')) {
+                    selectNode(nodeId);
+                }
             });
 
             return node;
@@ -6428,13 +7150,18 @@
 
         // Delete all nodes
         function deleteAllNodes() {
-            if (nodes.length === 0) return;
+            closeAllDropdowns();
+            if (nodes.length === 0) {
+                showToast('🗑️', 'Nothing to delete — canvas is already empty');
+                return;
+            }
 
             if (confirm('Are you sure you want to delete all nodes?')) {
                 nodes.forEach(n => n.element.remove());
                 nodes = [];
                 connections = [];
                 drawConnections();
+                showToast('🗑️', 'All nodes deleted');
             }
         }
 
@@ -6444,12 +7171,15 @@
             const container = document.getElementById('workflowContainer');
             sidebarCollapsed = !sidebarCollapsed;
             
+            const canvas = document.getElementById('workflowCanvas');
             if (sidebarCollapsed) {
                 sidebar.classList.add('collapsed');
                 container.classList.add('expanded');
+                canvas.classList.add('sidebar-collapsed');
             } else {
                 sidebar.classList.remove('collapsed');
                 container.classList.remove('expanded');
+                canvas.classList.remove('sidebar-collapsed');
             }
         }
 
@@ -6540,13 +7270,44 @@
         // Handle drop on canvas
         function handleDrop(e) {
             e.preventDefault();
+
+            const rect = workflowCanvas.getBoundingClientRect();
+            const x = e.clientX - rect.left - 80;
+            const y = e.clientY - rect.top - 50;
+
+            // Check if this is a utility node drop
+            const utilityType = e.dataTransfer.getData('utility');
+            if (utilityType) {
+                const newNode = createUtilityNode(utilityType, x, y);
+                if (!newNode) return;
+                container.appendChild(newNode);
+
+                const utilityData = utilityNodeData[utilityType];
+                nodes.push({
+                    id: newNode.id,
+                    role: { fullName: utilityData.name, title: utilityType, agentType: 'Utility' },
+                    layer: 'Node',
+                    element: newNode,
+                    fullName: utilityData.name,
+                    agent_id: generateAgentId('UTL'),
+                    customImage: null,
+                    isUtility: true,
+                    utilityType: utilityType
+                });
+
+                addLog('admin', 'success', `Node created: ${utilityData.name}`, {
+                    utilityType,
+                    position: { x, y }
+                });
+
+                setTimeout(() => { applySavedDataToNodes(); }, 100);
+                return;
+            }
+
+            // Agent node drop
             const roleData = JSON.parse(e.dataTransfer.getData('role'));
             const layerName = e.dataTransfer.getData('layer');
             const icon = e.dataTransfer.getData('icon');
-
-            const rect = workflowCanvas.getBoundingClientRect();
-            const x = e.clientX - rect.left - 100;
-            const y = e.clientY - rect.top - 50;
 
             const newNode = createNode(roleData, layerName, icon, x, y);
             container.appendChild(newNode);
@@ -6602,6 +7363,14 @@
                     e.dataTransfer.setData('role', item.dataset.role);
                     e.dataTransfer.setData('layer', item.dataset.layer);
                     e.dataTransfer.setData('icon', item.dataset.icon);
+                }
+            });
+
+            // Utility node palette drag and drop
+            document.getElementById('utilityNodePalette').addEventListener('dragstart', (e) => {
+                const item = e.target.closest('.utility-palette-item');
+                if (item) {
+                    e.dataTransfer.setData('utility', item.dataset.utility);
                 }
             });
 
@@ -6677,7 +7446,7 @@
             });
         }
 
-        // Start connection mode - drag to connect line interface (n8n style)
+        // Start connection mode - drag to connect line interface 
         function startConnect(nodeId, startPoint = null) {
             const node = nodes.find(n => n.id === nodeId);
             if (!node) return;
@@ -7134,9 +7903,10 @@
 
         // Close modal
         function closeModal() {
-            document.getElementById('editModal').classList.remove('active');
-            editingNode = null;
-            uploadedImageData = null;
+            closeModalById('editModal', true, 'active', () => {
+                editingNode = null;
+                uploadedImageData = null;
+            });
         }
 
         // Handle image upload preview
@@ -7616,12 +8386,21 @@
 
         // Clear canvas
         function clearCanvas() {
-            const container = document.getElementById('nodesContainer');
-            container.innerHTML = '';
-            nodes = [];
-            connections = [];
-            nodeIdCounter = 0;
-            renderCEO();
+            closeAllDropdowns();
+            if (nodes.length === 0 && connections.length === 0) {
+                showToast('🧹', 'Nothing to clear — canvas is already empty');
+                return;
+            }
+
+            if (confirm('Clear the entire canvas? This will reset everything.')) {
+                const container = document.getElementById('nodesContainer');
+                container.innerHTML = '';
+                nodes = [];
+                connections = [];
+                nodeIdCounter = 0;
+                renderCEO();
+                showToast('🧹', 'Canvas cleared');
+            }
         }
 
         // Export workflow
@@ -7671,11 +8450,424 @@
             canvas.style.transformOrigin = 'top left';
         }
 
+        // ===== Modal Utilities =====
+        function createModal(modalId, content, width = '500px') {
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.id = modalId;
+            modal.innerHTML = `
+                <div class="modal-content" style="width: ${width};">
+                    ${content}
+                </div>
+            `;
+            document.body.appendChild(modal);
+            return modal;
+        }
+
+        function closeModalById(modalId, useClassRemoval = false, className = 'active', onBeforeClose = null) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                if (onBeforeClose) onBeforeClose();
+                if (useClassRemoval) {
+                    modal.classList.remove(className);
+                } else {
+                    modal.remove();
+                }
+            }
+        }
+
+        // ===== Toast Notification =====
+        let toastTimeout;
+        function showToast(icon, message) {
+            const toast = document.getElementById('toastNotification');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMsg = document.getElementById('toastMessage');
+            toastIcon.textContent = icon;
+            toastMsg.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // ===== Dropdown Menu =====
+        function toggleDropdown(id) {
+            const menu = document.getElementById(id);
+            const isOpen = menu.classList.contains('show');
+            closeAllDropdowns();
+            if (!isOpen) menu.classList.add('show');
+        }
+
+        function closeAllDropdowns() {
+            document.querySelectorAll('.header-dropdown-menu').forEach(m => m.classList.remove('show'));
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.header-dropdown')) closeAllDropdowns();
+        });
+
+        // ===== Workflow Meta (Name/Description) =====
+        function saveWorkflowMeta() {
+            const name = document.getElementById('workflowNameInput').value;
+            const desc = document.getElementById('workflowDescInput').value;
+            const prevName = localStorage.getItem('workflowName_prev') || '';
+            const prevDesc = localStorage.getItem('workflowDesc_prev') || '';
+
+            localStorage.setItem('workflowName', name);
+            localStorage.setItem('workflowDesc', desc);
+
+            if (name !== prevName && prevName) {
+                showToast('✏️', 'Workflow renamed to "' + name + '"');
+            } else if (desc !== prevDesc && prevDesc) {
+                showToast('📝', 'Description updated');
+            }
+
+            localStorage.setItem('workflowName_prev', name);
+            localStorage.setItem('workflowDesc_prev', desc);
+        }
+
+        function loadWorkflowMeta() {
+            const name = localStorage.getItem('workflowName') || 'My Workflow';
+            const desc = localStorage.getItem('workflowDesc') || '';
+            document.getElementById('workflowNameInput').value = name;
+            document.getElementById('workflowDescInput').value = desc;
+            localStorage.setItem('workflowName_prev', name);
+            localStorage.setItem('workflowDesc_prev', desc);
+        }
+
+        // ===== Duplicate Workflow =====
+        function duplicateWorkflow() {
+            closeAllDropdowns();
+            const name = document.getElementById('workflowNameInput').value || 'workflow';
+            const workflowData = {
+                name: name + ' (copy)',
+                nodes: nodes.map(n => ({ id: n.id, role: n.role, fullName: n.fullName, x: n.x, y: n.y, type: n.type })),
+                connections: connections
+            };
+            const blob = new Blob([JSON.stringify(workflowData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = name.toLowerCase().replace(/\s+/g, '-') + '-copy.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📋', 'Workflow duplicated & downloaded');
+        }
+
+        // ===== Download Workflow =====
+        function downloadWorkflow() {
+            closeAllDropdowns();
+            const workflowData = {
+                name: document.getElementById('workflowNameInput').value,
+                description: document.getElementById('workflowDescInput').value,
+                nodes: nodes.map(n => ({ id: n.id, role: n.role, fullName: n.fullName, x: n.x, y: n.y, type: n.type })),
+                connections: connections
+            };
+            const blob = new Blob([JSON.stringify(workflowData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'workflow.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('⬇️', 'Workflow downloaded');
+        }
+
+        // ===== Rename Workflow =====
+        function renameWorkflow() {
+            closeAllDropdowns();
+            const nameInput = document.getElementById('workflowNameInput');
+            nameInput.focus();
+            nameInput.select();
+            showToast('✏️', 'Edit the workflow name in the header');
+        }
+
+        // ===== Share Modal =====
+        function openShareModal() {
+            closeAllDropdowns();
+            document.getElementById('shareModalOverlay').classList.add('show');
+            document.getElementById('shareLinkBox').style.display = 'none';
+        }
+
+        function closeShareModal() {
+            closeModalById('shareModalOverlay', true, 'show');
+        }
+
+        // ===== Share Functions =====
+        function shareViaLink() {
+            const name = document.getElementById('workflowNameInput').value || 'workflow';
+            const desc = document.getElementById('workflowDescInput').value || '';
+            const workflowData = {
+                name,
+                description: desc,
+                nodes: nodes.map(n => ({ id: n.id, role: n.role, fullName: n.fullName })),
+                connections: connections
+            };
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(workflowData))));
+            const baseUrl = window.location.href.replace(/^http:/, 'https:').split('?')[0];
+            const link = baseUrl + '?workflow=' + encoded;
+            document.getElementById('shareLinkInput').value = link;
+            document.getElementById('shareLinkBox').style.display = 'flex';
+            showToast('🔗', 'Share link generated! Click Copy to share');
+        }
+
+        function shareViaNode() {
+            const name = document.getElementById('workflowNameInput').value || 'workflow';
+            const desc = document.getElementById('workflowDescInput').value || '';
+            const workflowData = { name, description: desc, nodes: nodes.length, connections: connections.length };
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(workflowData))));
+            const baseUrl = window.location.href.replace(/^http:/, 'https:').split('?')[0];
+            const link = baseUrl + '?node=' + encoded;
+            document.getElementById('shareLinkInput').value = link;
+            document.getElementById('shareLinkBox').style.display = 'flex';
+            showToast('🧩', 'Node share link generated! Click Copy to share');
+        }
+
+        function shareViaEmail() {
+            const name = document.getElementById('workflowNameInput').value || 'workflow';
+            const desc = document.getElementById('workflowDescInput').value || '';
+            const subject = encodeURIComponent('Workflow: ' + name);
+            const workflowData = {
+                name,
+                description: desc,
+                nodes: nodes.map(n => ({ id: n.id, role: n.role, fullName: n.fullName })),
+                connections: connections
+            };
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(workflowData))));
+            const baseUrl = window.location.href.replace(/^http:/, 'https:').split('?')[0];
+            const shareLink = baseUrl + '?workflow=' + encoded;
+            const body = encodeURIComponent('Check out my workflow "' + name + '" on Agent Router!\n\n' + desc + '\n\n' + shareLink);
+            window.open('mailto:?subject=' + subject + '&body=' + body);
+            showToast('📧', 'Opening email client with workflow link');
+        }
+
+        function shareViaWhatsApp() {
+            const name = document.getElementById('workflowNameInput').value || 'workflow';
+            const desc = document.getElementById('workflowDescInput').value || '';
+            const workflowData = {
+                name,
+                description: desc,
+                nodes: nodes.map(n => ({ id: n.id, role: n.role, fullName: n.fullName })),
+                connections: connections
+            };
+            const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(workflowData))));
+            const baseUrl = window.location.href.replace(/^http:/, 'https:').split('?')[0];
+            const shareLink = baseUrl + '?workflow=' + encoded;
+            const text = encodeURIComponent('Check out my workflow "' + name + '" on Agent Router!\n\n' + desc + '\n\n' + shareLink);
+            window.open('https://wa.me/?text=' + text);
+            showToast('💬', 'Opening WhatsApp with workflow link');
+        }
+
+        function copyShareLink() {
+            const input = document.getElementById('shareLinkInput');
+            input.select();
+            navigator.clipboard.writeText(input.value).then(() => {
+                showToast('✅', 'Link copied to clipboard!');
+            }).catch(() => {
+                document.execCommand('copy');
+                showToast('✅', 'Link copied!');
+            });
+        }
+
+
+        // ===== Run Workflow =====
+        function runWorkflow() {
+            if (nodes.length === 0) {
+                showToast('⚠️', 'Add some nodes to the canvas first!');
+                switchTab('editor');
+                return;
+            }
+            showToast('▶️', 'Starting workflow execution...');
+            switchTab('executions');
+            // Start execution simulation
+            simulateWorkflowExecution();
+        }
+
+        // Simulate workflow execution for display
+        function simulateWorkflowExecution() {
+            const execList = document.getElementById('executionList');
+            if (!execList) return;
+
+            const timestamp = new Date().toLocaleString();
+            const executionId = 'EXEC-' + Date.now();
+            const name = document.getElementById('workflowNameInput').value || 'My Workflow';
+
+            const executionHTML = `
+                <div style="background:var(--bg-tertiary); border:1px solid var(--border-primary); border-radius:8px; padding:12px; margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <span style="font-weight:600; color:var(--accent);">${name}</span>
+                        <span style="font-size:0.75em; color:var(--text-secondary);">${timestamp}</span>
+                    </div>
+                    <div style="font-size:0.8em; color:var(--text-secondary); margin-bottom:8px;">
+                        ID: ${executionId} | Nodes: ${nodes.length} | Connections: ${connections.length}
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <span style="background:#4CAF50; color:white; padding:2px 8px; border-radius:4px; font-size:0.75em;">Running</span>
+                        <span style="background:var(--bg-quaternary); color:var(--text-secondary); padding:2px 8px; border-radius:4px; font-size:0.75em;">${nodes.length} agents active</span>
+                    </div>
+                </div>
+            `;
+
+            execList.insertAdjacentHTML('afterbegin', executionHTML);
+
+            // Update executions view title if it was empty
+            const execView = document.getElementById('executionsView');
+            if (execView && execView.querySelector('div[style*="font-size:3em"]')) {
+                execView.innerHTML = `
+                    <div style="padding:20px; max-width:800px; margin:0 auto;">
+                        <h2 style="color:var(--text-primary); margin-bottom:20px;">⚡ Active Executions</h2>
+                        <label style="display:flex; align-items:center; gap:8px; justify-content:flex-end; margin-bottom:20px; font-size:0.85em; cursor:pointer;">
+                            <input type="checkbox" id="autoRefreshToggle" onchange="toggleAutoRefresh()"> Auto refresh
+                        </label>
+                        <div id="executionList"></div>
+                    </div>
+                `;
+                document.getElementById('executionList').insertAdjacentHTML('afterbegin', executionHTML);
+            }
+        }
+
+        // ===== Import Functions =====
+        function importFromURL() {
+            closeAllDropdowns();
+            const url = prompt('Enter the workflow URL to import:');
+            if (!url) return;
+
+            try {
+                const urlObj = new URL(url);
+                const workflowParam = urlObj.searchParams.get('workflow');
+                if (workflowParam) {
+                    const data = JSON.parse(decodeURIComponent(escape(atob(workflowParam))));
+                    applyImportedWorkflow(data);
+                    return;
+                }
+            } catch(e) {}
+
+            fetch(url).then(r => r.json()).then(data => {
+                applyImportedWorkflow(data);
+                showToast('📥', 'Workflow imported from URL');
+            }).catch(() => {
+                showToast('❌', 'Failed to import from URL');
+            });
+        }
+
+        function importFromFile(file) {
+            closeAllDropdowns();
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    applyImportedWorkflow(data);
+                    showToast('📥', 'Workflow imported from file');
+                } catch(err) {
+                    showToast('❌', 'Invalid workflow file');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function applyImportedWorkflow(data) {
+            if (data.name) document.getElementById('workflowNameInput').value = data.name;
+            if (data.description) document.getElementById('workflowDescInput').value = data.description;
+            if (data.nodes) {
+                clearCanvas();
+                data.nodes.forEach(n => {
+                    // Recreate nodes from imported data
+                    const nodeElement = createNodeElement(n);
+                    document.getElementById('nodesContainer').appendChild(nodeElement);
+                });
+            }
+            if (data.connections) {
+                connections = data.connections;
+                drawConnections();
+            }
+            showToast('✅', 'Workflow imported successfully');
+        }
+
+        // ===== Evaluation =====
+        function runEvaluation() {
+            switchTab('editor');
+            if (typeof executeWorkflow === 'function') {
+                executeWorkflow();
+            }
+            showToast('📊', 'Running workflow evaluation...');
+        }
+
+        // ===== Auto Refresh =====
+        let autoRefreshInterval;
+        function toggleAutoRefresh() {
+            const toggle = document.getElementById('autoRefreshToggle');
+            if (toggle.checked) {
+                autoRefreshInterval = setInterval(refreshExecutionList, 5000);
+            } else {
+                clearInterval(autoRefreshInterval);
+            }
+        }
+
+        function refreshExecutionList() {
+            const listEl = document.getElementById('executionList');
+            if (!listEl) return;
+            const execLogs = (typeof logs !== 'undefined' && logs.admin) 
+                ? logs.admin.filter(l => l.action && l.action.includes('Workflow execution'))
+                : [];
+
+            if (execLogs.length === 0) {
+                listEl.innerHTML = '';
+                return;
+            }
+
+            listEl.innerHTML = execLogs.slice(0, 20).map(log => {
+                const statusClass = log.status === 'success' ? 'success' : log.status === 'error' ? 'error' : 'running';
+                const time = new Date(log.timestamp).toLocaleTimeString();
+                return '<div style="padding:8px 12px; border-bottom:1px solid var(--border-primary); display:flex; justify-content:space-between; align-items:center;">' +
+                    '<div><span style="display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:8px; background:' + (statusClass === 'success' ? '#4CAF50' : statusClass === 'error' ? '#f44336' : '#ff9800') + ';"></span>' + log.action + '</div>' +
+                    '<div style="font-size:0.75em; color:var(--text-secondary);">' + time + '</div>' +
+                    '</div>';
+            }).join('');
+        }
+
         // Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
             loadTheme();
+            loadWorkflowMeta();
             init();
         });
     </script>
+
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toastNotification">
+        <span class="toast-icon" id="toastIcon"></span>
+        <span class="toast-message" id="toastMessage"></span>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal-overlay" id="shareModalOverlay" onclick="if(event.target===this)closeShareModal()">
+        <div class="share-modal" style="position:relative;">
+            <button class="share-modal-close" onclick="closeShareModal()">×</button>
+            <h3>Share Workflow</h3>
+            <div class="share-options">
+                <div class="share-option" onclick="shareViaLink()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    Via Link
+                </div>
+                <div class="share-option" onclick="shareViaNode()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+                    Via Node
+                </div>
+                <div class="share-option" onclick="shareViaEmail()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Via Email
+                </div>
+                <div class="share-option" onclick="shareViaWhatsApp()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    WhatsApp
+                </div>
+            </div>
+            <div class="share-link-box" id="shareLinkBox">
+                <input type="text" id="shareLinkInput" readonly>
+                <button onclick="copyShareLink()">Copy</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
