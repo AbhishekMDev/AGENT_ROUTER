@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Models - Netflix Style</title>
+    <link rel="stylesheet" href="../connector/icons.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #141414;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 4%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+            transition: background 0.3s ease;
+        }
+
+        .header.scrolled {
+            background: #141414;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e50914;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #e50914;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 80vh;
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%),
+                        linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, #141414 100%);
+            display: flex;
+            align-items: center;
+            padding: 0 4%;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #141414 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #e50914, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #b3b3b3;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-btn-primary {
+            background: white;
+            color: #141414;
+        }
+
+        .hero-btn-primary:hover {
+            background: #e50914;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .hero-btn-secondary {
+            background: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+
+        .hero-btn-secondary:hover {
+            background: rgba(109, 109, 110, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Content Rows */
+        .content-section {
+            padding: 20px 0;
+            margin-top: -100px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .row {
+            margin-bottom: 40px;
+            padding-left: 4%;
+        }
+
+        .row-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .row-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #e50914;
+            border-radius: 2px;
+        }
+
+        .row-slider {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .row-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Netflix-style Cards */
+        .model-card {
+            flex: 0 0 250px;
+            height: 140px;
+            background: linear-gradient(135deg, #1f1f1f 0%, #2a2a2a 100%);
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(229, 9, 20, 0.2) 0%, rgba(255, 107, 107, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .model-card:hover {
+            transform: scale(1.3) translateY(-10px);
+            z-index: 100;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8),
+                        0 0 40px rgba(229, 9, 20, 0.3);
+            border-color: #e50914;
+        }
+
+        .model-card:hover::before {
+            opacity: 1;
+        }
+
+        .card-content {
+            padding: 15px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover .card-icon {
+            filter: none;
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .card-category {
+            font-size: 12px;
+            color: #b3b3b3;
+        }
+
+        .card-provider {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Card Hover Details */
+        .card-details {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 100%);
+            padding: 15px;
+            opacity: 0;
+            transform: translateY(100%);
+            transition: all 0.4s ease;
+        }
+
+        .model-card:hover .card-details {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .card-action-btn:hover {
+            background: white;
+            color: #141414;
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        .card-match {
+            font-size: 12px;
+            color: #46d369;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .card-description {
+            font-size: 11px;
+            color: #b3b3b3;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Navigation Arrows */
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 100px;
+            background: rgba(0,0,0,0.5);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 50;
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .row:hover .slider-nav {
+            opacity: 1;
+        }
+
+        .slider-nav:hover {
+            background: rgba(0,0,0,0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-nav-left {
+            left: 0;
+        }
+
+        .slider-nav-right {
+            right: 0;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #181818;
+            border-radius: 8px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translate(-50%, -40%);
+            }
+            to { 
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .modal-header {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #141414 100%);
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.6);
+            border: 2px solid rgba(255,255,255,0.5);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: white;
+            color: #141414;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .modal-info {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-info-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: #b3b3b3;
+        }
+
+        .modal-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .modal-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-btn-primary {
+            background: white;
+            color: #141414;
+        }
+
+        .modal-btn-primary:hover {
+            background: #e50914;
+            color: white;
+        }
+
+ /* Card Fade Animation */
+        @keyframes cardFadeCycle {
+            0%, 85% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            90%, 95% {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .model-card {
+            animation: cardFadeCycle 4s ease-in-out infinite;
+        }
+
+        .model-card:hover {
+            animation-play-state: paused;
+        }
+
+        /* Stagger animations for cards */
+        .model-card:nth-child(1) { animation-delay: 0s; }
+        .model-card:nth-child(2) { animation-delay: 0.2s; }
+        .model-card:nth-child(3) { animation-delay: 0.4s; }
+        .model-card:nth-child(4) { animation-delay: 0.6s; }
+        .model-card:nth-child(5) { animation-delay: 0.8s; }
+        .model-card:nth-child(6) { animation-delay: 1s; }
+        .model-card:nth-child(7) { animation-delay: 1.2s; }
+        .model-card:nth-child(8) { animation-delay: 1.4s; }
+        .model-card:nth-child(9) { animation-delay: 1.6s; }
+        .model-card:nth-child(10) { animation-delay: 1.8s; }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(229, 9, 20, 0.3);
+            border-top-color: #e50914;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-description {
+                font-size: 14px;
+            }
+
+            .model-card {
+                flex: 0 0 180px;
+                height: 100px;
+            }
+
+            .card-title {
+                font-size: 14px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header" id="header">
+        <div class="nav-content">
+            <div class="logo">AI Models</div>
+            <nav class="nav-links">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">Models</a>
+                <a href="#" class="nav-link">Categories</a>
+                <a href="#" class="nav-link">My List</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">AI Model Universe</h1>
+            <p class="hero-description">Discover the most powerful AI models from leading providers. Explore cutting-edge language models, image generators, audio processors, and multimodal AI systems.</p>
+            <div class="hero-buttons">
+                <button class="hero-btn hero-btn-primary">
+                    <span>▶</span> Explore Models
+                </button>
+                <button class="hero-btn hero-btn-secondary">
+                    <span>ℹ</span> More Info
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section" id="contentSection">
+        <div class="loading">
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="modalClose">×</button>
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle">Model Name</h2>
+                <div class="modal-info">
+                    <div class="modal-info-item">
+                        <span>📊</span>
+                        <span id="modalCategory">Category</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span>🏢</span>
+                        <span id="modalProvider">Provider</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <span>⭐</span>
+                        <span id="modalMatch">98% Match</span>
+                    </div>
+                </div>
+                <p class="modal-description" id="modalDescription">
+                    Model description goes here...
+                </p>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-primary">
+                        <span>▶</span> Use Model
+                    </button>
+                    <button class="modal-btn modal-btn-secondary" style="background: rgba(109, 109, 110, 0.7); color: white;">
+                        <span>+</span> Add to List
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="model/logo-service.js"></script>
+    <script>
+        // Data Loading
+        async function loadModels() {
+            try {
+                const response = await fetch('model/models.json');
+                const data = await response.json();
+                return data;
+            } catch (error) {
+                console.error('Error loading models:', error);
+                return null;
+            }
+        }
+
+        // Create Model Card
+        function createModelCard(model, category, provider) {
+            const card = document.createElement('div');
+            card.className = 'model-card';
+            
+            const logoUrl = logoService.getLogoUrlByModelName(model);
+            const matchScore = Math.floor(Math.random() * 15) + 85; // Random match score 85-99%
+            
+            card.innerHTML = `
+                <div class="card-content">
+                    <img src="${logoUrl}" alt="${model}" class="card-icon">
+                    <div class="card-title">${model}</div>
+                    <div class="card-category">${category}</div>
+                    <div class="card-provider">${provider}</div>
+                </div>
+                <div class="card-details">
+                    <div class="card-actions">
+                        <button class="card-action-btn">▶</button>
+                        <button class="card-action-btn">+</button>
+                        <button class="card-action-btn">👍</button>
+                    </div>
+                    <div class="card-match">${matchScore}% Match</div>
+                    <div class="card-description">
+                        Advanced AI model by ${provider}. Perfect for ${category.toLowerCase()} tasks with state-of-the-art performance.
+                    </div>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => {
+                openModal(model, category, provider, matchScore);
+            });
+            
+            return card;
+        }
+
+        // Create Row
+        function createRow(title, models, category, provider) {
+            const row = document.createElement('div');
+            row.className = 'row';
+            
+            const rowTitle = document.createElement('div');
+            rowTitle.className = 'row-title';
+            rowTitle.textContent = title;
+            
+            const slider = document.createElement('div');
+            slider.className = 'row-slider';
+            
+            models.forEach(model => {
+                const card = createModelCard(model, category, provider);
+                slider.appendChild(card);
+            });
+            
+            const navLeft = document.createElement('button');
+            navLeft.className = 'slider-nav slider-nav-left';
+            navLeft.innerHTML = '‹';
+            navLeft.addEventListener('click', () => {
+                slider.scrollBy({ left: -300, behavior: 'smooth' });
+            });
+            
+            const navRight = document.createElement('button');
+            navRight.className = 'slider-nav slider-nav-right';
+            navRight.innerHTML = '›';
+            navRight.addEventListener('click', () => {
+                slider.scrollBy({ left: 300, behavior: 'smooth' });
+            });
+            
+            row.appendChild(navLeft);
+            row.appendChild(rowTitle);
+            row.appendChild(slider);
+            row.appendChild(navRight);
+            
+            return row;
+        }
+
+        // Modal Functions
+        function openModal(model, category, provider, matchScore) {
+            const modal = document.getElementById('modal');
+            document.getElementById('modalTitle').textContent = model;
+            document.getElementById('modalCategory').textContent = category;
+            document.getElementById('modalProvider').textContent = provider;
+            document.getElementById('modalMatch').textContent = `${matchScore}% Match`;
+            document.getElementById('modalDescription').textContent = 
+                `${model} is a cutting-edge ${category.toLowerCase()} model developed by ${provider}. ` +
+                `It features advanced capabilities for natural language understanding, reasoning, and generation. ` +
+                `With a ${matchScore}% match to your preferences, this model is highly recommended for your AI tasks.`;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Initialize
+        async function init() {
+            const data = await loadModels();
+            if (!data) return;
+            
+            const contentSection = document.getElementById('contentSection');
+            contentSection.innerHTML = '';
+            
+            // Create rows for each category
+            const categories = [
+                { key: 'coding_models', title: '🚀 Trending Coding Models', models: data.coding_models.top_models, provider: 'Various' },
+                { key: 'coding_models', title: '💻 All Coding Models', models: data.coding_models.all_coding_models, provider: 'Various' },
+                { key: 'image_generation_models', title: '🎨 Image Generation', models: data.image_generation_models.models, provider: 'Various' },
+                { key: 'audio_models', title: '🎵 Audio Models', models: data.audio_models.models, provider: 'Various' },
+                { key: 'multimodal_models', title: '🌐 Multimodal AI', models: data.multimodal_models.models, provider: 'Various' },
+                { key: 'chinese_llm_ecosystem', title: '🐉 Chinese LLM Ecosystem', models: data.chinese_llm_ecosystem.models.slice(0, 15), provider: 'Chinese AI' },
+                { key: 'general_llms', title: '🤖 General Purpose LLMs', models: data.general_llms.models, provider: 'Various' }
+            ];
+            
+            categories.forEach(cat => {
+                if (cat.models && cat.models.length > 0) {
+                    const row = createRow(cat.title, cat.models, cat.key.replace('_', ' '), cat.provider);
+                    contentSection.appendChild(row);
+                }
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Modal close
+            document.getElementById('modalClose').addEventListener('click', closeModal);
+            document.getElementById('modal').addEventListener('click', (e) => {
+                if (e.target.id === 'modal') closeModal();
+            });
+        }
+
+        // Start
+        init();
+    </script>
+</body>
+</html>

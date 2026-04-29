@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with Agent Router - Book a personalized demo or schedule a call with our team">
+  <title>Get Started - Agent Router</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="agent.css">
+</head>
+
+<body class="bg-gray-900 text-white overflow-x-hidden min-h-screen font-sans">
+
+<!-- BACKGROUND -->
+<div class="fixed inset-0 z-0 bg-gradient-to-br from-purple-900/40 via-blue-900/30 to-green-900/40 pointer-events-none"></div>
+
+<!-- HERO SECTION - NEW COPY -->
+<section class="relative z-20 pt-16 sm:pt-24 pb-8 sm:pb-12 px-4 sm:px-6">
+  <div class="max-w-4xl mx-auto text-center animate-fade-in">
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-4 sm:mb-6 tracking-tight">
+      Let's Get You <span class="text-green-400">Set Up</span>
+    </h1>
+    <p class="text-gray-300 text-base sm:text-lg mb-2 max-w-2xl mx-auto">
+      Book a personalized demo or speak with our team. We'll tailor everything to your needs.
+    </p>
+  </div>
+</section>
+
+<!-- DUAL CTA SECTION - The Funnel Entry -->
+<section class="relative z-20 px-4 sm:px-6 pb-12 sm:pb-16">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Book a Demo Card -->
+      <div class="group bg-gradient-to-br from-green-500/20 to-emerald-600/10 backdrop-blur-xl rounded-2xl border border-green-500/30 p-8 sm:p-10 hover:border-green-400/50 hover:scale-[1.02] hover:shadow-xl hover:shadow-green-500/20 transition-all duration-300 cursor-pointer" onclick="openDemoModal()">
+        <div class="w-14 h-14 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Book a Demo</h2>
+        <p class="text-gray-400 mb-6 text-sm sm:text-base">
+          See how it works for your team. Get a tailored walkthrough based on your use case.
+        </p>
+        <div class="flex items-center gap-2 text-green-400 font-medium">
+          <span>Start 4-step qualification</span>
+          <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-xs text-green-400">Sales-focused</span>
+          <span class="px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full text-xs text-green-400">Calendar included</span>
+        </div>
+      </div>
+
+      <!-- Schedule a Call Card -->
+      <div class="group bg-gray-800/60 backdrop-blur-xl rounded-2xl border border-white/10 p-8 sm:p-10 hover:border-blue-500/50 hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300 cursor-pointer" onclick="openCallModal()">
+        <div class="w-14 h-14 bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mb-3">Schedule a Call</h2>
+        <p class="text-gray-400 mb-6 text-sm sm:text-base">
+          Partnerships, investors, or custom deals. Route your inquiry to the right team.
+        </p>
+        <div class="flex items-center gap-2 text-blue-400 font-medium">
+          <span>Quick 2-step form</span>
+          <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-xs text-blue-400">General inquiry</span>
+          <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 rounded-full text-xs text-blue-400">Fast response</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="relative z-20 px-4 sm:px-6 pb-16">
+  <div class="max-w-4xl mx-auto">
+    <div class="bg-gray-800/40 backdrop-blur-xl rounded-xl border border-white/10 overflow-hidden">
+      <div class="p-4 bg-gray-800/60 border-b border-white/10">
+        <p class="text-sm text-gray-400 font-medium">Which option is right for you?</p>
+      </div>
+      <div class="grid grid-cols-3 text-sm">
+        <div class="p-4 border-r border-white/10 font-medium text-gray-300">Feature</div>
+        <div class="p-4 border-r border-white/10 font-medium text-green-400">Book a Demo</div>
+        <div class="p-4 font-medium text-blue-400">Schedule a Call</div>
+        
+        <div class="p-4 border-r border-white/10 border-t border-white/5 text-gray-400">Best for</div>
+        <div class="p-4 border-r border-white/10 border-t border-white/5 text-gray-300">Evaluating the product</div>
+        <div class="p-4 border-t border-white/5 text-gray-300">Partnerships, investors, other</div>
+        
+        <div class="p-4 border-r border-white/10 border-t border-white/5 text-gray-400">Form length</div>
+        <div class="p-4 border-r border-white/10 border-t border-white/5 text-gray-300">4 steps (detailed)</div>
+        <div class="p-4 border-t border-white/5 text-gray-300">2 steps (quick)</div>
+        
+        <div class="p-4 border-r border-white/10 border-t border-white/5 text-gray-400">Calendar booking</div>
+        <div class="p-4 border-r border-white/10 border-t border-white/5 text-green-400">Included</div>
+        <div class="p-4 border-t border-white/5 text-gray-500">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT INFORMATION SECTION -->
+<section class="relative z-20 px-4 sm:px-6 pb-16 sm:pb-20">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-8 text-center">Other Ways to Reach Us</h2>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="group bg-gray-800/60 backdrop-blur-xl rounded-xl border border-white/10 p-4 hover:border-green-500/50 hover:bg-gray-800/80 hover:scale-105 hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300 cursor-pointer">
+        <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:bg-green-500/30 transition-all duration-300 group-hover:scale-110 mb-3">
+          <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold mb-1 text-sm">Office Address</h3>
+        <p class="text-gray-400 text-xs">Bangalore, India<br>Technology Hub</p>
+      </div>
+
+      <div class="group bg-gray-800/60 backdrop-blur-xl rounded-xl border border-white/10 p-4 hover:border-green-500/50 hover:bg-gray-800/80 hover:scale-105 hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300 cursor-pointer">
+        <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:bg-green-500/30 transition-all duration-300 group-hover:scale-110 mb-3">
+          <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold mb-1 text-sm">General Email</h3>
+        <a href="mailto:hello@agentrouter.com" class="text-gray-400 text-xs hover:text-green-400 transition-colors">hello@agentrouter.com</a>
+      </div>
+
+      <div class="group bg-gray-800/60 backdrop-blur-xl rounded-xl border border-white/10 p-4 hover:border-green-500/50 hover:bg-gray-800/80 hover:scale-105 hover:shadow-xl hover:shadow-green-500/10 transition-all duration-300 cursor-pointer">
+        <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:bg-green-500/30 transition-all duration-300 group-hover:scale-110 mb-3">
+          <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </div>
+        <h3 class="text-white font-semibold mb-1 text-sm">Support</h3>
+        <a href="mailto:support@agentrouter.com" class="text-gray-400 text-xs hover:text-green-400 transition-colors">support@agentrouter.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST LAYER SECTION -->
+<section class="relative z-20 px-4 sm:px-6 pb-16 sm:pb-20">
+  <div class="max-w-4xl mx-auto text-center">
+    <p class="text-gray-400 text-sm mb-6">Trusted by teams worldwide</p>
+    <div class="flex flex-wrap justify-center gap-8 opacity-60">
+      <span class="text-gray-300 font-semibold text-lg">Google</span>
+      <span class="text-gray-300 font-semibold text-lg">Amazon</span>
+      <span class="text-gray-300 font-semibold text-lg">Microsoft</span>
+      <span class="text-gray-300 font-semibold text-lg">Meta</span>
+      <span class="text-gray-300 font-semibold text-lg">Apple</span>
+    </div>
+  </div>
+</section>
+
+<!-- BACK TO HOME -->
+<section class="relative z-20 px-4 sm:px-6 pb-8">
+  <div class="max-w-4xl mx-auto text-center">
+    <a href="index.html" class="text-gray-400 hover:text-gray-300 text-sm transition-colors hover:underline">
+      ← Back to home
+    </a>
+  </div>
+</section>
+
+<!-- Copyright Footer -->
+<footer class="text-center py-4 mt-auto">
+  <p class="text-white text-sm">© 2026 AgentRouter Inc. All rights reserved.</p>
+  <p class="text-gray-500 text-xs mt-1">AgentRouter can make mistake.</p>
+</footer>
+
+<!-- ============================================================ -->
+<!-- DEMO MODAL - Multi-Step Sales Qualification Form -->
+<!-- ============================================================ -->
+<div id="demo-modal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeDemoModal()"></div>
+  <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-gray-800/95 backdrop-blur-xl rounded-2xl border border-green-500/30 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl shadow-green-500/10">
+      
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-gray-800/95 backdrop-blur-xl border-b border-white/10 p-6 flex items-center justify-between z-10">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Book a Demo</h2>
+          <p class="text-gray-400 text-sm mt-1">Step <span id="demo-step-indicator">1</span> of 4</p>
+        </div>
+        <button onclick="closeDemoModal()" class="w-10 h-10 rounded-full bg-gray-700/50 hover:bg-gray-600/50 flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="px-6 pt-4">
+        <div class="h-1 bg-gray-700 rounded-full overflow-hidden">
+          <div id="demo-progress" class="h-full bg-gradient-to-r from-green-500 to-emerald-500 transition-all duration-300" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <!-- Form Content -->
+      <form id="demo-form" class="p-6 space-y-6">
+        
+        <!-- STEP 1: Tell us about you -->
+        <div id="demo-step-1" class="demo-step">
+          <h3 class="text-lg font-semibold text-white mb-1">Tell us about you</h3>
+          <p class="text-gray-400 text-sm mb-6">We'll use this to personalize your demo experience.</p>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Full Name *</label>
+              <input type="text" id="demo-name" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+                placeholder="John Doe">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Work Email *</label>
+              <input type="email" id="demo-email" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+                placeholder="you@company.com">
+              <p class="text-xs text-gray-500 mt-1">Please use your company email (Gmail/Yahoo may delay response)</p>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Phone Number *</label>
+              <input type="tel" id="demo-phone" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+                placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: About your company -->
+        <div id="demo-step-2" class="demo-step hidden">
+          <h3 class="text-lg font-semibold text-white mb-1">About your company</h3>
+          <p class="text-gray-400 text-sm mb-6">This helps us prepare relevant examples.</p>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Company Name *</label>
+              <input type="text" id="demo-company" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+                placeholder="Acme Inc.">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Company Size *</label>
+              <select id="demo-company-size" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                <option value="">Select company size</option>
+                <option value="1-10">1–10 employees</option>
+                <option value="11-50">11–50 employees</option>
+                <option value="51-200">51–200 employees</option>
+                <option value="200+">200+ employees</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Industry (optional)</label>
+              <input type="text" id="demo-industry"
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+                placeholder="e.g., SaaS, E-commerce, Healthcare">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Your goals -->
+        <div id="demo-step-3" class="demo-step hidden">
+          <h3 class="text-lg font-semibold text-white mb-1">Your goals</h3>
+          <p class="text-gray-400 text-sm mb-6">What are you looking to achieve?</p>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-3">Primary Use Case *</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center p-4 bg-gray-700/30 border border-gray-600 rounded-lg cursor-pointer hover:border-green-500/50 hover:bg-gray-700/50 transition-all">
+                  <input type="radio" name="demo-usecase" value="improve-support" class="w-4 h-4 text-green-500 focus:ring-green-500 border-gray-600">
+                  <span class="ml-3 text-sm text-gray-300">Improve customer support</span>
+                </label>
+                <label class="flex items-center p-4 bg-gray-700/30 border border-gray-600 rounded-lg cursor-pointer hover:border-green-500/50 hover:bg-gray-700/50 transition-all">
+                  <input type="radio" name="demo-usecase" value="automate-workflows" class="w-4 h-4 text-green-500 focus:ring-green-500 border-gray-600">
+                  <span class="ml-3 text-sm text-gray-300">Automate workflows</span>
+                </label>
+                <label class="flex items-center p-4 bg-gray-700/30 border border-gray-600 rounded-lg cursor-pointer hover:border-green-500/50 hover:bg-gray-700/50 transition-all">
+                  <input type="radio" name="demo-usecase" value="scale-operations" class="w-4 h-4 text-green-500 focus:ring-green-500 border-gray-600">
+                  <span class="ml-3 text-sm text-gray-300">Scale operations</span>
+                </label>
+                <label class="flex items-center p-4 bg-gray-700/30 border border-gray-600 rounded-lg cursor-pointer hover:border-green-500/50 hover:bg-gray-700/50 transition-all">
+                  <input type="radio" name="demo-usecase" value="other" class="w-4 h-4 text-green-500 focus:ring-green-500 border-gray-600">
+                  <span class="ml-3 text-sm text-gray-300">Something else</span>
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Current tools you use (optional)</label>
+              <input type="text" id="demo-current-tools"
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+                placeholder="e.g., Zendesk, Intercom, Slack">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Monthly volume / scale (optional)</label>
+              <select id="demo-volume"
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                <option value="">Select approximate volume</option>
+                <option value="0-1k">0–1,000 interactions/month</option>
+                <option value="1k-10k">1,000–10,000 interactions/month</option>
+                <option value="10k-100k">10,000–100,000 interactions/month</option>
+                <option value="100k+">100,000+ interactions/month</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Pick a time -->
+        <div id="demo-step-4" class="demo-step hidden">
+          <h3 class="text-lg font-semibold text-white mb-1">Pick a time</h3>
+          <p class="text-gray-400 text-sm mb-6">Select your preferred demo slot.</p>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Preferred Date *</label>
+              <input type="date" id="demo-date" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Preferred Time *</label>
+              <select id="demo-time" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                <option value="">Select time slot</option>
+                <option value="9:00">9:00 AM</option>
+                <option value="10:00">10:00 AM</option>
+                <option value="11:00">11:00 AM</option>
+                <option value="14:00">2:00 PM</option>
+                <option value="15:00">3:00 PM</option>
+                <option value="16:00">4:00 PM</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Time Zone</label>
+              <select id="demo-timezone"
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all">
+                <option value="IST">India Standard Time (IST)</option>
+                <option value="GMT">Greenwich Mean Time (GMT)</option>
+                <option value="EST">Eastern Time (EST)</option>
+                <option value="PST">Pacific Time (PST)</option>
+                <option value="CET">Central European Time (CET)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Anything else we should know? (optional)</label>
+              <textarea id="demo-notes" rows="3"
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all resize-none"
+                placeholder="Specific questions, requirements, or context..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success State -->
+        <div id="demo-success" class="hidden text-center py-8">
+          <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Demo Request Submitted!</h3>
+          <p class="text-gray-400 mb-6">Our sales team will review your request and send a calendar invite within 24 hours.</p>
+          <button type="button" onclick="closeDemoModal()" class="px-6 py-3 bg-green-500 hover:bg-green-400 text-white font-medium rounded-lg transition-colors">
+            Close
+          </button>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div id="demo-nav" class="flex justify-between pt-4 border-t border-white/10">
+          <button type="button" id="demo-prev-btn" onclick="prevDemoStep()" class="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            Back
+          </button>
+          <button type="button" id="demo-next-btn" onclick="nextDemoStep()" class="px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-medium rounded-lg transition-all">
+            Continue
+          </button>
+          <button type="submit" id="demo-submit-btn" class="hidden px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-medium rounded-lg transition-all flex items-center gap-2">
+            <span>Book Demo</span>
+            <span id="demo-submit-loader" class="hidden">
+              <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CALL MODAL - Simple General Inquiry Form -->
+<!-- ============================================================ -->
+<div id="call-modal" class="fixed inset-0 z-50 hidden">
+  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeCallModal()"></div>
+  <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-gray-800/95 backdrop-blur-xl rounded-2xl border border-blue-500/30 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl shadow-blue-500/10">
+      
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-gray-800/95 backdrop-blur-xl border-b border-white/10 p-6 flex items-center justify-between z-10">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Schedule a Call</h2>
+          <p class="text-gray-400 text-sm mt-1">Step <span id="call-step-indicator">1</span> of 2</p>
+        </div>
+        <button onclick="closeCallModal()" class="w-10 h-10 rounded-full bg-gray-700/50 hover:bg-gray-600/50 flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="px-6 pt-4">
+        <div class="h-1 bg-gray-700 rounded-full overflow-hidden">
+          <div id="call-progress" class="h-full bg-gradient-to-r from-blue-500 to-blue-600 transition-all duration-300" style="width: 50%"></div>
+        </div>
+      </div>
+
+      <!-- Form Content -->
+      <form id="call-form" class="p-6 space-y-6">
+        
+        <!-- STEP 1: Your details -->
+        <div id="call-step-1" class="call-step">
+          <h3 class="text-lg font-semibold text-white mb-1">Your details</h3>
+          <p class="text-gray-400 text-sm mb-6">How can we reach you?</p>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Full Name *</label>
+              <input type="text" id="call-name" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                placeholder="John Doe">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Email *</label>
+              <input type="email" id="call-email" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                placeholder="you@company.com">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Company</label>
+              <input type="text" id="call-company"
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                placeholder="Your Company">
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Inquiry details -->
+        <div id="call-step-2" class="call-step hidden">
+          <h3 class="text-lg font-semibold text-white mb-1">Inquiry details</h3>
+          <p class="text-gray-400 text-sm mb-6">Help us route you to the right team.</p>
+          
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Inquiry Type *</label>
+              <select id="call-inquiry-type" required
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                <option value="">Select inquiry type</option>
+                <option value="sales">Sales Inquiry</option>
+                <option value="partnership">Partnership Opportunity</option>
+                <option value="investor">Investor Relations</option>
+                <option value="media">Media / Press</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-300 mb-2">Message *</label>
+              <textarea id="call-message" required rows="5"
+                class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
+                placeholder="Tell us what you'd like to discuss..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Success State -->
+        <div id="call-success" class="hidden text-center py-8">
+          <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-2">Request Submitted!</h3>
+          <p class="text-gray-400 mb-6">We'll review your inquiry and get back to you within 24 hours.</p>
+          <button type="button" onclick="closeCallModal()" class="px-6 py-3 bg-blue-500 hover:bg-blue-400 text-white font-medium rounded-lg transition-colors">
+            Close
+          </button>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div id="call-nav" class="flex justify-between pt-4 border-t border-white/10">
+          <button type="button" id="call-prev-btn" onclick="prevCallStep()" class="px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white font-medium rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+            Back
+          </button>
+          <button type="button" id="call-next-btn" onclick="nextCallStep()" class="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-medium rounded-lg transition-all">
+            Continue
+          </button>
+          <button type="submit" id="call-submit-btn" class="hidden px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-medium rounded-lg transition-all flex items-center gap-2">
+            <span>Send Request</span>
+            <span id="call-submit-loader" class="hidden">
+              <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes modal-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.6s ease-out 0.2s both;
+  }
+  
+  .modal-animate {
+    animation: modal-in 0.3s ease-out;
+  }
+  
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  /* Hide scrollbar for modal content */
+  .max-h-\[90vh\]::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .max-h-\[90vh\]::-webkit-scrollbar-track {
+    background: rgba(75, 85, 99, 0.3);
+    border-radius: 4px;
+  }
+  
+  .max-h-\[90vh\]::-webkit-scrollbar-thumb {
+    background: rgba(107, 114, 128, 0.5);
+    border-radius: 4px;
+  }
+  
+  .max-h-\[90vh\]::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.7);
+  }
+
+  /* Custom radio button styling */
+  input[type="radio"]:checked + span {
+    color: #34d399;
+  }
+</style>
+
+<script src="agent.js"></script>
+<script>
+// ============================================================
+// DEMO MODAL LOGIC - 4 Step Sales Qualification
+// ============================================================
+let demoCurrentStep = 1;
+const demoTotalSteps = 4;
+
+function openDemoModal() {
+  document.getElementById('demo-modal').classList.remove('hidden');
+  document.getElementById('demo-modal').querySelector('.bg-gray-800\/95').classList.add('modal-animate');
+  resetDemoForm();
+}
+
+function closeDemoModal() {
+  document.getElementById('demo-modal').classList.add('hidden');
+}
+
+function resetDemoForm() {
+  demoCurrentStep = 1;
+  document.getElementById('demo-form').reset();
+  updateDemoStep();
+  document.getElementById('demo-success').classList.add('hidden');
+  document.getElementById('demo-nav').classList.remove('hidden');
+  document.querySelectorAll('.demo-step').forEach(el => el.classList.add('hidden'));
+  document.getElementById('demo-step-1').classList.remove('hidden');
+}
+
+function updateDemoStep() {
+  // Hide all steps
+  document.querySelectorAll('.demo-step').forEach(el => el.classList.add('hidden'));
+  
+  // Show current step
+  document.getElementById(`demo-step-${demoCurrentStep}`).classList.remove('hidden');
+  
+  // Update progress
+  const progress = (demoCurrentStep / demoTotalSteps) * 100;
+  document.getElementById('demo-progress').style.width = `${progress}%`;
+  document.getElementById('demo-step-indicator').textContent = demoCurrentStep;
+  
+  // Update buttons
+  document.getElementById('demo-prev-btn').disabled = demoCurrentStep === 1;
+  
+  if (demoCurrentStep === demoTotalSteps) {
+    document.getElementById('demo-next-btn').classList.add('hidden');
+    document.getElementById('demo-submit-btn').classList.remove('hidden');
+  } else {
+    document.getElementById('demo-next-btn').classList.remove('hidden');
+    document.getElementById('demo-submit-btn').classList.add('hidden');
+  }
+}
+
+function nextDemoStep() {
+  // Validate current step
+  if (!validateDemoStep(demoCurrentStep)) return;
+  
+  if (demoCurrentStep < demoTotalSteps) {
+    demoCurrentStep++;
+    updateDemoStep();
+  }
+}
+
+function prevDemoStep() {
+  if (demoCurrentStep > 1) {
+    demoCurrentStep--;
+    updateDemoStep();
+  }
+}
+
+function validateDemoStep(step) {
+  let isValid = true;
+  
+  if (step === 1) {
+    const name = document.getElementById('demo-name').value;
+    const email = document.getElementById('demo-email').value;
+    const phone = document.getElementById('demo-phone').value;
+    
+    if (!name || !email || !phone) {
+      isValid = false;
+      // Simple visual feedback
+      if (!name) document.getElementById('demo-name').classList.add('border-red-500');
+      if (!email) document.getElementById('demo-email').classList.add('border-red-500');
+      if (!phone) document.getElementById('demo-phone').classList.add('border-red-500');
+    }
+    
+    // Email validation - warn about personal emails
+    if (email && (email.includes('@gmail.com') || email.includes('@yahoo.com') || email.includes('@hotmail.com'))) {
+      // Still valid but could show a warning
+      console.log('Personal email detected');
+    }
+  }
+  
+  if (step === 2) {
+    const company = document.getElementById('demo-company').value;
+    const size = document.getElementById('demo-company-size').value;
+    
+    if (!company || !size) {
+      isValid = false;
+      if (!company) document.getElementById('demo-company').classList.add('border-red-500');
+      if (!size) document.getElementById('demo-company-size').classList.add('border-red-500');
+    }
+  }
+  
+  if (step === 3) {
+    const usecase = document.querySelector('input[name="demo-usecase"]:checked');
+    if (!usecase) {
+      isValid = false;
+    }
+  }
+  
+  if (step === 4) {
+    const date = document.getElementById('demo-date').value;
+    const time = document.getElementById('demo-time').value;
+    
+    if (!date || !time) {
+      isValid = false;
+      if (!date) document.getElementById('demo-date').classList.add('border-red-500');
+      if (!time) document.getElementById('demo-time').classList.add('border-red-500');
+    }
+  }
+  
+  // Remove error states after a moment
+  setTimeout(() => {
+    document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+  }, 3000);
+  
+  return isValid;
+}
+
+// Demo Form Submission
+document.getElementById('demo-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  if (!validateDemoStep(4)) return;
+  
+  const submitBtn = document.getElementById('demo-submit-btn');
+  const loader = document.getElementById('demo-submit-loader');
+  
+  submitBtn.disabled = true;
+  loader.classList.remove('hidden');
+  
+  // Collect all data
+  const formData = {
+    type: 'demo',
+    name: document.getElementById('demo-name').value,
+    email: document.getElementById('demo-email').value,
+    phone: document.getElementById('demo-phone').value,
+    company: document.getElementById('demo-company').value,
+    companySize: document.getElementById('demo-company-size').value,
+    industry: document.getElementById('demo-industry').value,
+    useCase: document.querySelector('input[name="demo-usecase"]:checked')?.value,
+    currentTools: document.getElementById('demo-current-tools').value,
+    volume: document.getElementById('demo-volume').value,
+    preferredDate: document.getElementById('demo-date').value,
+    preferredTime: document.getElementById('demo-time').value,
+    timezone: document.getElementById('demo-timezone').value,
+    notes: document.getElementById('demo-notes').value,
+    submittedAt: new Date().toISOString()
+  };
+  
+  console.log('Demo form submitted:', formData);
+  
+  // Simulate API call
+  await new Promise(resolve => setTimeout(resolve, 1500));
+  
+  // Show success
+  document.querySelectorAll('.demo-step').forEach(el => el.classList.add('hidden'));
+  document.getElementById('demo-nav').classList.add('hidden');
+  document.getElementById('demo-success').classList.remove('hidden');
+  document.getElementById('demo-progress').style.width = '100%';
+  
+  // TODO: Replace with actual API call
+  // await fetch('/api/demo-request', { method: 'POST', body: JSON.stringify(formData) });
+});
+
+// ============================================================
+// CALL MODAL LOGIC - 2 Step General Inquiry
+// ============================================================
+let callCurrentStep = 1;
+const callTotalSteps = 2;
+
+function openCallModal() {
+  document.getElementById('call-modal').classList.remove('hidden');
+  document.getElementById('call-modal').querySelector('.bg-gray-800\/95').classList.add('modal-animate');
+  resetCallForm();
+}
+
+function closeCallModal() {
+  document.getElementById('call-modal').classList.add('hidden');
+}
+
+function resetCallForm() {
+  callCurrentStep = 1;
+  document.getElementById('call-form').reset();
+  updateCallStep();
+  document.getElementById('call-success').classList.add('hidden');
+  document.getElementById('call-nav').classList.remove('hidden');
+  document.querySelectorAll('.call-step').forEach(el => el.classList.add('hidden'));
+  document.getElementById('call-step-1').classList.remove('hidden');
+}
+
+function updateCallStep() {
+  document.querySelectorAll('.call-step').forEach(el => el.classList.add('hidden'));
+  document.getElementById(`call-step-${callCurrentStep}`).classList.remove('hidden');
+  
+  const progress = (callCurrentStep / callTotalSteps) * 100;
+  document.getElementById('call-progress').style.width = `${progress}%`;
+  document.getElementById('call-step-indicator').textContent = callCurrentStep;
+  
+  document.getElementById('call-prev-btn').disabled = callCurrentStep === 1;
+  
+  if (callCurrentStep === callTotalSteps) {
+    document.getElementById('call-next-btn').classList.add('hidden');
+    document.getElementById('call-submit-btn').classList.remove('hidden');
+  } else {
+    document.getElementById('call-next-btn').classList.remove('hidden');
+    document.getElementById('call-submit-btn').classList.add('hidden');
+  }
+}
+
+function nextCallStep() {
+  if (!validateCallStep(callCurrentStep)) return;
+  
+  if (callCurrentStep < callTotalSteps) {
+    callCurrentStep++;
+    updateCallStep();
+  }
+}
+
+function prevCallStep() {
+  if (callCurrentStep > 1) {
+    callCurrentStep--;
+    updateCallStep();
+  }
+}
+
+function validateCallStep(step) {
+  let isValid = true;
+  
+  if (step === 1) {
+    const name = document.getElementById('call-name').value;
+    const email = document.getElementById('call-email').value;
+    
+    if (!name || !email) {
+      isValid = false;
+      if (!name) document.getElementById('call-name').classList.add('border-red-500');
+      if (!email) document.getElementById('call-email').classList.add('border-red-500');
+    }
+  }
+  
+  if (step === 2) {
+    const inquiryType = document.getElementById('call-inquiry-type').value;
+    const message = document.getElementById('call-message').value;
+    
+    if (!inquiryType || !message) {
+      isValid = false;
+      if (!inquiryType) document.getElementById('call-inquiry-type').classList.add('border-red-500');
+      if (!message) document.getElementById('call-message').classList.add('border-red-500');
+    }
+  }
+  
+  setTimeout(() => {
+    document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+  }, 3000);
+  
+  return isValid;
+}
+
+// Call Form Submission
+document.getElementById('call-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  if (!validateCallStep(2)) return;
+  
+  const submitBtn = document.getElementById('call-submit-btn');
+  const loader = document.getElementById('call-submit-loader');
+  
+  submitBtn.disabled = true;
+  loader.classList.remove('hidden');
+  
+  const formData = {
+    type: 'call',
+    name: document.getElementById('call-name').value,
+    email: document.getElementById('call-email').value,
+    company: document.getElementById('call-company').value,
+    inquiryType: document.getElementById('call-inquiry-type').value,
+    message: document.getElementById('call-message').value,
+    submittedAt: new Date().toISOString()
+  };
+  
+  // Smart routing
+  let targetEmail = 'hello@agentrouter.com';
+  switch(formData.inquiryType) {
+    case 'sales': targetEmail = 'sales@agentrouter.com'; break;
+    case 'partnership': targetEmail = 'partnerships@agentrouter.com'; break;
+    case 'investor': targetEmail = 'investors@agentrouter.com'; break;
+    case 'media': targetEmail = 'press@agentrouter.com'; break;
+  }
+  
+  formData.targetEmail = targetEmail;
+  
+  console.log('Call form submitted:', formData);
+  
+  await new Promise(resolve => setTimeout(resolve, 1500));
+  
+  document.querySelectorAll('.call-step').forEach(el => el.classList.add('hidden'));
+  document.getElementById('call-nav').classList.add('hidden');
+  document.getElementById('call-success').classList.remove('hidden');
+  document.getElementById('call-progress').style.width = '100%';
+});
+
+// Set minimum date for demo date picker to today
+document.addEventListener('DOMContentLoaded', () => {
+  const dateInput = document.getElementById('demo-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+});
+
+// Close modals on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeDemoModal();
+    closeCallModal();
+  }
+});
+</script>
+</body>
+</html>

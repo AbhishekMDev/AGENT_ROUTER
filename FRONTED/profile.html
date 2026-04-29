@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your profile settings - Agent Router">
+  <title>Profile - Agent Router</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="agent.css">
+  <style>
+    .profile-section {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .avatar-upload {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 20px;
+    }
+    
+    .avatar-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #22c55e;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    }
+    
+    .avatar-upload-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 36px;
+      height: 36px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid #0f172a;
+      transition: all 0.3s ease;
+    }
+    
+    .avatar-upload-btn:hover {
+      background: #16a34a;
+      transform: scale(1.1);
+    }
+    
+    .avatar-upload-btn svg {
+      width: 18px;
+      height: 18px;
+      color: white;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+    
+    .form-input::placeholder {
+      color: #64748b;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+    }
+    
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+    }
+    
+    .danger-zone {
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.05);
+    }
+    
+    .danger-zone .section-title {
+      color: #fca5a5;
+      border-bottom-color: rgba(239, 68, 68, 0.3);
+    }
+    
+    .link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      transition: all 0.3s ease;
+    }
+    
+    .link-item:hover {
+      border-color: rgba(34, 197, 94, 0.3);
+      background: rgba(34, 197, 94, 0.05);
+    }
+    
+    .link-icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      margin-right: 12px;
+    }
+    
+    .link-icon.linkedin {
+      background: #0077b5;
+    }
+    
+    .link-icon.github {
+      background: #333;
+    }
+    
+    .link-icon svg {
+      width: 18px;
+      height: 18px;
+      color: white;
+    }
+    
+    .btn-add-link {
+      background: rgba(34, 197, 94, 0.1);
+      color: #22c55e;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-add-link:hover {
+      background: #22c55e;
+      color: white;
+    }
+    
+    .notification {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    
+    .notification.success {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+    }
+    
+    .notification.warning {
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      color: #facc15;
+    }
+    
+    .file-size-error {
+      color: #ef4444;
+      font-size: 12px;
+      margin-top: 8px;
+      display: none;
+    }
+    
+    .delete-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white overflow-x-hidden min-h-screen">
+  <!-- BACKGROUND -->
+  <div class="fixed inset-0 z-0 bg-gradient-to-br from-purple-900/40 via-blue-900/30 to-green-900/40 pointer-events-none"></div>
+
+  <!-- MAIN CONTENT -->
+  <section class="relative z-20 min-h-screen px-4 py-12">
+    <div class="max-w-4xl mx-auto">
+      
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <h1 class="text-4xl font-black text-green-400 mb-2">Profile Settings</h1>
+        <p class="text-gray-300 text-lg">Manage your account information</p>
+      </div>
+
+      <!-- Notification -->
+      <div id="notification" class="notification"></div>
+
+      <!-- Profile Information Section -->
+      <div class="profile-section">
+        <h2 class="section-title">Profile Information</h2>
+        
+        <!-- Avatar Upload -->
+        <div class="text-center mb-8">
+          <div class="avatar-upload">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2322c55e'%3E%3Cpath d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E" 
+                 alt="Profile" 
+                 class="avatar-preview" 
+                 id="avatarPreview">
+            <label for="avatarInput" class="avatar-upload-btn">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </label>
+            <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+          </div>
+          <p class="text-gray-400 text-sm">Upload a profile picture (Max 5MB)</p>
+          <p class="file-size-error" id="fileSizeError">File size exceeds 5MB limit. Please choose a smaller file.</p>
+        </div>
+
+        <!-- Profile Form -->
+        <form id="profileForm" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Name -->
+            <div>
+              <label for="name" class="form-label">Full Name</label>
+              <input 
+                type="text" 
+                id="name" 
+                name="name" 
+                class="form-input"
+                placeholder="John Doe"
+                value="John Doe"
+              >
+            </div>
+
+            <!-- Email -->
+            <div>
+              <label for="email" class="form-label">Email Address</label>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                class="form-input"
+                placeholder="john@example.com"
+                value="john@example.com"
+              >
+            </div>
+          </div>
+
+          <!-- Password Change -->
+          <div>
+            <label for="currentPassword" class="form-label">Current Password</label>
+            <input 
+              type="password" 
+              id="currentPassword" 
+              name="currentPassword" 
+              class="form-input"
+              placeholder="Enter current password"
+            >
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="newPassword" class="form-label">New Password</label>
+              <input 
+                type="password" 
+                id="newPassword" 
+                name="newPassword" 
+                class="form-input"
+                placeholder="Enter new password"
+              >
+            </div>
+
+            <div>
+              <label for="confirmPassword" class="form-label">Confirm New Password</label>
+              <input 
+                type="password" 
+                id="confirmPassword" 
+                name="confirmPassword" 
+                class="form-input"
+                placeholder="Confirm new password"
+              >
+            </div>
+          </div>
+
+          <!-- Update Button -->
+          <div class="flex justify-end">
+            <button type="submit" class="btn-primary">
+              Update Profile
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Links Section -->
+      <div class="profile-section">
+        <h2 class="section-title">Links</h2>
+        
+        <!-- Domain Selection -->
+        <div class="mb-6">
+          <label for="domain" class="form-label">Select a Domain</label>
+          <select id="domain" class="form-input">
+            <option value="">Choose your domain...</option>
+            <option value="agentrouter.com">agentrouter.com</option>
+            <option value="custom">Custom Domain</option>
+          </select>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="link-item">
+          <div class="flex items-center">
+            <div class="link-icon linkedin">
+              <svg fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-white">LinkedIn</p>
+              <p class="text-sm text-gray-400" id="linkedinStatus">Not connected</p>
+            </div>
+          </div>
+          <button type="button" class="btn-add-link" id="linkedinBtn">Add</button>
+        </div>
+
+        <!-- GitHub -->
+        <div class="link-item">
+          <div class="flex items-center">
+            <div class="link-icon github">
+              <svg fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+            </div>
+            <div>
+              <p class="font-medium text-white">GitHub</p>
+              <p class="text-sm text-gray-400" id="githubStatus">Not connected</p>
+            </div>
+          </div>
+          <button type="button" class="btn-add-link" id="githubBtn">Add</button>
+        </div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="profile-section danger-zone">
+        <h2 class="section-title">Danger Zone</h2>
+        
+        <div class="text-center py-8">
+          <svg class="delete-icon" fill="none" stroke="#ef4444" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          
+          <h3 class="text-xl font-bold text-red-400 mb-3">Irreversible Account Actions</h3>
+          
+          <p class="text-gray-300 mb-6 max-w-md mx-auto">
+            Once you delete your account, there is no going back. Please be certain. All your projects, data, and team memberships will be permanently removed within 30 days.
+          </p>
+          
+          <button type="button" class="btn-danger" id="deleteAccountBtn">
+            Delete Account
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Copyright Footer -->
+  <footer class="text-center py-4 mt-auto">
+    <p class="text-white text-sm">&copy; 2026 AgentRouter Inc. All rights reserved.</p>
+    <p class="text-gray-500 text-xs mt-1">AgentRouter can make mistake.</p>
+  </footer>
+
+  <!-- Delete Account Confirmation Modal -->
+  <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80">
+    <div class="bg-gray-800 rounded-2xl p-8 max-w-md w-full mx-4 border border-white/10">
+      <h3 class="text-2xl font-bold text-red-400 mb-4">Delete Account?</h3>
+      <p class="text-gray-300 mb-6">
+        This action cannot be undone. All your data will be permanently deleted.
+      </p>
+      <div class="flex gap-4">
+        <button type="button" class="flex-1 py-3 bg-gray-700 hover:bg-gray-600 text-white rounded-lg font-medium transition-all" id="cancelDelete">
+          Cancel
+        </button>
+        <button type="button" class="flex-1 py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition-all" id="confirmDelete">
+          Delete Forever
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Profile Form Submission
+    const profileForm = document.getElementById('profileForm');
+    const notification = document.getElementById('notification');
+    
+    profileForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const currentPassword = document.getElementById('currentPassword').value;
+      const newPassword = document.getElementById('newPassword').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      
+      // Basic validation
+      if (!name || !email) {
+        showNotification('Please fill in all required fields', 'warning');
+        return;
+      }
+      
+      // Password validation
+      if (newPassword && newPassword !== confirmPassword) {
+        showNotification('New passwords do not match', 'warning');
+        return;
+      }
+      
+      // Email change notification
+      if (email !== 'john@example.com') {
+        showNotification('Email change notification sent! Please verify your new email address.', 'success');
+      } else {
+        showNotification('Profile updated successfully!', 'success');
+      }
+    });
+    
+    // Avatar Upload
+    const avatarInput = document.getElementById('avatarInput');
+    const avatarPreview = document.getElementById('avatarPreview');
+    const fileSizeError = document.getElementById('fileSizeError');
+    const maxSize = 5 * 1024 * 1024; // 5MB
+    
+    avatarInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      
+      if (file) {
+        if (file.size > maxSize) {
+          fileSizeError.style.display = 'block';
+          avatarInput.value = '';
+          return;
+        }
+        
+        fileSizeError.style.display = 'none';
+        
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          avatarPreview.src = e.target.result;
+          showNotification('Profile picture uploaded successfully!', 'success');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    
+    // LinkedIn Button
+    const linkedinBtn = document.getElementById('linkedinBtn');
+    const linkedinStatus = document.getElementById('linkedinStatus');
+    
+    linkedinBtn.addEventListener('click', () => {
+      if (linkedinBtn.textContent === 'Add') {
+        // Simulate OAuth flow
+        alert('Redirecting to LinkedIn for authorization...');
+        linkedinBtn.textContent = 'Remove';
+        linkedinStatus.textContent = 'Connected';
+        linkedinStatus.style.color = '#22c55e';
+      } else {
+        linkedinBtn.textContent = 'Add';
+        linkedinStatus.textContent = 'Not connected';
+        linkedinStatus.style.color = '#9ca3af';
+      }
+    });
+    
+    // GitHub Button
+    const githubBtn = document.getElementById('githubBtn');
+    const githubStatus = document.getElementById('githubStatus');
+    
+    githubBtn.addEventListener('click', () => {
+      if (githubBtn.textContent === 'Add') {
+        // Simulate OAuth flow
+        alert('Redirecting to GitHub for authorization...');
+        githubBtn.textContent = 'Remove';
+        githubStatus.textContent = 'Connected';
+        githubStatus.style.color = '#22c55e';
+      } else {
+        githubBtn.textContent = 'Add';
+        githubStatus.textContent = 'Not connected';
+        githubStatus.style.color = '#9ca3af';
+      }
+    });
+    
+    // Delete Account Modal
+    const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+    const deleteModal = document.getElementById('deleteModal');
+    const cancelDelete = document.getElementById('cancelDelete');
+    const confirmDelete = document.getElementById('confirmDelete');
+    
+    deleteAccountBtn.addEventListener('click', () => {
+      deleteModal.classList.remove('hidden');
+      deleteModal.classList.add('flex');
+    });
+    
+    cancelDelete.addEventListener('click', () => {
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+    });
+    
+    confirmDelete.addEventListener('click', () => {
+      alert('Account deletion initiated. You will receive a confirmation email.');
+      deleteModal.classList.add('hidden');
+      deleteModal.classList.remove('flex');
+    });
+    
+    // Close modal on outside click
+    deleteModal.addEventListener('click', (e) => {
+      if (e.target === deleteModal) {
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+      }
+    });
+    
+    // Notification Helper
+    function showNotification(message, type) {
+      notification.textContent = message;
+      notification.className = `notification ${type}`;
+      notification.style.display = 'block';
+      
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 5000);
+    }
+  </script>
+</body>
+</html>

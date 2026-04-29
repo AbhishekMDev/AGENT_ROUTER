@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to Agent Router - AI-Powered System Builder">
+  <title>Sign In - Agent Router</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="agent.css">
+</head>
+
+<body class="bg-gray-900 text-white overflow-x-hidden min-h-screen">
+
+<!-- BACKGROUND -->
+<div class="fixed inset-0 z-0 bg-gradient-to-br from-purple-900/40 via-blue-900/30 to-green-900/40 pointer-events-none"></div>
+
+<!-- LOGIN SECTION -->
+<section class="relative z-20 min-h-screen flex items-center justify-center px-4 py-12">
+  
+  <div class="login-card max-w-md w-full bg-gray-800/60 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 p-8">
+    
+    <!-- Logo/Brand -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-black text-green-400 mb-2">Agent Router</h1>
+      <p class="text-gray-300 text-lg">Welcome back</p>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form" class="space-y-5">
+      
+      <!-- Email Field -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required
+          class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+          placeholder="john@example.com"
+        >
+      </div>
+
+      <!-- Password Field -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+        <div class="relative">
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            required
+            class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all pr-12"
+            placeholder="••••••••••••"
+          >
+          <button type="button" id="toggle-password" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors">
+            👁️
+          </button>
+        </div>
+      </div>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <input 
+            type="checkbox" 
+            id="remember" 
+            name="remember" 
+            class="w-4 h-4 text-green-500 bg-gray-700 border-gray-600 rounded focus:ring-green-500 focus:ring-2"
+          >
+          <label for="remember" class="ml-2 text-sm text-gray-300">Remember me</label>
+        </div>
+        <a href="forgot-password.html" class="text-sm text-green-400 hover:text-green-300 transition-colors">
+          Forgot password?
+        </a>
+      </div>
+
+      <!-- Sign In Button -->
+      <button 
+        type="submit" 
+        class="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-semibold rounded-xl shadow-2xl shadow-green-500/50 transition-all duration-300 hover:scale-105 hover:shadow-green-500/70"
+      >
+        Sign In
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="relative my-8">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-gray-600"></div>
+      </div>
+      <div class="relative flex justify-center text-sm">
+        <span class="px-4 bg-gray-800/60 text-gray-400">Or continue with</span>
+      </div>
+    </div>
+
+    <!-- Social Login Buttons -->
+    <div class="space-y-3">
+      <!-- Google -->
+      <button 
+        type="button" 
+        id="google-login"
+        onclick="window.location.href='https://localhost:3000/api/auth/oauth/google'"
+        class="w-full flex items-center justify-center gap-3 px-4 py-3 bg-white hover:bg-gray-100 text-gray-900 font-medium rounded-lg transition-all duration-300 hover:scale-105 cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <!-- GitHub -->
+      <button 
+        type="button" 
+        id="github-login"
+        onclick="window.location.href='https://localhost:3000/api/auth/oauth/github'"
+        class="w-full flex items-center justify-center gap-3 px-4 py-3 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-lg transition-all duration-300 hover:scale-105 cursor-pointer border border-gray-600"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 2.613-.322 1.055 0 2.147.162 2.957.496.858-1.489 2.305-2.375 3.792-2.375 1.487 0 2.934.886 3.792 2.375.707-1.034 1.118-2.188 1.118-3.37 0-1.048-.339-1.955-.907-2.634.087-.216.295-1.085-.053-2.272 0 0-.444-.143-1.459-.143-.992 0-2.025.143-2.892.416-.58-.896-1.265-1.57-2.02-2.096.617-1.303 1.846-2.296 3.285-2.296 2.003 0 3.794 1.148 4.672 2.892.628-.359 1.339-.598 2.094-.703-.159.36-.295.744-.295 1.16 0 .792.009 1.456.026 1.771.026.598.295 1.084.652 1.482.359.397.848.676 1.39.816-.27.596-.419 1.242-.419 1.93 0 1.135.015 2.079.044 2.353.029.273.262.654.806.574.544-.08 1.007-.335 1.383-.71.375-.374.645-.856.818-1.394.172-.538.293-1.098.351-1.658.555-.415.99-.965 1.27-1.602-.355-.098-.728-.157-1.113-.176-.992-.049-1.976.024-2.888.216-.783.163-1.477.49-1.994.942-.516.453-.851.995-.966 1.548-.115.553-.097 1.078.049 1.463.146.385.438.717.839.978.401.261.883.438 1.393.513.51.075 1.033.055 1.522-.053.489-.108.932-.305 1.289-.574.357-.269.63-.623.803-1.026.173-.403.267-.828.282-1.257.015-.429-.056-.859-.207-1.282-.151-.423-.393-.81-.708-1.14-.315-.33-.702-.598-1.133-.802-.431-.204-.902-.344-1.394-.418-.492-.074-.994-.092-1.485-.052-.491.04-.968.126-1.416.256-.448.13-.862.305-1.225.522-.363.217-.673.476-.923.772-.25.296-.434.628-.544.983-.11.355-.144.728-.1.1.098.629-.387.962-.438.368-.099.697-.047.972.147.275.194.483.456.607.761.124.305.164.64.115.978-.049.338-.176.661-.367.95-.191.289-.439.538-.727.732-.288.194-.612.329-.952.396-.34.067-.692.064-1.025-.012-.333-.076-.647-.217-.925-.412-.278-.195-.517-.444-.703-.728-.186-.284-.314-.6-.375-.932-.061-.332-.049-.672.037-.998.086-.326.246-.628.47-.892.224-.264.508-.482.834-.638.326-.156.69-.244 1.064-.258.374-.014.75.064 1.1.227.35.163.667.409.927.72.26.311.45.68.561 1.077.111.397.14.814.084 1.224-.056.41-.182.803-.372 1.155-.19.352-.435.658-.723.9-.288.242-.613.417-.958.512-.345.095-.707.108-1.059.038-.352-.07-.686-.206-.986-.4-.3-.194-.56-.446-.768-.74-.208-.294-.358-.624-.443-.966-.085-.342-.103-.7-.055-1.044.048-.344.164-.673.34-978.176.305.407.546.645.805.818.259.173.534.276.808.306.274.03.544-.016.794-.136.25-.12.474-.298.658-.523.184-.225.324-.494.409-.786.085-.292.114-.598.084-.904-.03-.306-.12-.6-.264-.87-.144-.27-.34-.51-.572-.71-.232-.2-.5-.358-.788-.466-.288-.108-.594-.163-.902-.161-.308.002-.612.061-.896.174-.284.113-.543.278-.758.485-.215.207-.383.451-.494.716-.111.265-.164.545-.154.824.01.279.082.549.21.792.128.243.308.453.528.616.22.163.474.274.742.326.268.052.544.043.807-.027.263-.07.507-.193.72-.364.213-.171.389-.385.52-.624.131-.239.214-.496.244-.758.03-.262.006-.523-.069-.77-.075-.247-.203-.478-.372-.679-.169-.201-.378-.369-.612-.494-.234-.125-.487-.205-.746-.236-.259-.031-.522-.013-.776.053-.254.066-.493.178-.705.33-.212.152-.393.338-.534.548-.141.21-.241.439-.295.674-.054.235-.061.476-.021.711.04.235.126.46.252.663.126.203.29.382.484.526.194.144.414.25.647.312.233.062.476.078.717.048.241-.03.475-.107.689-.228.214-.121.402-.284.553-.481.151-.197.262-.424.327-.664.065-.24.083-.49.054-.737-.029-.247-.109-.485-.236-.697-.127-.212-.298-.394-.5-.534-.202-.14-.431-.235-.673-.279-.242-.044-.492-.036-.734.025-.242.061-.469.172-.668.326-.199.154-.367.348-.494.568-.127.22-.211.461-.247.707-.036.246-.025.494.033.731.058.237.163.459.309.651.146.192.33.352.54.468.21.116.443.187.683.207.24.02.482-.01.711-.086.229-.076.44-.198.622-.356.182-.158.33-.349.438-.558.108-.209.174-.431.194-.652.02-.221-.004-.438-.072-.642-.068-.204-.177-.392-.319-.552-.142-.16-.315-.288-.508-.378-.193-.09-.403-.139-.619-.145-.216-.006-.43.04-.629.132-.199.092-.376.228-.52.396-.144.168-.251.365-.314.577-.063.212-.081.434-.052.652.029.218.106.426.225.612.119.186.276.346.463.468.187.122.398.198.618.222.22.024.443.001.655-.07.212-.071.406-.186.569-.336.163-.15.292-.333.378-.535.086-.202.127-.418.122-.635-.005-.217-.06-.427-.16-.617-.1-.19-.241-.357-.412-.489-.171-.132-.367-.226-.576-.275-.209-.049-.424-.052-.632-.008-.208.044-.406.132-.581.258-.175.126-.324.288-.438.474-.114.186-.19.391-.222.601-.032.21-.02.422.037.622.057.2.155.384.288.539.133.155.297.279.479.364.182.085.38.131.58.134.2.003.397-.035.578-.112.181-.077.343-.192.477-.337.134-.145.236-.317.299-.503.063-.186.086-.38.067-.572-.019-.192-.078-.377-.173-.542-.095-.165-.222-.308-.373-.42-.151-.112-.323-.19-.506-.229-.183-.039-.374-.038-.556.003-.182.041-.351.122-.496.237-.145.115-.264.26-.351.424-.087.164-.141.343-.158.525-.017.182.002.365.058.538.056.173.147.331.267.465.12.134.267.241.43.316.163.075.339.117.517.123.178.006.355-.027.521-.096.166-.069.318-.174.445-.308.127-.134.226-.293.29-.466.064-.173.093-.355.084-.537-.009-.182-.059-.358-.146-.518-.087-.16-.209-.299-.356-.408-.147-.109-.316-.186-.495-.225-.179-.039-.364-.038-.541.002-.177.04-.344.12-.49.233-.146.113-.268.257-.36.42-.092.163-.152.34-.176.52-.024.18-.012.36.036.53.048.17.13.328.24.465.11.137.246.25.399.333.153.083.32.134.49.15.17.016.341-.002.504-.054.163-.052.315-.137.447-.25.132-.113.241-.251.32-.405.079-.154.127-.32.141-.489.014-.169-.004-.336-.054-.494-.05-.158-.131-.304-.238-.428-.107-.124-.237-.224-.38-.294-.143-.07-.297-.108-.453-.112-.156-.004-.31.028-.453.093-.143.065-.271.162-.377.284-.106.122-.188.264-.241.416-.053.152-.076.31-.067.465.009.155.052.305.125.441.073.136.175.255.299.348.124.093.266.158.417.191.151.033.307.034.457.003.15-.031.292-.094.418-.184.126-.09.234-.208.317-.343.083-.135.139-.285.165-.44.026-.155.021-.312-.015-.462-.036-.15-.106-.289-.205-.408-.099-.119-.225-.214-.368-.279-.143-.065-.298-.098-.455-.097-.157.001-.31.037-.45.106-.14.069-.264.168-.364.289-.1.121-.175.26-.221.408-.046.148-.061.302-.045.453.016.151.064.296.142.426.078.13.182.241.307.325.125.084.267.139.416.162.149.023.301.015.447-.026.146-.041.282-.112.399-.209.117-.097.213-.219.281-.357.068-.138.106-.287.111-.437.005-.15-.024-.298-.085-.436-.061-.138-.152-.262-.265-.362-.113-.1-.245-.173-.387-.216-.142-.043-.29-.054-.435-.033-.145.021-.284.073-.408.153-.124.08-.231.186-.313.31-.082.124-.138.262-.163.405-.025.143-.019.288.019.428.038.14.107.271.201.382.094.111.213.201.347.264.134.063.28.097.428.101.148.004.295-.021.432-.075.137-.054.262-.135.367-.237.105-.102.189-.224.246-.358.057-.134.086-.276.084-.418-.002-.142-.037-.281-.103-.408-.066-.127-.16-.239-.275-.327-.115-.088-.248-.15-.389-.183-.141-.033-.287-.036-.429-.009-.142.027-.277.084-.396.168-.119.084-.219.193-.295.319-.076.126-.126.264-.146.405-.02.141-.01.282.031.416.041.134.113.258.21.362.097.104.218.186.351.241.133.055.276.082.418.08.142-.002.283-.036.414-.099.131-.063.247-.154.34-.265.093-.111.161-.239.2-.374.039-.135.049-.275.029-.412-.02-.137-.073-.268-.154-.382-.081-.114-.187-.209-.309-.278-.122-.069-.257-.108-.395-.115-.138-.007-.275.018-.402.073-.127.055-.241.139-.334.246-.093.107-.163.232-.205.365-.042.133-.056.27-.04.403.016.133.064.26.14.37.076.11.179.2.299.263.12.063.251.097.383.1.132.003.262-.023.382-.077.12-.054.228-.132.316-.228.088-.096.154-.209.194-.33.04-.121.052-.249.036-.374-.016-.125-.063-.245-.137-.35-.074-.105-.171-.193-.283-.257-.112-.064-.236-.1-.362-.104-.126-.004-.251.02-.368.068-.117.048-.222.119-.309.208-.087.089-.154.192-.197.302-.043.11-.06.227-.05.34.01.113.049.222.114.316.065.094.152.172.251.227.099.055.207.087.316.093.109.006.217-.013.32-.056.103-.043.196-.108.273-.189.077-.081.135-.176.17-.277.035-.101.046-.208.034-.313-.012-.105-.051-.206-.114-.293-.063-.087-.146-.158-.241-.207-.095-.049-.198-.075-.302-.076-.104-.001-.206.024-.298.072-.092.048-.172.117-.233.199-.061.082-.102.175-.119.272-.017.097-.009.195.024.287.033.092.087.175.158.243.071.068.155.118.247.147.092.029.188.036.281.021.093-.015.182-.05.26-.102.078-.052.144-.12.193-.198.049-.078.078-.165.086-.254.008-.089-.007-.178-.043-.26-.036-.082-.091-.153-.16-.207-.069-.054-.148-.09-.229-.105-.081-.015-.163-.008-.24.02-.077.028-.147.072-.203.129-.056.057-.098.125-.122.198-.024.073-.029.15-.015.224.014.074.049.143.1.2.051.057.115.1.186.126.071.026.147.032.219.017.072-.015.14-.05.196-.102.056-.052.1-.116.129-.186.029-.07.039-.144.029-.216-.01-.072-.04-.14-.087-.196-.047-.056-.109-.1-.18-.126-.071-.026-.147-.032-.219-.017-.072.015-.14.05-.196.102-.056.052-.1.116-.129.186-.029.07-.039.144-.029.216.01.072.04.14.087.196z"/>
+        </svg>
+        Continue with GitHub
+      </button>
+
+      <!-- Microsoft -->
+      <button 
+        type="button" 
+        id="microsoft-login"
+        onclick="window.location.href='https://localhost:3000/api/auth/oauth/microsoft'"
+        class="w-full flex items-center justify-center gap-3 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all duration-300 hover:scale-105 cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
+          <rect x="13" y="1" width="10" height="10" fill="#7FBA00"/>
+          <rect x="1" y="13" width="10" height="10" fill="#00A4EF"/>
+          <rect x="13" y="13" width="10" height="10" fill="#FFB900"/>
+        </svg>
+        Continue with Microsoft
+      </button>
+    </div>
+
+    <!-- Register Link -->
+    <p class="text-center text-gray-400 mt-8">
+      Don't have an account? 
+      <a href="register.html" class="text-green-400 hover:text-green-300 font-medium transition-colors">Sign up</a>
+    </p>
+
+    <!-- Privacy Policy Link -->
+    <p class="text-center text-gray-500 text-xs mt-4">
+      <a href="agent router-privacy.html" class="text-green-400 hover:text-green-300">Privacy Policy</a>
+    </p>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 z-50 hidden">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex-1">
+        <p class="text-white text-sm">
+          <strong>This website uses cookies</strong>
+        </p>
+        <p class="text-gray-300 text-xs mt-1">
+          We use cookies to personalise content, ads and to analyse our traffic. We also share information about your use of our site with our advertising and analytics partners.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="showCookieDetails()" class="text-gray-300 hover:text-white text-sm underline">
+          Show details
+        </button>
+        <button onclick="acceptCookies()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+          Accept all
+        </button>
+        <button onclick="declineCookies()" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+          Decline all
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Details Modal -->
+  <div id="cookie-details-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-gray-800 rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+      <div class="p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-white text-lg font-semibold">Cookie Preferences</h3>
+          <button onclick="hideCookieDetails()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+        </div>
+        
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-3 bg-gray-700/50 rounded">
+            <div>
+              <p class="text-white font-medium">Essential</p>
+              <p class="text-gray-400 text-xs">Required for the website to function</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked disabled class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500 opacity-50"></div>
+            </label>
+          </div>
+          
+          <div class="flex items-center justify-between p-3 bg-gray-700/50 rounded">
+            <div>
+              <p class="text-white font-medium">Functional</p>
+              <p class="text-gray-400 text-xs">Enable enhanced functionality</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="cookie-functional" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+            </label>
+          </div>
+          
+          <div class="flex items-center justify-between p-3 bg-gray-700/50 rounded">
+            <div>
+              <p class="text-white font-medium">Marketing</p>
+              <p class="text-gray-400 text-xs">Track visitors for marketing</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="cookie-marketing" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+            </label>
+          </div>
+        </div>
+        
+        <div class="flex gap-3 mt-6">
+          <button onclick="saveCookiePreferences()" class="flex-1 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+            Save preferences
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Copyright Footer -->
+<footer class="text-center py-4 mt-auto">
+  <p class="text-white text-sm">© 2026 AgentRouter Inc. All rights reserved.</p>
+  <p class="text-gray-500 text-xs mt-1">AgentRouter can make mistake.</p>
+</footer>
+
+<script src="agent.js"></script>
+<script>
+const API_BASE_URL = 'http://localhost:3000/api';
+
+// Cookie Consent Manager
+function checkCookieConsent() {
+    const cookieConsent = localStorage.getItem('cookieConsent');
+    if (!cookieConsent) {
+        document.getElementById('cookie-banner').classList.remove('hidden');
+    }
+}
+
+function showCookieDetails() {
+    document.getElementById('cookie-details-modal').classList.remove('hidden');
+}
+
+function hideCookieDetails() {
+    document.getElementById('cookie-details-modal').classList.add('hidden');
+}
+
+function acceptCookies() {
+    const preferences = {
+        essential: true,
+        functional: true,
+        marketing: true,
+        consent: 'accepted',
+        timestamp: new Date().toISOString()
+    };
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    document.getElementById('cookie-banner').classList.add('hidden');
+    document.getElementById('cookie-details-modal').classList.add('hidden');
+}
+
+function declineCookies() {
+    const preferences = {
+        essential: true,
+        functional: false,
+        marketing: false,
+        consent: 'declined',
+        timestamp: new Date().toISOString()
+    };
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    document.getElementById('cookie-banner').classList.add('hidden');
+    document.getElementById('cookie-details-modal').classList.add('hidden');
+}
+
+function saveCookiePreferences() {
+    const functional = document.getElementById('cookie-functional').checked;
+    const marketing = document.getElementById('cookie-marketing').checked;
+    
+    const preferences = {
+        essential: true,
+        functional: functional,
+        marketing: marketing,
+        consent: 'custom',
+        timestamp: new Date().toISOString()
+    };
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    document.getElementById('cookie-banner').classList.add('hidden');
+    document.getElementById('cookie-details-modal').classList.add('hidden');
+}
+
+// Check cookie consent on page load
+window.addEventListener('DOMContentLoaded', checkCookieConsent);
+
+// Login form validation
+const form = document.getElementById('login-form');
+const password = document.getElementById('password');
+const togglePassword = document.getElementById('toggle-password');
+
+// Toggle password visibility
+togglePassword.addEventListener('click', () => {
+  const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+  password.setAttribute('type', type);
+  togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+});
+
+// Show error message
+const showError = (message) => {
+  const errorDiv = document.createElement('div');
+  errorDiv.className = 'bg-red-500/20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-4';
+  errorDiv.textContent = message;
+  form.insertBefore(errorDiv, form.firstChild);
+  
+  setTimeout(() => {
+    errorDiv.remove();
+  }, 5000);
+};
+
+// Show success message
+const showSuccess = (message) => {
+  const successDiv = document.createElement('div');
+  successDiv.className = 'bg-green-500/20 border border-green-500 text-green-400 px-4 py-3 rounded-lg mb-4';
+  successDiv.textContent = message;
+  form.insertBefore(successDiv, form.firstChild);
+  
+  setTimeout(() => {
+    successDiv.remove();
+  }, 3000);
+};
+
+// Form submission
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  
+  // Basic validation
+  if (!email || !password) {
+    showError('Please fill in all fields');
+    return;
+  }
+  
+  // Disable submit button
+  const submitBtn = form.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Signing in...';
+  
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      credentials: 'include',
+      body: JSON.stringify({ email, password })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      showSuccess('Login successful! Redirecting...');
+      setTimeout(() => {
+        window.location.href = 'profile.html';
+      }, 1500);
+    } else {
+      showError(data.message || 'Login failed. Please try again.');
+    }
+  } catch (error) {
+    console.error('Login error:', error);
+    showError('Server error. Please try again later.');
+  } finally {
+    // Re-enable submit button
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Sign In';
+  }
+});
+
+// Social login buttons (placeholders)
+document.getElementById('google-login').addEventListener('click', () => {
+  alert('Google OAuth integration - would redirect to Google login');
+});
+
+document.getElementById('chatgpt-login').addEventListener('click', () => {
+  alert('ChatGPT OAuth integration - would redirect to ChatGPT login');
+});
+</script>
+</body>
+</html>
