@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Verify your email with OTP - Agent Router">
+  <title>Email Verification - Agent Router</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="stylesheet" href="agent.css">
+</head>
+
+<body class="bg-gray-900 text-white overflow-x-hidden min-h-screen">
+
+<!-- 3D ANIMATED BACKGROUND -->
+<div id="canvas-container" class="fixed inset-0 z-0"></div>
+
+<!-- GRADIENT OVERLAY -->
+<div class="fixed inset-0 z-0 bg-gradient-to-br from-purple-900/40 via-blue-900/30 to-green-900/40 pointer-events-none"></div>
+
+<!-- OTP VERIFICATION SECTION -->
+<section class="relative z-20 min-h-screen flex items-center justify-center px-4 py-12">
+  
+  <div class="otp-card max-w-md w-full bg-gray-800/60 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 p-8">
+    
+    <!-- Logo/Brand -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-black text-green-400 mb-2">Agent Router</h1>
+      <p class="text-gray-300 text-lg">Verify your email</p>
+    </div>
+
+    <!-- Email Info -->
+    <div class="bg-gray-700/30 rounded-lg p-4 mb-6 text-center">
+      <p class="text-gray-400 text-sm mb-1">We sent a verification code to</p>
+      <p id="user-email" class="text-white font-medium">john@example.com</p>
+    </div>
+
+    <!-- OTP Form -->
+    <form id="otp-form" class="space-y-6">
+      
+      <!-- OTP Input Fields -->
+      <div>
+        <label class="block text-sm font-medium text-gray-300 mb-4">Enter 6-digit code</label>
+        <div class="flex justify-center gap-2">
+          <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center bg-gray-700/50 border border-gray-600 rounded-lg text-white text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+          <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center bg-gray-700/50 border border-gray-600 rounded-lg text-white text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+          <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center bg-gray-700/50 border border-gray-600 rounded-lg text-white text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+          <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center bg-gray-700/50 border border-gray-600 rounded-lg text-white text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+          <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center bg-gray-700/50 border border-gray-600 rounded-lg text-white text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+          <input type="text" maxlength="1" class="otp-input w-12 h-12 text-center bg-gray-700/50 border border-gray-600 rounded-lg text-white text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" required>
+        </div>
+      </div>
+
+      <!-- Timer and Resend -->
+      <div class="text-center">
+        <p id="timer" class="text-gray-400 text-sm mb-2">Resend code in <span id="countdown">60</span> seconds</p>
+        <button type="button" id="resend-otp" class="text-green-400 hover:text-green-300 text-sm font-medium transition-colors disabled:text-gray-500 disabled:cursor-not-allowed" disabled>
+          Resend verification code
+        </button>
+      </div>
+
+      <!-- Verify Button -->
+      <button 
+        type="submit" 
+        class="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-semibold rounded-xl shadow-2xl shadow-green-500/50 transition-all duration-300 hover:scale-105 hover:shadow-green-500/70"
+      >
+        Verify Email
+      </button>
+    </form>
+
+    <!-- Back to Registration -->
+    <div class="text-center mt-8">
+      <a href="register.html" class="text-gray-400 hover:text-gray-300 text-sm transition-colors">
+        ← Back to registration
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Copyright Footer -->
+<footer class="text-center py-4 mt-auto">
+  <p class="text-white text-sm">© 2026 AgentRouter Inc. All rights reserved.</p>
+  <p class="text-gray-500 text-xs mt-1">AgentRouter can make mistake.</p>
+</footer>
+
+<script src="agent.js"></script>
+<script>
+const API_BASE_URL = 'http://localhost:3000/api';
+
+// Get URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+const email = urlParams.get('email') || localStorage.getItem('pendingVerificationEmail') || 'john@example.com';
+
+// Set user email
+document.getElementById('user-email').textContent = email;
+
+// Show error message
+const showError = (message) => {
+  const errorDiv = document.createElement('div');
+  errorDiv.className = 'bg-red-500/20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-4';
+  errorDiv.textContent = message;
+  document.getElementById('otp-form').insertBefore(errorDiv, document.getElementById('otp-form').firstChild);
+  
+  setTimeout(() => {
+    errorDiv.remove();
+  }, 5000);
+};
+
+// Show success message
+const showSuccess = (message) => {
+  const successDiv = document.createElement('div');
+  successDiv.className = 'bg-green-500/20 border border-green-500 text-green-400 px-4 py-3 rounded-lg mb-4';
+  successDiv.textContent = message;
+  document.getElementById('otp-form').insertBefore(successDiv, document.getElementById('otp-form').firstChild);
+  
+  setTimeout(() => {
+    successDiv.remove();
+  }, 3000);
+};
+
+// OTP Input Handling
+const otpInputs = document.querySelectorAll('.otp-input');
+
+otpInputs.forEach((input, index) => {
+  input.addEventListener('input', (e) => {
+    // Move to next input
+    if (e.target.value && index < otpInputs.length - 1) {
+      otpInputs[index + 1].focus();
+    }
+    
+    // Check if all inputs are filled
+    const allFilled = Array.from(otpInputs).every(inp => inp.value);
+    if (allFilled) {
+      document.getElementById('otp-form').requestSubmit();
+    }
+  });
+
+  input.addEventListener('keydown', (e) => {
+    // Move to previous input on backspace
+    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+      otpInputs[index - 1].focus();
+    }
+  });
+
+  // Only allow numbers
+  input.addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+  });
+});
+
+// Timer
+let countdown = 60;
+const timerElement = document.getElementById('countdown');
+const resendButton = document.getElementById('resend-otp');
+
+const timer = setInterval(() => {
+  countdown--;
+  timerElement.textContent = countdown;
+  
+  if (countdown <= 0) {
+    clearInterval(timer);
+    resendButton.disabled = false;
+    document.getElementById('timer').innerHTML = 'Didn\'t receive the code? <button type="button" id="resend-otp" class="text-green-400 hover:text-green-300 text-sm font-medium transition-colors">Resend verification code</button>';
+    
+    // Re-attach event listener to new button
+    document.getElementById('resend-otp').addEventListener('click', resendOTP);
+  }
+}, 1000);
+
+// Resend OTP
+async function resendOTP() {
+  countdown = 60;
+  resendButton.disabled = true;
+  document.getElementById('timer').innerHTML = 'Resend code in <span id="countdown">60</span> seconds';
+  
+  // Restart timer
+  const newTimer = setInterval(() => {
+    countdown--;
+    document.getElementById('countdown').textContent = countdown;
+    
+    if (countdown <= 0) {
+      clearInterval(newTimer);
+      resendButton.disabled = false;
+      document.getElementById('timer').innerHTML = 'Didn\'t receive the code? <button type="button" id="resend-otp" class="text-green-400 hover:text-green-300 text-sm font-medium transition-colors">Resend verification code</button>';
+      document.getElementById('resend-otp').addEventListener('click', resendOTP);
+    }
+  }, 1000);
+  
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/resend-otp`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      if (data.otp) {
+        showSuccess(`New OTP sent: ${data.otp}`);
+      } else {
+        showSuccess('New verification code sent to your email');
+      }
+    } else {
+      showError(data.message || 'Failed to resend OTP');
+    }
+  } catch (error) {
+    console.error('Resend OTP error:', error);
+    showError('Server error. Please try again.');
+  }
+}
+
+// Form submission
+document.getElementById('otp-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  // Get OTP value
+  const otp = Array.from(otpInputs).map(input => input.value).join('');
+  
+  if (otp.length !== 6) {
+    showError('Please enter all 6 digits');
+    return;
+  }
+  
+  // Disable submit button
+  const submitBtn = document.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Verifying...';
+  
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/verify-otp`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      credentials: 'include',
+      body: JSON.stringify({ email, otp })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      showSuccess('Email verified successfully! Redirecting to setup...');
+      localStorage.removeItem('pendingVerificationEmail');
+      setTimeout(() => {
+        window.location.href = 'onboarding.html';
+      }, 1500);
+    } else {
+      showError(data.message || 'Invalid verification code');
+      // Clear inputs
+      otpInputs.forEach(input => input.value = '');
+      otpInputs[0].focus();
+    }
+  } catch (error) {
+    console.error('OTP verification error:', error);
+    showError('Server error. Please try again.');
+    // Clear inputs
+    otpInputs.forEach(input => input.value = '');
+    otpInputs[0].focus();
+  } finally {
+    // Re-enable submit button
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Verify Email';
+  }
+});
+
+// Focus first input on load
+window.addEventListener('load', () => {
+  otpInputs[0].focus();
+});
+</script>
+</body>
+</html>

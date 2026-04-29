@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Consent Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .cookie-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .cookie-info h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .cookie-types-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 480px) {
+            .cookie-types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cookie-type {
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .cookie-type h4 {
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .cookie-type p {
+            color: #666;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            margin-left: auto;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .required {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-accept {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-accept:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-reject {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+        }
+
+        .btn-customize {
+            background: #ecf0f1;
+            color: #333;
+        }
+
+        .btn-customize:hover {
+            background: #bdc3c7;
+            transform: translateY(-2px);
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .status.accepted {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.rejected {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.customized {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .data-storage-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border: 1px solid #ffeaa7;
+        }
+
+        .data-storage-info h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .data-storage-info p {
+            color: #856404;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .data-storage-info ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .data-storage-info li {
+            color: #856404;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+                min-height: 100vh;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍪 Cookie Preferences</h1>
+            <p>We use cookies to enhance your experience and provide personalized services</p>
+        </div>
+        
+        <div class="content">
+            <div class="cookie-info">
+                <h3>Cookie Categories</h3>
+                
+                <div class="cookie-types-grid">
+                    <div class="cookie-type">
+                        <h4>
+                            <span> Essential Cookies</span>
+                            <label class="toggle-switch required">
+                                <input type="checkbox" checked disabled>
+                                <span class="slider"></span>
+                            </label>
+                        </h4>
+                        <p>Required for the website to function properly. Includes authentication, session management, and security features.</p>
+                    </div>
+                    
+                    <div class="cookie-type">
+                        <h4>
+                            <span>📊 Analytics Cookies</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="analytics" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </h4>
+                        <p>Help us understand how visitors interact with our website by collecting and reporting information anonymously.</p>
+                    </div>
+                    
+                    <div class="cookie-type">
+                        <h4>
+                            <span>🎯 Marketing Cookies</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="marketing">
+                                <span class="slider"></span>
+                            </label>
+                        </h4>
+                        <p>Used to track visitors across websites to display relevant ads and marketing campaigns.</p>
+                    </div>
+                    
+                    <div class="cookie-type">
+                        <h4>
+                            <span>💾 Personalization Cookies</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="personalization" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </h4>
+                        <p>Allow us to remember your preferences and provide personalized features and content.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-accept" onclick="acceptAll()">Accept All</button>
+                <button class="btn btn-reject" onclick="rejectAll()">Reject All</button>
+                <button class="btn btn-customize" onclick="saveCustom()">Save Preferences</button>
+            </div>
+            
+            <div id="status" class="status" style="display: none;"></div>
+            
+            <div class="data-storage-info">
+                <h4>📁 Where Your Data Is Stored</h4>
+                <p>Based on your cookie preferences, your data will be stored in the following locations:</p>
+                <ul id="storageLocations">
+                    <li>Browser localStorage (for preferences)</li>
+                    <li>Session cookies (for authentication)</li>
+                    <li>Server database (for user data - if accepted)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cookie consent manager
+        class CookieConsentManager {
+            constructor() {
+                this.preferences = this.loadPreferences();
+                this.updateUI();
+            }
+
+            loadPreferences() {
+                const saved = localStorage.getItem('cookiePreferences');
+                return saved ? JSON.parse(saved) : {
+                    essential: true,
+                    analytics: true,
+                    marketing: false,
+                    personalization: true,
+                    timestamp: null,
+                    consent: null
+                };
+            }
+
+            savePreferences(preferences) {
+                this.preferences = {
+                    ...this.preferences,
+                    ...preferences,
+                    timestamp: new Date().toISOString()
+                };
+                
+                localStorage.setItem('cookiePreferences', JSON.stringify(this.preferences));
+                
+                // Send preferences to backend
+                this.sendToBackend(this.preferences);
+                
+                // Apply cookie settings
+                this.applyCookieSettings();
+                
+                // Update storage info
+                this.updateStorageInfo();
+            }
+
+            sendToBackend(preferences) {
+                fetch('/api/cookie-preferences', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(preferences)
+                }).catch(error => {
+                    console.log('Could not save preferences to server:', error);
+                });
+            }
+
+            applyCookieSettings() {
+                // Set actual cookies based on preferences
+                if (this.preferences.consent === 'accepted' || this.preferences.consent === 'custom') {
+                    // Essential cookies (always set)
+                    this.setCookie('session_id', this.generateSessionId(), 1);
+                    this.setCookie('auth_token', this.getAuthToken(), 1);
+                    
+                    // Analytics cookies
+                    if (this.preferences.analytics) {
+                        this.setCookie('analytics_enabled', 'true', 365);
+                        this.setCookie('user_id', this.generateUserId(), 365);
+                    } else {
+                        this.deleteCookie('analytics_enabled');
+                        this.deleteCookie('user_id');
+                    }
+                    
+                    // Marketing cookies
+                    if (this.preferences.marketing) {
+                        this.setCookie('marketing_consent', 'true', 180);
+                        this.setCookie('ad_tracking_id', this.generateAdId(), 180);
+                    } else {
+                        this.deleteCookie('marketing_consent');
+                        this.deleteCookie('ad_tracking_id');
+                    }
+                    
+                    // Personalization cookies
+                    if (this.preferences.personalization) {
+                        this.setCookie('theme', this.getTheme(), 30);
+                        this.setCookie('language', this.getLanguage(), 365);
+                        this.setCookie('preferences_saved', 'true', 365);
+                    } else {
+                        this.deleteCookie('theme');
+                        this.deleteCookie('language');
+                        this.deleteCookie('preferences_saved');
+                    }
+                } else if (this.preferences.consent === 'rejected') {
+                    // Remove all non-essential cookies
+                    this.deleteCookie('analytics_enabled');
+                    this.deleteCookie('user_id');
+                    this.deleteCookie('marketing_consent');
+                    this.deleteCookie('ad_tracking_id');
+                    this.deleteCookie('theme');
+                    this.deleteCookie('language');
+                    this.deleteCookie('preferences_saved');
+                }
+            }
+
+            setCookie(name, value, days) {
+                const date = new Date();
+                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+                const expires = "expires=" + date.toUTCString();
+                document.cookie = `${name}=${value};${expires};path=/;SameSite=Strict;Secure`;
+            }
+
+            deleteCookie(name) {
+                document.cookie = `${name}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;SameSite=Strict;Secure`;
+            }
+
+            generateSessionId() {
+                return 'sess_' + Math.random().toString(36).substr(2, 9);
+            }
+
+            generateUserId() {
+                return 'user_' + Math.random().toString(36).substr(2, 9);
+            }
+
+            generateAdId() {
+                return 'ad_' + Math.random().toString(36).substr(2, 9);
+            }
+
+            getAuthToken() {
+                return localStorage.getItem('authToken') || 'token_' + Math.random().toString(36).substr(2, 9);
+            }
+
+            getTheme() {
+                return localStorage.getItem('theme') || 'light';
+            }
+
+            getLanguage() {
+                return navigator.language || 'en';
+            }
+
+            updateUI() {
+                if (this.preferences.analytics) {
+                    document.getElementById('analytics').checked = true;
+                }
+                if (this.preferences.marketing) {
+                    document.getElementById('marketing').checked = true;
+                }
+                if (this.preferences.personalization) {
+                    document.getElementById('personalization').checked = true;
+                }
+                
+                this.updateStorageInfo();
+            }
+
+            updateStorageInfo() {
+                const storageList = document.getElementById('storageLocations');
+                let locations = ['<li>Browser localStorage (for preferences)</li>'];
+                
+                if (this.preferences.consent === 'accepted' || this.preferences.consent === 'custom') {
+                    locations.push('<li>Session cookies (for authentication)</li>');
+                    
+                    if (this.preferences.analytics) {
+                        locations.push('<li>Analytics database (anonymous usage data)</li>');
+                    }
+                    
+                    if (this.preferences.marketing) {
+                        locations.push('<li>Marketing platform (ad preferences)</li>');
+                    }
+                    
+                    if (this.preferences.personalization) {
+                        locations.push('<li>User preferences database (theme, language, etc.)</li>');
+                    }
+                } else if (this.preferences.consent === 'rejected') {
+                    locations.push('<li>Session cookies (essential only)</li>');
+                    locations.push('<li>Minimal data storage (required for functionality)</li>');
+                }
+                
+                storageList.innerHTML = locations.join('');
+            }
+
+            showStatus(message, type) {
+                const status = document.getElementById('status');
+                status.textContent = message;
+                status.className = `status ${type}`;
+                status.style.display = 'block';
+                
+                setTimeout(() => {
+                    status.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Initialize cookie manager
+        const cookieManager = new CookieConsentManager();
+
+        // Button functions
+        function acceptAll() {
+            const preferences = {
+                essential: true,
+                analytics: true,
+                marketing: true,
+                personalization: true,
+                consent: 'accepted'
+            };
+            
+            cookieManager.savePreferences(preferences);
+            cookieManager.showStatus('All cookies accepted! Your preferences have been saved.', 'accepted');
+            
+            // Update UI
+            document.getElementById('analytics').checked = true;
+            document.getElementById('marketing').checked = true;
+            document.getElementById('personalization').checked = true;
+        }
+
+        function rejectAll() {
+            const preferences = {
+                essential: true, // Can't reject essential
+                analytics: false,
+                marketing: false,
+                personalization: false,
+                consent: 'rejected'
+            };
+            
+            cookieManager.savePreferences(preferences);
+            cookieManager.showStatus('All non-essential cookies rejected! Only essential cookies will be used.', 'rejected');
+            
+            // Update UI
+            document.getElementById('analytics').checked = false;
+            document.getElementById('marketing').checked = false;
+            document.getElementById('personalization').checked = false;
+        }
+
+        function saveCustom() {
+            const preferences = {
+                essential: true,
+                analytics: document.getElementById('analytics').checked,
+                marketing: document.getElementById('marketing').checked,
+                personalization: document.getElementById('personalization').checked,
+                consent: 'custom'
+            };
+            
+            cookieManager.savePreferences(preferences);
+            cookieManager.showStatus(' Custom preferences saved! Your cookie settings have been applied.', 'customized');
+        }
+
+        // Check if user has already made a choice
+        window.addEventListener('load', () => {
+            if (!cookieManager.preferences.timestamp) {
+                // First time visitor - show consent banner
+                console.log('First time visitor - cookie consent required');
+            } else {
+                const daysSinceConsent = Math.floor((Date.now() - new Date(cookieManager.preferences.timestamp)) / (1000 * 60 * 60 * 24));
+                if (daysSinceConsent > 365) {
+                    // Ask for consent again after 1 year
+                    cookieManager.showStatus('Your cookie consent has expired. Please review your preferences.', 'customized');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

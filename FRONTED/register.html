@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for Agent Router - Create your account to start building AI-powered systems">
+  <title>Register - Agent Router</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="agent.css">
+</head>
+
+<body class="bg-gray-900 text-white overflow-x-hidden min-h-screen">
+
+<!-- BACKGROUND -->
+<div class="fixed inset-0 z-0 bg-gradient-to-br from-purple-900/40 via-blue-900/30 to-green-900/40 pointer-events-none"></div>
+
+<!-- REGISTRATION SECTION -->
+<section class="relative z-20 min-h-screen flex items-center justify-center px-4 py-12">
+  
+  <div class="register-card max-w-md w-full bg-gray-800/60 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 p-8">
+    
+    <!-- Logo/Brand -->
+    <div class="text-center mb-8">
+      <h1 class="text-4xl font-black text-green-400 mb-2">Agent Router</h1>
+      <p class="text-gray-300 text-lg">Create your account</p>
+    </div>
+
+    <!-- Registration Form -->
+    <form id="register-form" class="space-y-5">
+      
+      <!-- Name Fields -->
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label for="firstName" class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+          <input 
+            type="text" 
+            id="firstName" 
+            name="firstName" 
+            required
+            class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+            placeholder="John"
+          >
+        </div>
+        <div>
+          <label for="lastName" class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+          <input 
+            type="text" 
+            id="lastName" 
+            name="lastName" 
+            required
+            class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+            placeholder="Doe"
+          >
+        </div>
+      </div>
+
+      <!-- Email Field -->
+      <div>
+        <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          required
+          class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+          placeholder="john@example.com"
+        >
+        <button type="button" id="resend-email" class="text-sm text-green-400 hover:text-green-300 mt-2 transition-colors hidden">
+          Resend verification email
+        </button>
+      </div>
+
+      <!-- Password Field -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+        <div class="relative">
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            required
+            minlength="6"
+            class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all pr-12"
+            placeholder="••••••"
+          >
+          <button type="button" id="toggle-password" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors">
+            👁️
+          </button>
+        </div>
+        <p id="password-hint" class="text-xs text-gray-400 mt-2">At least 12 characters with uppercase, lowercase, number & special character</p>
+      </div>
+
+      <!-- Confirm Password Field -->
+      <div>
+        <label for="confirmPassword" class="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
+        <input 
+          type="password" 
+          id="confirmPassword" 
+          name="confirmPassword" 
+          required
+          minlength="6"
+          class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+          placeholder="••••••"
+        >
+      </div>
+
+      <!-- Terms Checkbox -->
+      <div class="flex items-center">
+        <input 
+          type="checkbox" 
+          id="terms" 
+          name="terms" 
+          required
+          class="w-4 h-4 text-green-500 bg-gray-700 border-gray-600 rounded focus:ring-green-500 focus:ring-2"
+        >
+        <label for="terms" class="ml-2 text-sm text-gray-300">
+          I agree to the <a href="agent router-terms.html" class="text-green-400 hover:text-green-300" target="_blank">Terms of Service</a> and <a href="agent router-privacy.html" class="text-green-400 hover:text-green-300" target="_blank">Privacy Policy</a>
+        </label>
+      </div>
+
+      <!-- CAPTCHA -->
+      <div id="captcha-container" class="hidden">
+        <label class="block text-sm font-medium text-gray-300 mb-2">Security Verification</label>
+        <div class="flex items-center gap-3 mb-2">
+          <canvas id="captcha-canvas" class="bg-white rounded-lg p-2 w-full" width="150" height="50"></canvas>
+          <button type="button" id="refresh-captcha" class="text-green-400 hover:text-green-300 text-sm px-4 py-2 bg-gray-700/50 border border-gray-600 rounded-lg hover:bg-gray-600/50 transition-all">
+            🔄 Refresh
+          </button>
+        </div>
+        <p class="text-xs text-gray-400 mb-2">Enter the 6-character code shown above</p>
+        <input 
+          type="text" 
+          id="captcha-input" 
+          name="captchaInput" 
+          placeholder="Enter the code"
+          class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+        >
+        <input type="hidden" id="captcha-code" name="captchaCode">
+      </div>
+
+      <!-- Submit Button -->
+      <button 
+        type="submit" 
+        class="w-full py-4 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-semibold rounded-xl shadow-2xl shadow-green-500/50 transition-all duration-300 hover:scale-105 hover:shadow-green-500/70"
+      >
+        Create Account
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="relative my-8">
+      <div class="absolute inset-0 flex items-center">
+        <div class="w-full border-t border-gray-600"></div>
+      </div>
+      <div class="relative flex justify-center text-sm">
+        <span class="px-4 bg-gray-800/60 text-gray-400">Or continue with</span>
+      </div>
+    </div>
+
+    <!-- Social Login Buttons -->
+    <div class="grid grid-cols-3 gap-4">
+      <button 
+        type="button" 
+        id="google-login"
+        onclick="window.location.href='https://localhost:3000/api/auth/oauth/google'"
+        class="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-white text-gray-900 rounded-xl hover:bg-gray-100 transition-all duration-300 cursor-pointer"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        <span class="text-xs font-medium">Google</span>
+      </button>
+      
+      <button 
+        type="button" 
+        id="github-login"
+        onclick="window.location.href='https://localhost:3000/api/auth/oauth/github'"
+        class="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-gray-800 text-white rounded-xl hover:bg-gray-700 transition-all duration-300 cursor-pointer border border-gray-600"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+        </svg>
+        <span class="text-xs font-medium">GitHub</span>
+      </button>
+      
+      <button 
+        type="button" 
+        id="microsoft-login"
+        onclick="window.location.href='https://localhost:3000/api/auth/oauth/microsoft'"
+        class="flex flex-col items-center justify-center gap-2 px-4 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-500 transition-all duration-300 cursor-pointer"
+      >
+        <svg class="w-6 h-6" viewBox="0 0 24 24">
+          <rect x="1" y="1" width="10" height="10" fill="#F25022"/>
+          <rect x="13" y="1" width="10" height="10" fill="#7FBA00"/>
+          <rect x="1" y="13" width="10" height="10" fill="#00A4EF"/>
+          <rect x="13" y="13" width="10" height="10" fill="#FFB900"/>
+        </svg>
+        <span class="text-xs font-medium">Microsoft</span>
+      </button>
+    </div>
+
+    <!-- Login Link -->
+    <p class="text-center text-gray-400 mt-8">
+      Already have an account? 
+      <a href="login.html" class="text-green-400 hover:text-green-300 font-medium transition-colors">Sign in</a>
+    </p>
+
+    <!-- Privacy Policy Link -->
+    <p class="text-center text-gray-500 text-xs mt-4">
+      By registering, you agree to our <a href="agent router-privacy.html" class="text-green-400 hover:text-green-300">Privacy Policy</a>
+    </p>
+  </div>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-gray-800 border-t border-gray-700 p-4 z-50 hidden">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex-1">
+        <p class="text-white text-sm">
+          <strong>This website uses cookies</strong>
+        </p>
+        <p class="text-gray-300 text-xs mt-1">
+          We use cookies to personalise content, ads and to analyse our traffic. We also share information about your use of our site with our advertising and analytics partners.
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="showCookieDetails()" class="text-gray-300 hover:text-white text-sm underline">
+          Show details
+        </button>
+        <button onclick="acceptCookies()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+          Accept all
+        </button>
+        <button onclick="declineCookies()" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+          Decline all
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Details Modal -->
+  <div id="cookie-details-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-gray-800 rounded-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+      <div class="p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 class="text-white text-lg font-semibold">Cookie Preferences</h3>
+          <button onclick="hideCookieDetails()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+        </div>
+        
+        <div class="space-y-4">
+          <div class="flex items-center justify-between p-3 bg-gray-700/50 rounded">
+            <div>
+              <p class="text-white font-medium">Essential</p>
+              <p class="text-gray-400 text-xs">Required for the website to function</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked disabled class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500 opacity-50"></div>
+            </label>
+          </div>
+          
+          <div class="flex items-center justify-between p-3 bg-gray-700/50 rounded">
+            <div>
+              <p class="text-white font-medium">Functional</p>
+              <p class="text-gray-400 text-xs">Enable enhanced functionality</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="cookie-functional" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+            </label>
+          </div>
+          
+          <div class="flex items-center justify-between p-3 bg-gray-700/50 rounded">
+            <div>
+              <p class="text-white font-medium">Marketing</p>
+              <p class="text-gray-400 text-xs">Track visitors for marketing</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="cookie-marketing" class="sr-only peer">
+              <div class="w-11 h-6 bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-500"></div>
+            </label>
+          </div>
+        </div>
+        
+        <div class="flex gap-3 mt-6">
+          <button onclick="saveCookiePreferences()" class="flex-1 bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded text-sm font-medium transition-colors">
+            Save preferences
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Copyright Footer -->
+<footer class="text-center py-4 mt-auto">
+  <p class="text-white text-sm">© 2026 AgentRouter Inc. All rights reserved.</p>
+  <p class="text-gray-500 text-xs mt-1">AgentRouter can make mistake.</p>
+</footer>
+
+<script src="agent.js"></script>
+<script>
+const API_BASE_URL = 'http://localhost:3000/api';
+
+// Cookie Consent Manager
+function checkCookieConsent() {
+    const cookieConsent = localStorage.getItem('cookieConsent');
+    if (!cookieConsent) {
+        document.getElementById('cookie-banner').classList.remove('hidden');
+    }
+}
+
+function showCookieDetails() {
+    document.getElementById('cookie-details-modal').classList.remove('hidden');
+}
+
+function hideCookieDetails() {
+    document.getElementById('cookie-details-modal').classList.add('hidden');
+}
+
+function acceptCookies() {
+    const preferences = {
+        essential: true,
+        functional: true,
+        marketing: true,
+        consent: 'accepted',
+        timestamp: new Date().toISOString()
+    };
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    document.getElementById('cookie-banner').classList.add('hidden');
+    document.getElementById('cookie-details-modal').classList.add('hidden');
+}
+
+function declineCookies() {
+    const preferences = {
+        essential: true,
+        functional: false,
+        marketing: false,
+        consent: 'declined',
+        timestamp: new Date().toISOString()
+    };
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    document.getElementById('cookie-banner').classList.add('hidden');
+    document.getElementById('cookie-details-modal').classList.add('hidden');
+}
+
+function saveCookiePreferences() {
+    const functional = document.getElementById('cookie-functional').checked;
+    const marketing = document.getElementById('cookie-marketing').checked;
+    
+    const preferences = {
+        essential: true,
+        functional: functional,
+        marketing: marketing,
+        consent: 'custom',
+        timestamp: new Date().toISOString()
+    };
+    localStorage.setItem('cookieConsent', JSON.stringify(preferences));
+    document.getElementById('cookie-banner').classList.add('hidden');
+    document.getElementById('cookie-details-modal').classList.add('hidden');
+}
+
+// Check cookie consent on page load
+window.addEventListener('DOMContentLoaded', checkCookieConsent);
+
+// Registration form validation
+const form = document.getElementById('register-form');
+const password = document.getElementById('password');
+const confirmPassword = document.getElementById('confirmPassword');
+const togglePassword = document.getElementById('toggle-password');
+const passwordHint = document.getElementById('password-hint');
+
+// Toggle password visibility
+togglePassword.addEventListener('click', () => {
+  const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+  password.setAttribute('type', type);
+  togglePassword.textContent = type === 'password' ? '👁️' : '🙈';
+});
+
+// Password validation
+password.addEventListener('input', () => {
+  if (password.value.length < 6) {
+    passwordHint.textContent = 'Must be at least 6 characters';
+    passwordHint.classList.add('text-red-400');
+    passwordHint.classList.remove('text-green-400');
+  } else {
+    passwordHint.textContent = 'Password meets requirements';
+    passwordHint.classList.remove('text-red-400');
+    passwordHint.classList.add('text-green-400');
+  }
+});
+
+// CAPTCHA validation
+const captchaInput = document.getElementById('captcha-input');
+captchaInput.addEventListener('input', () => {
+  const captchaCode = document.getElementById('captcha-code').value;
+  const captchaHint = document.querySelector('#captcha-container p');
+  
+  if (captchaInput.value.length === 0) {
+    captchaHint.textContent = 'Enter the 6-character code shown above';
+    captchaHint.classList.remove('text-green-400', 'text-red-400');
+  } else if (captchaInput.value.length < 6) {
+    captchaHint.textContent = 'Enter all 6 characters';
+    captchaHint.classList.add('text-red-400');
+    captchaHint.classList.remove('text-green-400');
+  } else if (captchaInput.value.toLowerCase() === captchaCode.toLowerCase()) {
+    captchaHint.textContent = 'CAPTCHA valid ✓';
+    captchaHint.classList.remove('text-red-400');
+    captchaHint.classList.add('text-green-400');
+  } else {
+    captchaHint.textContent = 'Invalid CAPTCHA';
+    captchaHint.classList.add('text-red-400');
+    captchaHint.classList.remove('text-green-400');
+  }
+});
+
+// Show error message
+const showError = (message) => {
+  const errorDiv = document.createElement('div');
+  errorDiv.className = 'bg-red-500/20 border border-red-500 text-red-400 px-4 py-3 rounded-lg mb-4';
+  errorDiv.textContent = message;
+  form.insertBefore(errorDiv, form.firstChild);
+  
+  setTimeout(() => {
+    errorDiv.remove();
+  }, 5000);
+};
+
+// Show success message
+const showSuccess = (message) => {
+  const successDiv = document.createElement('div');
+  successDiv.className = 'bg-green-500/20 border border-green-500 text-green-400 px-4 py-3 rounded-lg mb-4';
+  successDiv.textContent = message;
+  form.insertBefore(successDiv, form.firstChild);
+  
+  setTimeout(() => {
+    successDiv.remove();
+  }, 3000);
+};
+
+// Form submission
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  
+  // Validate password match
+  if (password.value !== confirmPassword.value) {
+    showError('Passwords do not match!');
+    return;
+  }
+  
+  // Validate password length
+  if (password.value.length < 6) {
+    showError('Password must be at least 6 characters!');
+    return;
+  }
+  
+  // Get form data
+  const firstName = document.getElementById('firstName').value;
+  const lastName = document.getElementById('lastName').value;
+  const email = document.getElementById('email').value;
+  const passwordVal = document.getElementById('password').value;
+  const captchaCode = document.getElementById('captcha-code').value;
+  const captchaInput = document.getElementById('captcha-input').value;
+  
+  // Validate CAPTCHA before submission
+  if (!captchaInput || captchaInput.length === 0) {
+    showError('Please fill the CAPTCHA first');
+    return;
+  }
+  
+  if (captchaInput.length < 6) {
+    showError('Please enter all 6 CAPTCHA characters');
+    return;
+  }
+  
+  // Disable submit button
+  const submitBtn = form.querySelector('button[type="submit"]');
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Creating account...';
+  
+  try {
+    const response = await fetch(`${API_BASE_URL}/auth/register`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      credentials: 'include',
+      body: JSON.stringify({
+        firstName,
+        lastName,
+        email,
+        password: passwordVal,
+        confirmPassword: passwordVal,
+        captchaId: Date.now().toString(), // Generate unique ID for this CAPTCHA
+        captchaInput: captchaInput
+      })
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      // Show OTP for development (in production, this would be sent via email)
+      if (data.otp) {
+        showSuccess(`Account created! Your OTP is: ${data.otp}. Please verify your email.`);
+        // Store email for OTP verification
+        localStorage.setItem('pendingVerificationEmail', email);
+        setTimeout(() => {
+          window.location.href = `otp-verification.html?email=${encodeURIComponent(email)}`;
+        }, 3000);
+      } else {
+        showSuccess('Account created! Please check your email for OTP verification.');
+        localStorage.setItem('pendingVerificationEmail', email);
+        setTimeout(() => {
+          window.location.href = `otp-verification.html?email=${encodeURIComponent(email)}`;
+        }, 2000);
+      }
+    } else {
+      showError(data.message || 'Registration failed. Please try again.');
+    }
+  } catch (error) {
+    console.error('Registration error:', error);
+    showError('Server error. Please try again later.');
+  } finally {
+    // Re-enable submit button
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Create Account';
+  }
+});
+
+// Resend email verification
+document.getElementById('resend-email').addEventListener('click', () => {
+  const email = document.getElementById('email').value;
+  if (email) {
+    alert(`Verification email resent to ${email}`);
+  } else {
+    alert('Please enter an email address first');
+  }
+});
+
+// Generate CAPTCHA client-side
+function generateCaptcha() {
+  const canvas = document.getElementById('captcha-canvas');
+  const ctx = canvas.getContext('2d');
+  
+  // Set canvas size to match container
+  canvas.width = canvas.offsetWidth;
+  canvas.height = 50;
+  
+  // Clear canvas
+  ctx.fillStyle = '#f0f0f0';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+  // Generate random code
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) {
+    code += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  
+  // Store code
+  document.getElementById('captcha-code').value = code;
+  
+  // Draw code with random styles
+  ctx.font = '24px Arial';
+  ctx.textBaseline = 'middle';
+  
+  const startX = (canvas.width - (code.length * 25)) / 2;
+  
+  for (let i = 0; i < code.length; i++) {
+    ctx.save();
+    ctx.fillStyle = getRandomColor();
+    ctx.translate(startX + i * 25, 25);
+    ctx.rotate((Math.random() - 0.5) * 0.4);
+    ctx.fillText(code[i], 0, 0);
+    ctx.restore();
+  }
+  
+  // Add noise lines
+  for (let i = 0; i < 5; i++) {
+    ctx.strokeStyle = getRandomColor();
+    ctx.beginPath();
+    ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+    ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+    ctx.stroke();
+  }
+  
+  // Add noise dots
+  for (let i = 0; i < 30; i++) {
+    ctx.fillStyle = getRandomColor();
+    ctx.beginPath();
+    ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 1, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  
+  console.log('CAPTCHA generated:', code);
+}
+
+function getRandomColor() {
+  const colors = ['#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#f39c12', '#1abc9c'];
+  return colors[Math.floor(Math.random() * colors.length)];
+}
+
+// Refresh CAPTCHA
+document.getElementById('refresh-captcha').addEventListener('click', generateCaptcha);
+
+// Show CAPTCHA on page load (for registration security)
+window.addEventListener('load', () => {
+  generateCaptcha();
+  document.getElementById('captcha-container').classList.remove('hidden');
+});
+
+// Social login buttons (placeholders)
+document.getElementById('google-login').addEventListener('click', () => {
+  alert('Google OAuth integration - would redirect to Google login');
+});
+
+document.getElementById('github-login').addEventListener('click', () => {
+  alert('GitHub OAuth integration - would redirect to GitHub login');
+});
+
+document.getElementById('microsoft-login').addEventListener('click', () => {
+  alert('Microsoft OAuth integration - would redirect to Microsoft login');
+});
+</script>
+</body>
+</html>

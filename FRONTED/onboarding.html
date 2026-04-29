@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Set up your workspace - Agent Router">
+  <title>Setup Your Workspace - Agent Router</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="agent.css">
+  <style>
+    .onboarding-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 500px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 40px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+      border-radius: 3px;
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .option-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px 16px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .option-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .option-card:hover {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: rgba(30, 41, 59, 0.8);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.2);
+    }
+
+    .option-card:hover::before {
+      opacity: 1;
+    }
+
+    .option-card.selected {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.15);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.25);
+    }
+
+    .option-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.4);
+      z-index: 10;
+    }
+
+    .option-icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .option-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .option-icon.emoji {
+      font-size: 28px;
+      background: none;
+      padding: 0;
+    }
+
+    .option-card:hover .option-icon {
+      background: rgba(34, 197, 94, 0.1);
+      transform: scale(1.05);
+    }
+
+    .option-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .option-description {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .step-screen {
+      display: none;
+    }
+
+    .step-screen.active {
+      display: block;
+      animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+      padding: 16px 48px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-next:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.5);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      padding: 16px 32px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .other-input {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .other-input.visible {
+      display: block;
+      animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        max-height: 0;
+      }
+      to {
+        opacity: 1;
+        max-height: 100px;
+      }
+    }
+
+    .success-animation {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .success-icon {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 24px;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(34, 197, 94, 0.2);
+      border-top-color: #22c55e;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 24px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white overflow-x-hidden min-h-screen">
+
+<!-- BACKGROUND -->
+<div class="fixed inset-0 z-0 bg-gradient-to-br from-purple-900/40 via-blue-900/30 to-green-900/40 pointer-events-none"></div>
+
+<!-- ONBOARDING SECTION -->
+<section class="relative z-20 min-h-screen flex items-center justify-center px-4 py-12">
+  
+  <div class="onboarding-card">
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="text-center mb-8">
+      <p class="text-gray-400 text-sm" id="step-indicator">Step 1 of 4</p>
+    </div>
+
+    <!-- STEP 1: How did you hear about us? -->
+    <div class="step-screen active" id="step-1">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold mb-3" id="question-title">How did you hear about us?</h2>
+        <p class="text-gray-400">Helps us improve and reach more builders like you</p>
+      </div>
+
+      <div class="space-y-2 mb-6" id="source-options">
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="discord">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418z"/></svg>
+          <div>
+            <div class="font-medium text-white">Discord</div>
+            <div class="text-sm text-gray-400">Online community</div>
+          </div>
+        </div>
+
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="github">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <div>
+            <div class="font-medium text-white">GitHub</div>
+            <div class="text-sm text-gray-400">Developer platform</div>
+          </div>
+        </div>
+
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="google">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#4285F4"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <div>
+            <div class="font-medium text-white">Google</div>
+            <div class="text-sm text-gray-400">Search engine</div>
+          </div>
+        </div>
+
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="linkedin">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#0077B5"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          <div>
+            <div class="font-medium text-white">LinkedIn</div>
+            <div class="text-sm text-gray-400">Professional network</div>
+          </div>
+        </div>
+
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="youtube">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <div>
+            <div class="font-medium text-white">YouTube</div>
+            <div class="text-sm text-gray-400">Video platform</div>
+          </div>
+        </div>
+
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="twitter">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#ffffff"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <div>
+            <div class="font-medium text-white">X (Twitter)</div>
+            <div class="text-sm text-gray-400">Social media</div>
+          </div>
+        </div>
+
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="referral">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#94a3b8"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <div>
+            <div class="font-medium text-white">Friend / Referral</div>
+            <div class="text-sm text-gray-400">Personal recommendation</div>
+          </div>
+        </div>
+
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="employee">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#94a3b8"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+          <div>
+            <div class="font-medium text-white">Employee / Internal</div>
+            <div class="text-sm text-gray-400">Team member</div>
+          </div>
+        </div>
+
+        <div class="source-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all flex items-center gap-3" data-value="other">
+          <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <div>
+            <div class="font-medium text-white">Other</div>
+            <div class="text-sm text-gray-400">Something else</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="other-input" id="other-source-input">
+        <label class="block text-sm font-medium text-gray-300 mb-2">Please specify</label>
+        <input 
+          type="text" 
+          id="other-source-text" 
+          class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+          placeholder="Tell us where you found us..."
+        >
+      </div>
+
+      <div class="text-center mb-4">
+        <button class="text-xs text-green-400 hover:text-green-300 underline" onclick="openWhyModal()">Why do we ask this?</button>
+      </div>
+
+      <div class="flex justify-between items-center mt-8">
+        <div></div>
+        <button class="btn-next" id="btn-step-1" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: What do you want to build? -->
+    <div class="step-screen" id="step-2">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold mb-3">What do you want to build?</h2>
+        <p class="text-gray-400">Select 1–3 options so we can customize your experience</p>
+        <button class="text-xs text-green-400 hover:text-green-300 underline mt-2" onclick="alert('This helps us tailor the AI suggestions, templates, and workflows to match your specific project type and use cases.')">Why do we ask this?</button>
+      </div>
+
+      <div class="space-y-2 mb-6" id="usecase-options">
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="web_app">
+          <div class="font-medium text-white">Website / Web App</div>
+          <div class="text-sm text-gray-400">Web applications and sites</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="mobile_app">
+          <div class="font-medium text-white">Mobile App</div>
+          <div class="text-sm text-gray-400">iOS and Android apps</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="saas">
+          <div class="font-medium text-white">SaaS Product</div>
+          <div class="text-sm text-gray-400">Software as a Service</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="ai_project">
+          <div class="font-medium text-white">AI / ML Project</div>
+          <div class="text-sm text-gray-400">Machine learning & AI</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="automation">
+          <div class="font-medium text-white">Automation / Workflow</div>
+          <div class="text-sm text-gray-400">Process automation</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="ecommerce">
+          <div class="font-medium text-white">E-commerce Platform</div>
+          <div class="text-sm text-gray-400">Online stores</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="api_backend">
+          <div class="font-medium text-white">API / Backend System</div>
+          <div class="text-sm text-gray-400">Server-side development</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="analytics">
+          <div class="font-medium text-white">Data Dashboard / Analytics</div>
+          <div class="text-sm text-gray-400">Data visualization</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="internal_tools">
+          <div class="font-medium text-white">Internal Tools</div>
+          <div class="text-sm text-gray-400">Company utilities</div>
+        </div>
+
+        <div class="usecase-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="other">
+          <div class="font-medium text-white">Something Else</div>
+          <div class="text-sm text-gray-400">Custom project</div>
+        </div>
+      </div>
+
+      <p class="text-sm text-gray-400 text-center mb-4" id="selection-count">0 of 3 selected</p>
+
+      <div class="flex justify-between items-center mt-8">
+        <button class="btn-back" id="btn-back-2">← Back</button>
+        <button class="btn-next" id="btn-step-2" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Team Size & Project Type -->
+    <div class="step-screen" id="step-3">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold mb-3">What's your team size?</h2>
+        <p class="text-gray-400">Helps us personalize your experience and pricing</p>
+        <button class="text-xs text-green-400 hover:text-green-300 underline mt-2" onclick="alert('Team size helps us recommend the right collaboration features and pricing tier for your needs.')">Why do we ask this?</button>
+      </div>
+
+      <div class="space-y-2 mb-8" id="teamsize-options">
+        <div class="teamsize-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="solo">
+          <div class="font-medium text-white">Just me</div>
+          <div class="text-sm text-gray-400">Solo builder</div>
+        </div>
+
+        <div class="teamsize-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="2-5">
+          <div class="font-medium text-white">2–5 people</div>
+          <div class="text-sm text-gray-400">Small team</div>
+        </div>
+
+        <div class="teamsize-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="6-10">
+          <div class="font-medium text-white">6–10 people</div>
+          <div class="text-sm text-gray-400">Growing team</div>
+        </div>
+
+        <div class="teamsize-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="11-50">
+          <div class="font-medium text-white">11–50 people</div>
+          <div class="text-sm text-gray-400">Medium company</div>
+        </div>
+
+        <div class="teamsize-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="51-200">
+          <div class="font-medium text-white">51–200 people</div>
+          <div class="text-sm text-gray-400">Large company</div>
+        </div>
+
+        <div class="teamsize-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="201-1000">
+          <div class="font-medium text-white">201–1000 people</div>
+          <div class="text-sm text-gray-400">Enterprise</div>
+        </div>
+
+        <div class="teamsize-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="1000+">
+          <div class="font-medium text-white">1000+ people</div>
+          <div class="text-sm text-gray-400">Large enterprise</div>
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <label class="block text-sm font-medium text-gray-300 mb-4">Are you building for a company or personal project?</label>
+        <button class="text-xs text-green-400 hover:text-green-300 underline mb-4 block" onclick="alert('This helps us understand your use case and provide appropriate privacy, security, and billing options.')">Why do we ask this?</button>
+        <div class="space-y-2" id="project-type-options">
+          <div class="projecttype-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="personal">
+            <div class="font-medium text-white">Personal</div>
+            <div class="text-sm text-gray-400">Personal projects & experiments</div>
+          </div>
+
+          <div class="projecttype-option p-3 rounded-lg cursor-pointer border border-gray-700 hover:bg-gray-700/50 transition-all" data-value="company">
+            <div class="font-medium text-white">Company</div>
+            <div class="text-sm text-gray-400">Business & commercial use</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center mt-8">
+        <button class="btn-back" id="btn-back-3">← Back</button>
+        <button class="btn-next" id="btn-step-3" disabled>Next →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Idea Clarity -->
+    <div class="step-screen" id="step-4">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold mb-3">Do you already have a project idea?</h2>
+        <p class="text-gray-400">This helps our AI system route your workflow correctly</p>
+        <button class="text-xs text-green-400 hover:text-green-300 underline mt-2" onclick="alert('If you have a clear idea, we\'ll help you execute it. If you need help defining it, we\'ll guide you through ideation and planning.')">Why do we ask this?</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8 max-w-xl mx-auto" id="idea-clarity-options">
+        <div class="option-card" data-value="clear">
+          <div class="option-icon">
+            <svg viewBox="0 0 24 24" fill="#22c55e"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div class="option-title">Yes, I have a clear idea</div>
+          <div class="option-description">I know what I want to build and need help executing it</div>
+        </div>
+
+        <div class="option-card" data-value="need_help">
+          <div class="option-icon">
+            <svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg>
+          </div>
+          <div class="option-title">I need help defining it</div>
+          <div class="option-description">I have a general direction but need guidance</div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center mt-8">
+        <button class="btn-back" id="btn-back-4">← Back</button>
+        <button class="btn-next" id="btn-step-4" disabled>Complete Setup 🚀</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Success / Loading -->
+    <div class="step-screen" id="step-5">
+      <div id="loading-state" class="text-center">
+        <div class="loading-spinner"></div>
+        <h2 class="text-3xl font-bold mb-3">Setting up your workspace...</h2>
+        <p class="text-gray-400">Personalizing your AI experience</p>
+      </div>
+
+      <div id="success-state" class="success-animation" style="display: none;">
+        <div class="success-icon">🎉</div>
+        <h2 class="text-3xl font-bold mb-3">You're all set!</h2>
+        <p class="text-gray-400 mb-8">Your workspace is ready. Let's start building something amazing.</p>
+        <button class="btn-next" id="btn-dashboard" onclick="window.location.href='profile.html'">
+          Go to Dashboard →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Why We Ask Modal -->
+<div id="why-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm">
+  <div class="bg-gray-800 border border-gray-700 rounded-2xl max-w-lg w-full mx-4 max-h-[80vh] overflow-y-auto">
+    <div class="p-6">
+      <div class="flex justify-between items-start mb-4">
+        <h3 class="text-xl font-bold text-white">Why We Ask: "How did you hear about us?"</h3>
+        <button onclick="closeWhyModal()" class="text-gray-400 hover:text-white transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      
+      <p class="text-gray-300 mb-6">We ask this question to better understand how users discover our platform and which channels are most effective. This insight helps us make smarter decisions in marketing, partnerships, and product growth.</p>
+      
+      <div class="space-y-4">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <h4 class="font-semibold text-white">Purpose Behind This Data</h4>
+          </div>
+          
+          <div class="ml-7 space-y-3">
+            <div>
+              <p class="text-green-400 font-medium mb-1">1. Measure Marketing Effectiveness</p>
+              <p class="text-gray-400 text-sm">By tracking where users come from (Google, LinkedIn, GitHub, referrals, etc.), we can identify which channels are driving real engagement—not just traffic.</p>
+            </div>
+            
+            <div>
+              <p class="text-green-400 font-medium mb-1">2. Optimize Growth Strategy</p>
+              <p class="text-gray-400 text-sm">Instead of spending blindly, we invest more in channels that actually bring valuable users. This allows us to scale efficiently, even with limited resources.</p>
+            </div>
+            
+            <div>
+              <p class="text-green-400 font-medium mb-1">3. Improve Partnerships & Sponsorships</p>
+              <p class="text-gray-400 text-sm">This data helps us show sponsors where our users are coming from, prove ROI for collaborations, and build stronger partnerships with platforms and communities.</p>
+            </div>
+            
+            <div>
+              <p class="text-green-400 font-medium mb-1">4. Better User Targeting</p>
+              <p class="text-gray-400 text-sm">Understanding user sources allows us to personalize onboarding, customize product experience, and deliver more relevant features.</p>
+            </div>
+            
+            <div>
+              <p class="text-green-400 font-medium mb-1">5. Data-Driven Decision Making</p>
+              <p class="text-gray-400 text-sm">Every product and marketing decision is backed by real user data—not assumptions.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h4 class="font-semibold text-white">How This Helps Users</h4>
+          </div>
+          <p class="text-gray-400 text-sm ml-7">This isn't just for us—it directly benefits users with faster improvements in the product, better features aligned with user needs, and more relevant content and workflows.</p>
+        </div>
+        
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <h4 class="font-semibold text-white">Privacy Commitment</h4>
+          </div>
+          <p class="text-gray-400 text-sm ml-7">We only use this information in an aggregated and non-sensitive way to improve our platform. We do not sell or misuse user data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Copyright Footer -->
+<footer class="text-center py-4 mt-auto">
+  <p class="text-white text-sm">© 2026 AgentRouter Inc. All rights reserved.</p>
+  <p class="text-gray-500 text-xs mt-1">AgentRouter can make mistake.</p>
+</footer>
+
+<script>
+// Question Title Animation
+const questions = [
+  "How did you hear about us?",
+  "Where did you first discover our platform?",
+  "How did you find us?",
+  "What brought you to our platform today?",
+  "Which channel led you to us?",
+  "How did you come across to us?"
+];
+let currentQuestionIndex = 0;
+const questionTitle = document.getElementById('question-title');
+
+function animateQuestion() {
+  questionTitle.style.opacity = '0';
+  
+  setTimeout(() => {
+    currentQuestionIndex = (currentQuestionIndex + 1) % questions.length;
+    questionTitle.textContent = questions[currentQuestionIndex];
+    questionTitle.style.opacity = '1';
+  }, 500);
+}
+
+questionTitle.style.transition = 'opacity 0.5s ease-in-out';
+setInterval(animateQuestion, 4000);
+
+// Modal Functions
+function openWhyModal() {
+  const modal = document.getElementById('why-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeWhyModal() {
+  const modal = document.getElementById('why-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+// Close modal when clicking outside
+document.getElementById('why-modal').addEventListener('click', (e) => {
+  if (e.target.id === 'why-modal') {
+    closeWhyModal();
+  }
+});
+
+// Onboarding Data Structure
+const onboardingData = {
+  source: null,
+  use_case: [],
+  team_size: null,
+  project_type: null,
+  idea_clarity: null
+};
+
+let currentStep = 1;
+const totalSteps = 4;
+
+// Update progress bar
+function updateProgress() {
+  const progress = (currentStep / totalSteps) * 100;
+  document.getElementById('progress-fill').style.width = progress + '%';
+  document.getElementById('step-indicator').textContent = `Step ${currentStep} of ${totalSteps}`;
+}
+
+// Navigate to step
+function goToStep(step) {
+  // Hide all steps
+  document.querySelectorAll('.step-screen').forEach(s => s.classList.remove('active'));
+  
+  // Show target step
+  document.getElementById(`step-${step}`).classList.add('active');
+  
+  currentStep = step;
+  updateProgress();
+}
+
+// STEP 1: Source Selection
+const sourceOptions = document.querySelectorAll('#source-options .source-option');
+let selectedSource = null;
+
+sourceOptions.forEach(card => {
+  card.addEventListener('click', () => {
+    // Remove previous selection
+    sourceOptions.forEach(c => c.classList.remove('bg-green-500/20', 'border-green-500'));
+    
+    // Select this card
+    card.classList.add('bg-green-500/20', 'border-green-500');
+    selectedSource = card.dataset.value;
+    
+    // Show/hide "Other" input
+    const otherInput = document.getElementById('other-source-input');
+    if (selectedSource === 'other') {
+      otherInput.classList.add('visible');
+      document.getElementById('other-source-text').focus();
+      document.getElementById('btn-step-1').disabled = true;
+    } else {
+      otherInput.classList.remove('visible');
+      onboardingData.source = selectedSource;
+      document.getElementById('btn-step-1').disabled = false;
+    }
+  });
+});
+
+// Other source input
+document.getElementById('other-source-text').addEventListener('input', (e) => {
+  if (e.target.value.trim().length > 0) {
+    onboardingData.source = e.target.value.trim();
+    document.getElementById('btn-step-1').disabled = false;
+  } else {
+    document.getElementById('btn-step-1').disabled = true;
+  }
+});
+
+// STEP 2: Use Case Selection (Multi-select, max 3)
+const usecaseOptions = document.querySelectorAll('#usecase-options .usecase-option');
+let selectedUseCases = [];
+
+usecaseOptions.forEach(card => {
+  card.addEventListener('click', () => {
+    const value = card.dataset.value;
+    
+    if (card.classList.contains('bg-green-500/20')) {
+      // Deselect
+      card.classList.remove('bg-green-500/20', 'border-green-500');
+      selectedUseCases = selectedUseCases.filter(v => v !== value);
+    } else {
+      // Select (if under limit)
+      if (selectedUseCases.length < 3) {
+        card.classList.add('bg-green-500/20', 'border-green-500');
+        selectedUseCases.push(value);
+      }
+    }
+    
+    // Update count
+    document.getElementById('selection-count').textContent = `${selectedUseCases.length} of 3 selected`;
+    
+    // Enable/disable next button
+    document.getElementById('btn-step-2').disabled = selectedUseCases.length === 0;
+  });
+});
+
+// STEP 3: Team Size & Project Type
+const teamsizeOptions = document.querySelectorAll('#teamsize-options .teamsize-option');
+let selectedTeamSize = null;
+
+teamsizeOptions.forEach(card => {
+  card.addEventListener('click', () => {
+    teamsizeOptions.forEach(c => c.classList.remove('bg-green-500/20', 'border-green-500'));
+    card.classList.add('bg-green-500/20', 'border-green-500');
+    selectedTeamSize = card.dataset.value;
+    onboardingData.team_size = selectedTeamSize;
+    checkStep3Complete();
+  });
+});
+
+const projectTypeOptions = document.querySelectorAll('#project-type-options .projecttype-option');
+let selectedProjectType = null;
+
+projectTypeOptions.forEach(card => {
+  card.addEventListener('click', () => {
+    projectTypeOptions.forEach(c => c.classList.remove('bg-green-500/20', 'border-green-500'));
+    card.classList.add('bg-green-500/20', 'border-green-500');
+    selectedProjectType = card.dataset.value;
+    onboardingData.project_type = selectedProjectType;
+    checkStep3Complete();
+  });
+});
+
+function checkStep3Complete() {
+  document.getElementById('btn-step-3').disabled = !(selectedTeamSize && selectedProjectType);
+}
+
+// STEP 4: Idea Clarity
+const ideaClarityOptions = document.querySelectorAll('#idea-clarity-options .option-card');
+let selectedIdeaClarity = null;
+
+ideaClarityOptions.forEach(card => {
+  card.addEventListener('click', () => {
+    ideaClarityOptions.forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedIdeaClarity = card.dataset.value;
+    onboardingData.idea_clarity = selectedIdeaClarity;
+    document.getElementById('btn-step-4').disabled = false;
+  });
+});
+
+// Navigation Buttons
+document.getElementById('btn-step-1').addEventListener('click', () => {
+  goToStep(2);
+});
+
+document.getElementById('btn-back-2').addEventListener('click', () => {
+  goToStep(1);
+});
+
+document.getElementById('btn-step-2').addEventListener('click', () => {
+  onboardingData.use_case = selectedUseCases;
+  goToStep(3);
+});
+
+document.getElementById('btn-back-3').addEventListener('click', () => {
+  goToStep(2);
+});
+
+document.getElementById('btn-step-3').addEventListener('click', () => {
+  goToStep(4);
+});
+
+document.getElementById('btn-back-4').addEventListener('click', () => {
+  goToStep(3);
+});
+
+document.getElementById('btn-step-4').addEventListener('click', async () => {
+  // Show loading state
+  goToStep(5);
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('step-indicator').textContent = 'Setting up...';
+  
+  // Save to localStorage
+  localStorage.setItem('onboardingData', JSON.stringify(onboardingData));
+  
+  // Send to backend (optional - will work even if backend is down)
+  try {
+    const response = await fetch('http://localhost:3000/api/user/onboarding', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      credentials: 'include',
+      body: JSON.stringify(onboardingData)
+    });
+    
+    console.log('Onboarding data saved to backend:', response.ok);
+  } catch (error) {
+    console.log('Backend save failed, using localStorage only:', error);
+  }
+  
+  // Show success after delay
+  setTimeout(() => {
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('success-state').style.display = 'block';
+  }, 2000);
+});
+
+// Initialize
+updateProgress();
+</script>
+</body>
+</html>
