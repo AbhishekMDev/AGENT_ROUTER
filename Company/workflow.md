@@ -69,6 +69,33 @@ The workflow system is a complete AI Agent Workflow Orchestrator with 100 agents
 
 ## Key Features
 
+### 0. UI Layout & Header
+
+**Header:**
+- Fixed header at top: 64px height
+- Contains: workflow name/description inputs, action buttons
+- Action buttons: Theme toggle, Menu (sidebar), Run, Logs, Features, Version, Guide, Save, Actions dropdown
+
+**Workflow Tabs:**
+- Fixed below header at `top: 64px`, 36px height
+- Three tabs: Editor, Executions, Evaluation
+- Tab switching shows/hides corresponding views
+
+**Run Button:**
+- SVG play triangle icon (replaces emoji)
+- Triggers `runWorkflow()` which switches to editor canvas and starts execution
+
+**Sidebar:**
+- Three sections: Departments, Agents, Nodes
+- Toggles open/collapsed with Menu button
+- Background "AGENT ROUTER" watermark adjusts position based on sidebar state
+
+**Background Watermark:**
+- "AGENT ROUTER" text centered on visible canvas area
+- Font size: 6em, letter-spacing: 15px
+- Pulsing animation: opacity 0.08 → 0.15, scale 1 → 1.05 over 6s
+- Adjusts `left` offset when sidebar toggles (140px shift with smooth transition)
+
 ### 1. n8n-Style Drag-to-Connect
 
 **Connection Points:**
@@ -310,7 +337,46 @@ Intern → Lead → Manager → C-Level → CEO
 - addLog(type, status, message, details, agent_id, action)
 - renderLogs()
 
-### 14. Getting Started Guide
+### 14. Utility Nodes (Logic & Data Processing)
+
+**Overview:** 10 utility nodes for workflow logic, data processing, and flow control. Drag from sidebar "Nodes" section onto canvas.
+
+| Node | Description | Use Case |
+|------|-------------|----------|
+| JSON Extractor | Extracts structured data from raw JSON input and outputs only the required fields | Extract `user.name` and `user.email` from a large API response |
+| If / Else | Routes data into different branches based on a boolean condition | If `confidence_score > 0.8` → auto-action, else → human review |
+| Filter | Keeps only items that match a defined condition | Keep only records where `status = "active"` |
+| Merge | Combines data from multiple streams into a single output when all required inputs are available | Combine AI model response + External API data into one object |
+| Stop | Terminates the workflow execution immediately | Stop flow if validation fails or goal is achieved early |
+| Error | Handles and manages errors in the workflow | If API fails → log error + notify monitoring agent |
+| Switch | Routes items to multiple branches based on defined expressions or rules (multiple branches vs If/Else's 2) | Route by type: "text" → NLP, "image" → Vision, "audio" → Speech |
+| Wait | Pauses execution until a specified time or duration | Retry after 5 minutes, schedule task for later |
+| Limit | Restricts the number of items processed | Only process first 10 results from a large dataset |
+| Data Table | Provides persistent storage across workflow executions using structured tables | Store and retrieve data between runs, maintain state |
+
+**Utility Node Styling:**
+- Width: 160px (vs 200px for agent nodes)
+- Accent-colored border (2px solid var(--accent))
+- SVG icon in rounded container instead of avatar image
+- Badge: "Node" (accent background, white text)
+- Title + description displayed below icon
+- Same connection points and controls as agent nodes
+
+**Utility Node Data Structure:**
+```javascript
+{
+    id: 'node-X',
+    role: { fullName: 'JSON Extractor', title: 'json-extractor', agentType: 'Utility' },
+    layer: 'Node',
+    element: DOMElement,
+    fullName: 'JSON Extractor',
+    agent_id: 'UTL-XXX',
+    isUtility: true,
+    utilityType: 'json-extractor'
+}
+```
+
+### 15. Getting Started Guide
 
 **Step 1: Load Your Organization**
 - Drag agents from sidebar Departments section onto canvas
@@ -488,6 +554,10 @@ loadFullState()  // Loads complete system state
 14. **Data Flow Visualization** - Animated edges and particles
 15. **Log System** - User and admin logs
 16. **Getting Started Guide** - Step-by-step user guide
+17. **Utility Nodes** - 10 logic/data nodes (JSON Extractor, If/Else, Filter, Merge, Stop, Error, Switch, Wait, Limit, Data Table)
+18. **Responsive Header** - 64px fixed header with SVG play icon Run button
+19. **Adaptive Watermark** - "AGENT ROUTER" background adjusts with sidebar toggle
+20. **Sidebar Nodes Section** - Third sidebar section for utility/logic nodes
 
 ## Architecture
 
@@ -500,6 +570,7 @@ loadFullState()  // Loads complete system state
 - **Approval System** - Approval workflow
 - **Persistence Layer** - State saving and loading
 - **Connection Validation** - Hierarchy validation with role-based rules
+- **Utility Node Engine** - Logic/data processing nodes (JSON Extractor, If/Else, Filter, Merge, Stop, Error, Switch, Wait, Limit, Data Table)
 
 ### UI Layer
 
@@ -510,6 +581,9 @@ loadFullState()  // Loads complete system state
 - **Approval Modal** - Task approval interface
 - **Log Panel** - User and admin log views
 - **Guide Modal** - Getting started instructions
+- **Utility Node Palette** - Sidebar section with 10 draggable logic/data nodes
+- **Adaptive Watermark** - "AGENT ROUTER" background text that adjusts with sidebar
+- **Workflow Tabs** - Editor, Executions, Evaluation tab navigation
 
 ### Data Layer
 
