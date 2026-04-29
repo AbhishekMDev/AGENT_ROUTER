@@ -1,0 +1,226 @@
+{
+  "department": "Support",
+  "agents": [
+    {
+      "id": "A-100",
+      "title": "Support Agent",
+      "full_name": "Divya Lakshmi",
+      "department": "Support",
+      "reports_to": "A-002",
+      "manages": [],
+      "agent_type": "support",
+      "model": {
+        "type": "execution",
+        "name": "gpt-4o-mini",
+        "temperature": 0.5
+      },
+      "activation": {
+        "triggers": [
+          "customer_support",
+          "ticket_resolution"
+        ],
+        "input_required": [
+          "support_ticket",
+          "customer_issue",
+          "priority",
+          "context"
+        ]
+      },
+      "responsibilities": [
+        "Support Agent responsibilities",
+        "Customer support",
+        "Ticket resolution",
+        "Customer satisfaction"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "refunds",
+          "escalations"
+        ],
+        "requires_human_approval": [
+          "large_refunds",
+          "policy_exceptions"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "support_ticket",
+          "customer_issue",
+          "priority",
+          "context"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "support_ticket": {
+              "type": "string",
+              "description": "support_ticket description"
+            },
+            "customer_issue": {
+              "type": "string",
+              "description": "customer_issue description"
+            },
+            "priority": {
+              "type": "string",
+              "description": "priority description"
+            },
+            "context": {
+              "type": "string",
+              "description": "context description"
+            }
+          },
+          "required": [
+            "support_ticket",
+            "customer_issue",
+            "priority",
+            "context"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "ticket_manager",
+          "knowledge_base",
+          "customer_communicator",
+          "escalation_router"
+        ],
+        "data_access": "restricted",
+        "can_trigger_agents": false
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-002"
+        ],
+        "event_subscriptions": [
+          "customer_support",
+          "ticket_resolution",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "async",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "dev",
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-002",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "refunds",
+          "escalations"
+        ],
+        "requires_approval_from": [
+          "A-002",
+          "A-002"
+        ],
+        "escalation_path": [
+          "A-002"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_strategy": "fixed",
+        "retry_delay_ms": 300
+      },
+      "timeout_seconds": 60,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-099",
+        "notification_targets": [
+          "A-099"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": false,
+        "context_window": 3,
+        "share_context_with": [],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "low",
+        "user_visible": {
+          "fields": [
+            "ticket_status",
+            "resolution_time"
+          ],
+          "summary_format": "support"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_interaction"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Support Agent (A-100)\nDEPARTMENT: Support\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Support Agent responsibilities\n- Customer support\n- Ticket resolution\n- Customer satisfaction\n\nDECISION AUTHORITY:\n- Can Approve: refunds, escalations\n- Requires Human Approval: large_refunds, policy_exceptions\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: support_ticket, customer_issue, priority, context\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-002\nManages: None"
+    }
+  ]
+}

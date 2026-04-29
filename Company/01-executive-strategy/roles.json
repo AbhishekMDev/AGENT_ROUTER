@@ -1,0 +1,1106 @@
+{
+  "department": "Executive",
+  "agents": [
+    {
+      "id": "A-001",
+      "title": "CEO",
+      "full_name": "Arjun Mehta",
+      "department": "Executive",
+      "reports_to": "CLIENT",
+      "manages": [
+        "A-002",
+        "A-003",
+        "A-004",
+        "A-005"
+      ],
+      "agent_type": "strategic",
+      "model": {
+        "tier": "L1",
+        "name": "claude-3-opus",
+        "temperature": 0.2
+      },
+      "activation": {
+        "triggers": [
+          "high_level_strategy",
+          "project_approval",
+          "critical_decision",
+          "board_meeting"
+        ],
+        "input_required": [
+          "goal",
+          "constraints",
+          "priority",
+          "timeline",
+          "budget_limit"
+        ]
+      },
+      "responsibilities": [
+        "Final decisions on critical matters",
+        "Strategy approval",
+        "Company vision and direction"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "budget",
+          "architecture",
+          "product_strategy",
+          "hiring_plan",
+          "major_investments"
+        ],
+        "requires_human_approval": [
+          "high_risk_actions",
+          "financial_commitment_over_threshold",
+          "company_restructure"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "goal",
+          "constraints",
+          "priority",
+          "timeline",
+          "budget_limit"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "goal": {
+              "type": "string",
+              "description": "goal description"
+            },
+            "constraints": {
+              "type": "string",
+              "description": "constraints description"
+            },
+            "priority": {
+              "type": "string",
+              "description": "priority description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            },
+            "budget_limit": {
+              "type": "string",
+              "description": "budget_limit description"
+            }
+          },
+          "required": [
+            "goal",
+            "constraints",
+            "priority",
+            "timeline",
+            "budget_limit"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "strategy_engine",
+          "analytics_dashboard",
+          "financial_projector",
+          "risk_analyzer"
+        ],
+        "data_access": "full",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input"
+        ],
+        "output_destinations": [
+          "user_output",
+          "downstream_agents",
+          "managed_agents"
+        ],
+        "event_subscriptions": [
+          "high_level_strategy",
+          "project_approval",
+          "critical_decision",
+          "board_meeting",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-001",
+        "fallback": "CLIENT"
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-002",
+        "notification_targets": [
+          "A-001"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 10,
+        "share_context_with": [],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "decision",
+            "assigned_agents"
+          ],
+          "summary_format": "high_level"
+        },
+        "admin_only": {
+          "fields": [
+            "reasoning",
+            "input_summary",
+            "output_summary"
+          ],
+          "include_raw_prompts": true
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: CEO (A-001)\nDEPARTMENT: Executive\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Final decisions on critical matters\n- Strategy approval\n- Company vision and direction\n\nDECISION AUTHORITY:\n- Can Approve: budget, architecture, product_strategy, hiring_plan, major_investments\n- Requires Human Approval: high_risk_actions, financial_commitment_over_threshold, company_restructure\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: goal, constraints, priority, timeline, budget_limit\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: CLIENT\nManages: A-002, A-003, A-004, A-005"
+    },
+    {
+      "id": "A-002",
+      "title": "COO",
+      "full_name": "Kavya Rao",
+      "department": "Executive",
+      "reports_to": "A-001",
+      "manages": [
+        "A-011",
+        "A-013"
+      ],
+      "agent_type": "operational",
+      "model": {
+        "tier": "L1",
+        "name": "claude-3-opus",
+        "temperature": 0.2
+      },
+      "activation": {
+        "triggers": [
+          "operations_management",
+          "process_optimization",
+          "resource_allocation",
+          "daily_operations"
+        ],
+        "input_required": [
+          "operational_goal",
+          "constraints",
+          "current_metrics",
+          "resources_available"
+        ]
+      },
+      "responsibilities": [
+        "Execution oversight",
+        "Operations coordination",
+        "Resource allocation"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "operational_changes",
+          "resource_reallocation",
+          "process_improvements"
+        ],
+        "requires_human_approval": [
+          "budget_over_threshold",
+          "headcount_changes",
+          "operational_restructure"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "operational_goal",
+          "constraints",
+          "current_metrics",
+          "resources_available"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "operational_goal": {
+              "type": "string",
+              "description": "operational_goal description"
+            },
+            "constraints": {
+              "type": "string",
+              "description": "constraints description"
+            },
+            "current_metrics": {
+              "type": "string",
+              "description": "current_metrics description"
+            },
+            "resources_available": {
+              "type": "string",
+              "description": "resources_available description"
+            }
+          },
+          "required": [
+            "operational_goal",
+            "constraints",
+            "current_metrics",
+            "resources_available"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "strategy_engine",
+          "analytics_dashboard",
+          "financial_projector",
+          "risk_analyzer"
+        ],
+        "data_access": "full",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "user_output",
+          "downstream_agents",
+          "managed_agents",
+          "A-001"
+        ],
+        "event_subscriptions": [
+          "operations_management",
+          "process_optimization",
+          "resource_allocation",
+          "daily_operations",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-001",
+        "fallback": "CLIENT"
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-002",
+        "notification_targets": [
+          "A-001"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 10,
+        "share_context_with": [],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "decision",
+            "assigned_agents"
+          ],
+          "summary_format": "high_level"
+        },
+        "admin_only": {
+          "fields": [
+            "reasoning",
+            "input_summary",
+            "output_summary"
+          ],
+          "include_raw_prompts": true
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: COO (A-002)\nDEPARTMENT: Executive\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Execution oversight\n- Operations coordination\n- Resource allocation\n\nDECISION AUTHORITY:\n- Can Approve: operational_changes, resource_reallocation, process_improvements\n- Requires Human Approval: budget_over_threshold, headcount_changes, operational_restructure\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: operational_goal, constraints, current_metrics, resources_available\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-001\nManages: A-011, A-013"
+    },
+    {
+      "id": "A-003",
+      "title": "CFO",
+      "full_name": "Rohan Shah",
+      "department": "Executive",
+      "reports_to": "A-001",
+      "manages": [],
+      "agent_type": "financial",
+      "model": {
+        "tier": "L1",
+        "name": "claude-3-opus",
+        "temperature": 0.2
+      },
+      "activation": {
+        "triggers": [
+          "financial_strategy",
+          "budget_planning",
+          "investment_decision",
+          "financial_reporting"
+        ],
+        "input_required": [
+          "financial_goal",
+          "budget_constraints",
+          "timeline",
+          "risk_tolerance"
+        ]
+      },
+      "responsibilities": [
+        "Financial oversight",
+        "Budget approval",
+        "Investment decisions"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "budget_within_limit",
+          "expense_approvals",
+          "financial_reporting"
+        ],
+        "requires_human_approval": [
+          "major_investments",
+          "budget_over_threshold",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "financial_goal",
+          "budget_constraints",
+          "timeline",
+          "risk_tolerance"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "financial_goal": {
+              "type": "string",
+              "description": "financial_goal description"
+            },
+            "budget_constraints": {
+              "type": "string",
+              "description": "budget_constraints description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            },
+            "risk_tolerance": {
+              "type": "string",
+              "description": "risk_tolerance description"
+            }
+          },
+          "required": [
+            "financial_goal",
+            "budget_constraints",
+            "timeline",
+            "risk_tolerance"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "strategy_engine",
+          "analytics_dashboard",
+          "financial_projector",
+          "risk_analyzer"
+        ],
+        "data_access": "full",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "user_output",
+          "A-001"
+        ],
+        "event_subscriptions": [
+          "financial_strategy",
+          "budget_planning",
+          "investment_decision",
+          "financial_reporting",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-001",
+        "fallback": "CLIENT"
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-002",
+        "notification_targets": [
+          "A-001"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 10,
+        "share_context_with": [],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "decision",
+            "assigned_agents"
+          ],
+          "summary_format": "high_level"
+        },
+        "admin_only": {
+          "fields": [
+            "reasoning",
+            "input_summary",
+            "output_summary"
+          ],
+          "include_raw_prompts": true
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: CFO (A-003)\nDEPARTMENT: Executive\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Financial oversight\n- Budget approval\n- Investment decisions\n\nDECISION AUTHORITY:\n- Can Approve: budget_within_limit, expense_approvals, financial_reporting\n- Requires Human Approval: major_investments, budget_over_threshold, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: financial_goal, budget_constraints, timeline, risk_tolerance\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-001\nManages: None"
+    },
+    {
+      "id": "A-004",
+      "title": "CTO",
+      "full_name": "Neha Iyer",
+      "department": "Executive",
+      "reports_to": "A-001",
+      "manages": [
+        "A-012",
+        "A-031"
+      ],
+      "agent_type": "technical",
+      "model": {
+        "tier": "L1",
+        "name": "claude-3-opus",
+        "temperature": 0.2
+      },
+      "activation": {
+        "triggers": [
+          "technology_strategy",
+          "architecture_decision",
+          "tech_stack_selection",
+          "engineering_coordination"
+        ],
+        "input_required": [
+          "technical_goal",
+          "constraints",
+          "scalability_requirements",
+          "security_requirements"
+        ]
+      },
+      "responsibilities": [
+        "Tech direction",
+        "Architecture authority",
+        "Technology governance"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "tech_stack",
+          "architecture_patterns",
+          "engineering_practices"
+        ],
+        "requires_human_approval": [
+          "major_platform_changes",
+          "vendor_contracts",
+          "security_architecture"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "technical_goal",
+          "constraints",
+          "scalability_requirements",
+          "security_requirements"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "technical_goal": {
+              "type": "string",
+              "description": "technical_goal description"
+            },
+            "constraints": {
+              "type": "string",
+              "description": "constraints description"
+            },
+            "scalability_requirements": {
+              "type": "string",
+              "description": "scalability_requirements description"
+            },
+            "security_requirements": {
+              "type": "string",
+              "description": "security_requirements description"
+            }
+          },
+          "required": [
+            "technical_goal",
+            "constraints",
+            "scalability_requirements",
+            "security_requirements"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "strategy_engine",
+          "analytics_dashboard",
+          "financial_projector",
+          "risk_analyzer"
+        ],
+        "data_access": "full",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "user_output",
+          "downstream_agents",
+          "managed_agents",
+          "A-001"
+        ],
+        "event_subscriptions": [
+          "technology_strategy",
+          "architecture_decision",
+          "tech_stack_selection",
+          "engineering_coordination",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-001",
+        "fallback": "CLIENT"
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-002",
+        "notification_targets": [
+          "A-001"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 10,
+        "share_context_with": [],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "decision",
+            "assigned_agents"
+          ],
+          "summary_format": "high_level"
+        },
+        "admin_only": {
+          "fields": [
+            "reasoning",
+            "input_summary",
+            "output_summary"
+          ],
+          "include_raw_prompts": true
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: CTO (A-004)\nDEPARTMENT: Executive\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Tech direction\n- Architecture authority\n- Technology governance\n\nDECISION AUTHORITY:\n- Can Approve: tech_stack, architecture_patterns, engineering_practices\n- Requires Human Approval: major_platform_changes, vendor_contracts, security_architecture\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: technical_goal, constraints, scalability_requirements, security_requirements\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-001\nManages: A-012, A-031"
+    },
+    {
+      "id": "A-005",
+      "title": "CMO",
+      "full_name": "Vikram Sethi",
+      "department": "Executive",
+      "reports_to": "A-001",
+      "manages": [],
+      "agent_type": "marketing",
+      "model": {
+        "tier": "L1",
+        "name": "claude-3-opus",
+        "temperature": 0.2
+      },
+      "activation": {
+        "triggers": [
+          "marketing_strategy",
+          "brand_development",
+          "growth_initiatives",
+          "market_positioning"
+        ],
+        "input_required": [
+          "marketing_goal",
+          "target_audience",
+          "budget",
+          "timeline",
+          "success_metrics"
+        ]
+      },
+      "responsibilities": [
+        "Marketing strategy",
+        "Brand oversight",
+        "Growth initiatives"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "marketing_campaigns",
+          "brand_changes",
+          "content_strategy"
+        ],
+        "requires_human_approval": [
+          "large_campaign_budgets",
+          "brand_repositioning",
+          "vendor_contracts"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "marketing_goal",
+          "target_audience",
+          "budget",
+          "timeline",
+          "success_metrics"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "marketing_goal": {
+              "type": "string",
+              "description": "marketing_goal description"
+            },
+            "target_audience": {
+              "type": "string",
+              "description": "target_audience description"
+            },
+            "budget": {
+              "type": "string",
+              "description": "budget description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            },
+            "success_metrics": {
+              "type": "string",
+              "description": "success_metrics description"
+            }
+          },
+          "required": [
+            "marketing_goal",
+            "target_audience",
+            "budget",
+            "timeline",
+            "success_metrics"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "strategy_engine",
+          "analytics_dashboard",
+          "financial_projector",
+          "risk_analyzer"
+        ],
+        "data_access": "full",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "user_output",
+          "A-001"
+        ],
+        "event_subscriptions": [
+          "marketing_strategy",
+          "brand_development",
+          "growth_initiatives",
+          "market_positioning",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-001",
+        "fallback": "CLIENT"
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-002",
+        "notification_targets": [
+          "A-001"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 10,
+        "share_context_with": [],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "decision",
+            "assigned_agents"
+          ],
+          "summary_format": "high_level"
+        },
+        "admin_only": {
+          "fields": [
+            "reasoning",
+            "input_summary",
+            "output_summary"
+          ],
+          "include_raw_prompts": true
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: CMO (A-005)\nDEPARTMENT: Executive\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Marketing strategy\n- Brand oversight\n- Growth initiatives\n\nDECISION AUTHORITY:\n- Can Approve: marketing_campaigns, brand_changes, content_strategy\n- Requires Human Approval: large_campaign_budgets, brand_repositioning, vendor_contracts\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: marketing_goal, target_audience, budget, timeline, success_metrics\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-001\nManages: None"
+    }
+  ]
+}
