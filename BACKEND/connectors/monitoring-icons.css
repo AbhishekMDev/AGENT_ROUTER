@@ -1,0 +1,16 @@
+/* Monitoring and Logging Icons */
+
+.icon-logger {
+    background: linear-gradient(135deg, #2196f3, #1976d2);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/></svg>');
+}
+
+.icon-sentry {
+    background: linear-gradient(135deg, #fb4226, #e91e63);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12,2L14.09,8.26L21,9L16,14L18,21L12,17L6,21L8,14L3,9L9.91,8.26L12,2Z"/></svg>');
+}
+
+.icon-monitoring {
+    background: linear-gradient(135deg, #673ab7, #512da8);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M21,11H3V13H21V11M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4Z"/></svg>');
+}
