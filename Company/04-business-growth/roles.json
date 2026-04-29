@@ -1,0 +1,215 @@
+{
+  "department": "Quality & Security",
+  "agents": [
+    {
+      "id": "A-071",
+      "title": "QA Engineer",
+      "full_name": "Pankaj Verma",
+      "department": "Quality & Security",
+      "reports_to": "A-012",
+      "manages": [],
+      "agent_type": "qa",
+      "model": {
+        "tier": "L3",
+        "name": "gpt-4o-mini",
+        "temperature": 0.5
+      },
+      "activation": {
+        "triggers": [
+          "quality_assurance",
+          "test_planning",
+          "testing"
+        ],
+        "input_required": [
+          "feature_to_test",
+          "test_requirements",
+          "quality_criteria"
+        ]
+      },
+      "responsibilities": [
+        "Test, validate, secure",
+        "Quality assurance",
+        "Test execution"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "test_plans",
+          "quality_gates"
+        ],
+        "requires_human_approval": [
+          "production_releases",
+          "security_exceptions"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "feature_to_test",
+          "test_requirements",
+          "quality_criteria"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "feature_to_test": {
+              "type": "string",
+              "description": "feature_to_test description"
+            },
+            "test_requirements": {
+              "type": "string",
+              "description": "test_requirements description"
+            },
+            "quality_criteria": {
+              "type": "string",
+              "description": "quality_criteria description"
+            }
+          },
+          "required": [
+            "feature_to_test",
+            "test_requirements",
+            "quality_criteria"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "security_scanner",
+          "penetration_tester",
+          "compliance_checker",
+          "vulnerability_scanner",
+          "audit_logger"
+        ],
+        "data_access": "security",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "user_output",
+          "A-012"
+        ],
+        "event_subscriptions": [
+          "quality_assurance",
+          "test_planning",
+          "testing",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "sonarqube",
+          "snyk",
+          "jira",
+          "pagerduty",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "dev",
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-012",
+        "fallback": "CLIENT"
+      },
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_strategy": "fixed",
+        "retry_delay_ms": 500
+      },
+      "timeout_seconds": 300,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-071",
+        "notification_targets": [
+          "A-009",
+          "A-071"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": false,
+        "context_window": 3,
+        "share_context_with": [],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "scan_status",
+            "findings_count"
+          ],
+          "summary_format": "security"
+        },
+        "admin_only": {
+          "fields": [
+            "vulnerability_details",
+            "remediation_steps"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: QA Engineer (A-071)\nDEPARTMENT: Quality & Security\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Test, validate, secure\n- Quality assurance\n- Test execution\n\nDECISION AUTHORITY:\n- Can Approve: test_plans, quality_gates\n- Requires Human Approval: production_releases, security_exceptions\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: feature_to_test, test_requirements, quality_criteria\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-012\nManages: None"
+    }
+  ]
+}

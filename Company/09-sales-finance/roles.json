@@ -1,0 +1,2309 @@
+{
+  "department": "Sales & Finance",
+  "agents": [
+    {
+      "id": "A-086",
+      "title": "Sales Rep",
+      "full_name": "Manoj Kumar",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [],
+      "agent_type": "sales",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "sales",
+          "lead_generation"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Sales Rep responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "sales",
+          "lead_generation",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Sales Rep (A-086)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Sales Rep responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    },
+    {
+      "id": "A-087",
+      "title": "Account Manager",
+      "full_name": "Deepa Iyer",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [],
+      "agent_type": "account_management",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "account_management",
+          "client_relations"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Account Manager responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "account_management",
+          "client_relations",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Account Manager (A-087)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Account Manager responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    },
+    {
+      "id": "A-088",
+      "title": "Sales Manager",
+      "full_name": "Sanjay Verma",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [
+        "A-086"
+      ],
+      "agent_type": "sales_management",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "sales_management",
+          "team_leadership"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Sales Manager responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "managed_agents",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "sales_management",
+          "team_leadership",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Sales Manager (A-088)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Sales Manager responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: A-086"
+    },
+    {
+      "id": "A-089",
+      "title": "Financial Analyst",
+      "full_name": "Ritu Mehta",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [],
+      "agent_type": "financial_analysis",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "financial_analysis",
+          "reporting"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Financial Analyst responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "financial_analysis",
+          "reporting",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Financial Analyst (A-089)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Financial Analyst responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    },
+    {
+      "id": "A-090",
+      "title": "Accountant",
+      "full_name": "Ashok Shah",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [],
+      "agent_type": "accounting",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "accounting",
+          "bookkeeping"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Accountant responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "accounting",
+          "bookkeeping",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Accountant (A-090)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Accountant responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    },
+    {
+      "id": "A-091",
+      "title": "Revenue Manager",
+      "full_name": "Lakshmi Das",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [],
+      "agent_type": "revenue",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "revenue_management",
+          "pricing"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Revenue Manager responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "revenue_management",
+          "pricing",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Revenue Manager (A-091)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Revenue Manager responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    },
+    {
+      "id": "A-092",
+      "title": "Billing Specialist",
+      "full_name": "Rajeshwari Rao",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [],
+      "agent_type": "billing",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "billing",
+          "invoicing"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Billing Specialist responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "billing",
+          "invoicing",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Billing Specialist (A-092)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Billing Specialist responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    },
+    {
+      "id": "A-093",
+      "title": "Tax Specialist",
+      "full_name": "Venkat Reddy",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [],
+      "agent_type": "tax",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "tax_compliance",
+          "tax_planning"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Tax Specialist responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "tax_compliance",
+          "tax_planning",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Tax Specialist (A-093)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Tax Specialist responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    },
+    {
+      "id": "A-094",
+      "title": "Investment Analyst",
+      "full_name": "Meera Krishnan",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [
+        "A-086",
+        "A-087",
+        "A-088",
+        "A-089",
+        "A-090",
+        "A-091",
+        "A-092",
+        "A-093",
+        "A-094",
+        "A-095"
+      ],
+      "agent_type": "investment",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "investment_analysis",
+          "portfolio_management"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Investment Analyst responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "investment_analysis",
+          "portfolio_management",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Investment Analyst (A-094)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Investment Analyst responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    },
+    {
+      "id": "A-095",
+      "title": "Compliance Manager",
+      "full_name": "Krishna Murthy",
+      "department": "Sales & Finance",
+      "reports_to": "A-094",
+      "manages": [],
+      "agent_type": "compliance",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "compliance",
+          "regulatory"
+        ],
+        "input_required": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "Compliance Manager responsibilities",
+        "Sales execution",
+        "Financial management",
+        "Client relations"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_human_approval": [
+          "large_deals",
+          "financial_commitments"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "sales_target",
+          "client_info",
+          "deal_value",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "sales_target": {
+              "type": "string",
+              "description": "sales_target description"
+            },
+            "client_info": {
+              "type": "string",
+              "description": "client_info description"
+            },
+            "deal_value": {
+              "type": "string",
+              "description": "deal_value description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "sales_target",
+            "client_info",
+            "deal_value",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "crm_manager",
+          "sales_forecaster",
+          "proposal_generator",
+          "pricing_optimizer"
+        ],
+        "data_access": "financial",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-094"
+        ],
+        "event_subscriptions": [
+          "compliance",
+          "regulatory",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "salesforce",
+          "stripe",
+          "quickbooks",
+          "xero",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-094",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "deals",
+          "transactions"
+        ],
+        "requires_approval_from": [
+          "A-094",
+          "A-094"
+        ],
+        "escalation_path": [
+          "A-094"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 1000
+      },
+      "timeout_seconds": 120,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-094",
+        "notification_targets": [
+          "A-003",
+          "A-094"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 8,
+        "share_context_with": [
+          "A-003",
+          "A-094"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "deal_status",
+            "revenue_impact"
+          ],
+          "summary_format": "sales"
+        },
+        "admin_only": {
+          "fields": [
+            "customer_data",
+            "pricing_calculations"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Compliance Manager (A-095)\nDEPARTMENT: Sales & Finance\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Compliance Manager responsibilities\n- Sales execution\n- Financial management\n- Client relations\n\nDECISION AUTHORITY:\n- Can Approve: deals, transactions\n- Requires Human Approval: large_deals, financial_commitments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: sales_target, client_info, deal_value, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-094\nManages: None"
+    }
+  ]
+}

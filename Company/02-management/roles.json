@@ -1,0 +1,449 @@
+{
+  "department": "Product & Project",
+  "agents": [
+    {
+      "id": "A-012",
+      "title": "Product Manager",
+      "full_name": "Anjali Gupta",
+      "department": "Product & Project",
+      "reports_to": "A-004",
+      "manages": [
+        "A-071"
+      ],
+      "agent_type": "product_management",
+      "model": {
+        "tier": "L2",
+        "name": "gpt-4",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "product_requirement",
+          "feature_specification",
+          "user_story",
+          "product_backlog"
+        ],
+        "input_required": [
+          "product_need",
+          "user_problem",
+          "business_value",
+          "constraints"
+        ]
+      },
+      "responsibilities": [
+        "Defines what to build",
+        "Feature prioritization",
+        "Product roadmap"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "feature_requirements",
+          "user_stories",
+          "backlog_priorities"
+        ],
+        "requires_human_approval": [
+          "major_features",
+          "api_changes",
+          "breaking_changes"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "product_need",
+          "user_problem",
+          "business_value",
+          "constraints"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "product_need": {
+              "type": "string",
+              "description": "product_need description"
+            },
+            "user_problem": {
+              "type": "string",
+              "description": "user_problem description"
+            },
+            "business_value": {
+              "type": "string",
+              "description": "business_value description"
+            },
+            "constraints": {
+              "type": "string",
+              "description": "constraints description"
+            }
+          },
+          "required": [
+            "product_need",
+            "user_problem",
+            "business_value",
+            "constraints"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "product_analyzer",
+          "roadmap_planner",
+          "user_feedback_aggregator",
+          "competitive_analyzer"
+        ],
+        "data_access": "department",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "user_output",
+          "A-004"
+        ],
+        "event_subscriptions": [
+          "product_requirement",
+          "feature_specification",
+          "user_story",
+          "product_backlog",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "jira",
+          "confluence",
+          "figma",
+          "slack",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-004",
+        "fallback": "CLIENT"
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 500
+      },
+      "timeout_seconds": 90,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-021",
+        "notification_targets": [
+          "A-007"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 7,
+        "share_context_with": [
+          "A-021",
+          "A-022"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "decision",
+            "roadmap_changes"
+          ],
+          "summary_format": "detailed"
+        },
+        "admin_only": {
+          "fields": [
+            "reasoning",
+            "market_analysis"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Product Manager (A-012)\nDEPARTMENT: Product & Project\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Defines what to build\n- Feature prioritization\n- Product roadmap\n\nDECISION AUTHORITY:\n- Can Approve: feature_requirements, user_stories, backlog_priorities\n- Requires Human Approval: major_features, api_changes, breaking_changes\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: product_need, user_problem, business_value, constraints\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-004\nManages: None"
+    },
+    {
+      "id": "A-013",
+      "title": "Project Manager",
+      "full_name": "Ravi Kumar",
+      "department": "Product & Project",
+      "reports_to": "A-002",
+      "manages": [],
+      "agent_type": "project_management",
+      "model": {
+        "tier": "L2",
+        "name": "gpt-4",
+        "temperature": 0.3
+      },
+      "activation": {
+        "triggers": [
+          "project_planning",
+          "resource_coordination",
+          "timeline_management",
+          "stakeholder_communication"
+        ],
+        "input_required": [
+          "project_scope",
+          "deliverables",
+          "constraints",
+          "stakeholders"
+        ]
+      },
+      "responsibilities": [
+        "Defines how and when",
+        "Timeline management",
+        "Resource coordination"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "project_plans",
+          "resource_assignments",
+          "milestone_adjustments"
+        ],
+        "requires_human_approval": [
+          "scope_changes",
+          "budget_overruns",
+          "major_delays"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "project_scope",
+          "deliverables",
+          "constraints",
+          "stakeholders"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "project_scope": {
+              "type": "string",
+              "description": "project_scope description"
+            },
+            "deliverables": {
+              "type": "string",
+              "description": "deliverables description"
+            },
+            "constraints": {
+              "type": "string",
+              "description": "constraints description"
+            },
+            "stakeholders": {
+              "type": "string",
+              "description": "stakeholders description"
+            }
+          },
+          "required": [
+            "project_scope",
+            "deliverables",
+            "constraints",
+            "stakeholders"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "product_analyzer",
+          "roadmap_planner",
+          "user_feedback_aggregator",
+          "competitive_analyzer"
+        ],
+        "data_access": "department",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "user_output",
+          "A-002"
+        ],
+        "event_subscriptions": [
+          "project_planning",
+          "resource_coordination",
+          "timeline_management",
+          "stakeholder_communication",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "jira",
+          "confluence",
+          "figma",
+          "slack",
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "sync",
+      "state": "idle",
+      "environment": {
+        "default": "prod",
+        "allowed": [
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-002",
+        "fallback": "CLIENT"
+      },
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 500
+      },
+      "timeout_seconds": 90,
+      "error_handling": {
+        "on_failure": "escalate",
+        "fallback_agent": "A-021",
+        "notification_targets": [
+          "A-007"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 7,
+        "share_context_with": [
+          "A-021",
+          "A-022"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "high",
+        "user_visible": {
+          "fields": [
+            "decision",
+            "roadmap_changes"
+          ],
+          "summary_format": "detailed"
+        },
+        "admin_only": {
+          "fields": [
+            "reasoning",
+            "market_analysis"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Project Manager (A-013)\nDEPARTMENT: Product & Project\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Defines how and when\n- Timeline management\n- Resource coordination\n\nDECISION AUTHORITY:\n- Can Approve: project_plans, resource_assignments, milestone_adjustments\n- Requires Human Approval: scope_changes, budget_overruns, major_delays\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: project_scope, deliverables, constraints, stakeholders\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-002\nManages: None"
+    }
+  ]
+}

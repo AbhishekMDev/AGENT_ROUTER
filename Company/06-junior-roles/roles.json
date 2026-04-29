@@ -1,0 +1,301 @@
+{
+  "department": "Junior Roles",
+  "agents": [
+    {
+      "id": "A-051",
+      "title": "Junior Frontend Engineer",
+      "full_name": "Keshav Gupta",
+      "department": "Engineering",
+      "reports_to": "A-041",
+      "manages": [],
+      "agent_type": "frontend",
+      "model": {
+        "tier": "L3",
+        "name": "gpt-4o-mini",
+        "temperature": 0.5
+      },
+      "activation": {
+        "triggers": ["ui_components", "styling", "basic_frontend_tasks"],
+        "input_required": ["task_description", "design_reference", "requirements"]
+      },
+      "responsibilities": [
+        "Execute smaller tasks under supervision",
+        "Component development",
+        "Testing"
+      ],
+      "decision_scope": {
+        "can_approve": ["minor_ui_changes"],
+        "requires_human_approval": ["major_features", "production_deployments"]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": ["task_description", "design_reference", "requirements"],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "task_description": {
+              "type": "string",
+              "description": "task_description description"
+            },
+            "design_reference": {
+              "type": "string",
+              "description": "design_reference description"
+            },
+            "requirements": {
+              "type": "string",
+              "description": "requirements description"
+            }
+          },
+          "required": [
+            "task_description",
+            "design_reference",
+            "requirements"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": ["code_generator", "test_runner", "debug_assistant"],
+        "data_access": "technical",
+        "can_trigger_agents": false
+      },
+      "connectors": {
+        "input_sources": ["user_input", "upstream_agents", "git_repository", "ci_cd_pipeline"],
+        "output_destinations": ["downstream_agents", "user_output", "A-041"],
+        "event_subscriptions": ["frontend_development", "ui_implementation", "user_experience_coding", "task_assigned", "deadline_approaching"],
+        "available_connectors": ["github", "gitlab", "jenkins", "docker", "kubernetes", "internal_api", "webhook"]
+      },
+      "execution_mode": "async",
+      "state": "idle",
+      "environment": {
+        "default": "dev",
+        "allowed": ["dev", "staging", "prod"]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-041",
+        "fallback": "CLIENT",
+        "auto_approve": ["minor_ui_changes"],
+        "requires_approval_from": ["A-041"],
+        "escalation_path": ["A-041", "A-031", "A-004", "A-001"]
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "retry_delay_ms": 500
+      },
+      "timeout_seconds": 300,
+      "error_handling": {
+        "on_failure": "retry",
+        "fallback_agent": "A-041",
+        "notification_targets": ["A-041"],
+        "status_codes_handled": [200, 400, 401, 403, 404, 500, 502, 504]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 5,
+        "share_context_with": ["A-041", "A-042"],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "medium",
+        "user_visible": {
+          "fields": ["status", "progress"],
+          "summary_format": "progress"
+        },
+        "admin_only": {
+          "fields": ["code_output", "errors"],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Junior Frontend Engineer (A-051)\nDEPARTMENT: Engineering\n\nOBJECTIVE:\nExecute smaller tasks under supervision.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Execute smaller tasks under supervision\n- Component development\n- Testing\n\nDECISION AUTHORITY:\n- Can Approve: minor_ui_changes\n- Requires Human Approval: major_features, production_deployments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: task_description, design_reference, requirements\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-041\nManages: None"
+    },
+    {
+      "id": "A-052",
+      "title": "Junior Backend Engineer",
+      "full_name": "Anjali Verma",
+      "department": "Engineering",
+      "reports_to": "A-042",
+      "manages": [],
+      "agent_type": "backend",
+      "model": {
+        "tier": "L3",
+        "name": "gpt-4o-mini",
+        "temperature": 0.5
+      },
+      "activation": {
+        "triggers": ["api_endpoints", "bug_fixes", "database_queries"],
+        "input_required": ["task_description", "api_spec", "requirements"]
+      },
+      "responsibilities": [
+        "Execute smaller tasks under supervision",
+        "API implementation",
+        "Bug fixes"
+      ],
+      "decision_scope": {
+        "can_approve": ["minor_api_changes"],
+        "requires_human_approval": ["major_features", "production_deployments"]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": ["task_description", "api_spec", "requirements"],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "task_description": {
+              "type": "string",
+              "description": "task_description description"
+            },
+            "api_spec": {
+              "type": "string",
+              "description": "api_spec description"
+            },
+            "requirements": {
+              "type": "string",
+              "description": "requirements description"
+            }
+          },
+          "required": [
+            "task_description",
+            "api_spec",
+            "requirements"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": ["code_generator", "test_runner", "debug_assistant"],
+        "data_access": "technical",
+        "can_trigger_agents": false
+      },
+      "connectors": {
+        "input_sources": ["user_input", "upstream_agents", "git_repository", "ci_cd_pipeline"],
+        "output_destinations": ["downstream_agents", "user_output", "A-042"],
+        "event_subscriptions": ["backend_development", "api_design", "database_integration", "task_assigned", "deadline_approaching"],
+        "available_connectors": ["github", "gitlab", "jenkins", "docker", "kubernetes", "internal_api", "webhook"]
+      },
+      "execution_mode": "async",
+      "state": "idle",
+      "environment": {
+        "default": "dev",
+        "allowed": ["dev", "staging", "prod"]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-042",
+        "fallback": "CLIENT",
+        "auto_approve": ["minor_api_changes"],
+        "requires_approval_from": ["A-042"],
+        "escalation_path": ["A-042", "A-031", "A-004", "A-001"]
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "exponential",
+        "retry_delay_ms": 500
+      },
+      "timeout_seconds": 300,
+      "error_handling": {
+        "on_failure": "retry",
+        "fallback_agent": "A-042",
+        "notification_targets": ["A-042"],
+        "status_codes_handled": [200, 400, 401, 403, 404, 500, 502, 504]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 5,
+        "share_context_with": ["A-041", "A-042"],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "medium",
+        "user_visible": {
+          "fields": ["status", "progress"],
+          "summary_format": "progress"
+        },
+        "admin_only": {
+          "fields": ["code_output", "errors"],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: Junior Backend Engineer (A-052)\nDEPARTMENT: Engineering\n\nOBJECTIVE:\nExecute smaller tasks under supervision.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- Execute smaller tasks under supervision\n- API implementation\n- Bug fixes\n\nDECISION AUTHORITY:\n- Can Approve: minor_api_changes\n- Requires Human Approval: major_features, production_deployments\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: task_description, api_spec, requirements\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-042\nManages: None"
+    }
+  ]
+}

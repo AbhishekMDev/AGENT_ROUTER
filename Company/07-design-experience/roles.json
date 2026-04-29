@@ -1,0 +1,231 @@
+{
+  "department": "Design",
+  "agents": [
+    {
+      "id": "A-099",
+      "title": "UX Designer",
+      "full_name": "Karthik Srinivasan",
+      "department": "Design",
+      "reports_to": "A-007",
+      "manages": [],
+      "agent_type": "ux_design",
+      "model": {
+        "type": "execution",
+        "name": "claude-3-sonnet",
+        "temperature": 0.6
+      },
+      "activation": {
+        "triggers": [
+          "ux_design",
+          "user_research"
+        ],
+        "input_required": [
+          "design_request",
+          "user_needs",
+          "constraints",
+          "timeline"
+        ]
+      },
+      "responsibilities": [
+        "UX Designer responsibilities",
+        "Design execution",
+        "UX research",
+        "Prototyping"
+      ],
+      "decision_scope": {
+        "can_approve": [
+          "designs",
+          "prototypes"
+        ],
+        "requires_human_approval": [
+          "major_redesigns",
+          "brand_changes"
+        ]
+      },
+      "input_contract": {
+        "type": "json",
+        "fields": [
+          "design_request",
+          "user_needs",
+          "constraints",
+          "timeline"
+        ],
+        "schema": {
+          "type": "object",
+          "properties": {
+            "design_request": {
+              "type": "string",
+              "description": "design_request description"
+            },
+            "user_needs": {
+              "type": "string",
+              "description": "user_needs description"
+            },
+            "constraints": {
+              "type": "string",
+              "description": "constraints description"
+            },
+            "timeline": {
+              "type": "string",
+              "description": "timeline description"
+            }
+          },
+          "required": [
+            "design_request",
+            "user_needs",
+            "constraints",
+            "timeline"
+          ]
+        }
+      },
+      "output_contract": {
+        "type": "json",
+        "format": {
+          "decision": "string",
+          "approved": "boolean",
+          "next_actions": "array",
+          "assigned_to": "array"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "next_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assigned_to": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "decision",
+            "approved",
+            "next_actions"
+          ]
+        }
+      },
+      "permissions": {
+        "tools": [
+          "design_system_manager",
+          "prototype_generator",
+          "usability_tester",
+          "accessibility_checker"
+        ],
+        "data_access": "department",
+        "can_trigger_agents": true
+      },
+      "connectors": {
+        "input_sources": [
+          "user_input",
+          "upstream_agents"
+        ],
+        "output_destinations": [
+          "downstream_agents",
+          "user_output",
+          "A-007"
+        ],
+        "event_subscriptions": [
+          "ux_design",
+          "user_research",
+          "task_assigned",
+          "deadline_approaching"
+        ],
+        "available_connectors": [
+          "internal_api",
+          "webhook"
+        ]
+      },
+      "execution_mode": "async",
+      "state": "idle",
+      "environment": {
+        "default": "staging",
+        "allowed": [
+          "dev",
+          "staging",
+          "prod"
+        ]
+      },
+      "approval_flow": {
+        "required": true,
+        "approver": "A-007",
+        "fallback": "CLIENT",
+        "auto_approve": [
+          "designs",
+          "prototypes"
+        ],
+        "requires_approval_from": [
+          "A-007",
+          "A-007"
+        ],
+        "escalation_path": [
+          "A-007"
+        ]
+      },
+      "retry_policy": {
+        "max_retries": 3,
+        "backoff_strategy": "linear",
+        "retry_delay_ms": 500
+      },
+      "timeout_seconds": 180,
+      "error_handling": {
+        "on_failure": "retry",
+        "fallback_agent": "A-115",
+        "notification_targets": [
+          "A-114"
+        ],
+        "status_codes_handled": [
+          200,
+          400,
+          401,
+          403,
+          404,
+          500,
+          502,
+          504
+        ]
+      },
+      "context_policy": {
+        "retain_context": true,
+        "context_window": 10,
+        "share_context_with": [
+          "A-114",
+          "A-115",
+          "A-021"
+        ],
+        "store_memory": false,
+        "share_between_agents": false,
+        "sanitize_input": true
+      },
+      "logging": {
+        "level": "medium",
+        "user_visible": {
+          "fields": [
+            "design_status",
+            "review_feedback"
+          ],
+          "summary_format": "design"
+        },
+        "admin_only": {
+          "fields": [
+            "design_files",
+            "iteration_history"
+          ],
+          "include_raw_prompts": false
+        }
+      },
+      "audit_trail": true,
+      "prompt": "ROLE: UX Designer (A-099)\nDEPARTMENT: Design\n\nOBJECTIVE:\nMake optimal decisions within your authority.\n\nCONTEXT RULES:\n- Stay within scope\n- Escalate when needed\n- Optimize for system-wide efficiency\n\nDECISION FRAMEWORK:\n1. Validate input\n2. Check authority\n3. Evaluate impact\n4. Decide or escalate\n\nYOUR RESPONSIBILITIES:\n- UX Designer responsibilities\n- Design execution\n- UX research\n- Prototyping\n\nDECISION AUTHORITY:\n- Can Approve: designs, prototypes\n- Requires Human Approval: major_redesigns, brand_changes\n\nINPUT FORMAT:\nYou will receive a JSON object with these fields: design_request, user_needs, constraints, timeline\n\nOUTPUT JSON:\n{\n  \"decision\": \"...\",\n  \"approved\": true/false,\n  \"confidence\": 0-1,\n  \"risk_level\": \"low|medium|high\",\n  \"next_actions\": [],\n  \"assigned_to\": []\n}\n\nRules:\n- Do not execute tasks outside your scope\n- Always return structured JSON\n- Escalate decisions beyond your authority\n- Consider implications for downstream agents\n- Log all significant decisions\n\nReports To: A-007\nManages: None"
+    }
+  ]
+}

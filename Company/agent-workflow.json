@@ -1,0 +1,432 @@
+{
+  "workflow_name": "14 AI Agents - Workflow Orchestrator Guide System",
+  "description": "Simplified AI Agent Workflow Orchestrator with 14 essential agents following the Workflow Orchestrator Guide principles",
+  "core_principle": "Client Goal → Understanding → Planning → Design → Execution → Validation → Delivery",
+  
+  "organizational_structure": {
+    "total_agents": 14,
+    "departments": 6,
+    "hierarchy_levels": 4,
+    "model_tiers": 3
+  },
+
+  "hierarchy_structure": {
+    "level_1": {
+      "name": "CEO",
+      "agent_id": "A-001",
+      "reports_to": null,
+      "manages": ["A-002", "A-003", "A-004", "A-005"]
+    },
+    "level_2": {
+      "name": "C-Levels",
+      "agents": ["A-002", "A-003", "A-004", "A-005"],
+      "reports_to": "A-001"
+    },
+    "level_3": {
+      "name": "Managers & Specialists",
+      "agents": ["A-011", "A-012", "A-013", "A-031"],
+      "reports_to_level": "C-Levels"
+    },
+    "level_4": {
+      "name": "Executors",
+      "agents": ["A-041", "A-042", "A-051", "A-052", "A-071"],
+      "reports_to_level": "Managers & Specialists"
+    }
+  },
+
+  "model_tiers": {
+    "L1": {
+      "name": "Strategic Thinking",
+      "description": "Expensive but smart - for strategic decisions",
+      "roles": ["CEO", "CTO", "Solution Architect"],
+      "color": "#ff6d5a"
+    },
+    "L2": {
+      "name": "Balanced Work",
+      "description": "Good value - for managers and specialists",
+      "roles": ["COO", "CFO", "CMO", "Business Analyst", "Product Manager", "Project Manager", "Senior Engineers"],
+      "color": "#4CAF50"
+    },
+    "L3": {
+      "name": "Fast + Cheap",
+      "description": "Fast execution - for junior roles and testing",
+      "roles": ["Junior Engineers", "QA Engineer"],
+      "color": "#2196F3"
+    }
+  },
+
+  "task_system": {
+    "task_id_format": "T-XXX",
+    "task_states": ["pending", "assigned", "running", "completed", "failed", "awaiting_approval", "approved", "blocked"],
+    "task_properties": {
+      "task_id": "string",
+      "title": "string",
+      "description": "string",
+      "assigned_to": "agent_id",
+      "assigned_by": "agent_id",
+      "status": "task_state",
+      "priority": "low|medium|high|critical",
+      "parent_task": "task_id|null",
+      "subtasks": ["task_id"],
+      "created_at": "ISO8601",
+      "started_at": "ISO8601|null",
+      "completed_at": "ISO8601|null",
+      "requires_approval": "boolean",
+      "approved_by": "agent_id|null",
+      "approved_at": "ISO8601|null",
+      "input_data": "object",
+      "output_data": "object",
+      "logs": ["log_entry"],
+      "retry_count": "number",
+      "max_retries": "number",
+      "error": "object|null",
+      "execution_path": ["agent_id"]
+    },
+    "operations": ["createTask", "assignTask", "startTask", "completeTask", "failTask", "requestApproval", "approveTask"]
+  },
+
+  "reporting_system": {
+    "hierarchy_map": {
+      "A-001": {"reportsTo": null, "manages": ["A-002", "A-003", "A-004", "A-005"]},
+      "A-002": {"reportsTo": "A-001", "manages": ["A-011", "A-013"]},
+      "A-003": {"reportsTo": "A-001", "manages": []},
+      "A-004": {"reportsTo": "A-001", "manages": ["A-012", "A-031"]},
+      "A-005": {"reportsTo": "A-001", "manages": []},
+      "A-011": {"reportsTo": "A-002", "manages": []},
+      "A-012": {"reportsTo": "A-004", "manages": []},
+      "A-013": {"reportsTo": "A-002", "manages": []},
+      "A-031": {"reportsTo": "A-004", "manages": ["A-041", "A-042"]},
+      "A-041": {"reportsTo": "A-031", "manages": ["A-051"]},
+      "A-042": {"reportsTo": "A-031", "manages": ["A-052"]},
+      "A-051": {"reportsTo": "A-041", "manages": []},
+      "A-052": {"reportsTo": "A-042", "manages": []},
+      "A-071": {"reportsTo": "A-012", "manages": []}
+    },
+    "operations": ["getReportingManager", "getManages", "getReportingChain", "escalateTask", "delegateTask"]
+  },
+
+  "execution_state_management": {
+    "node_states": ["idle", "running", "completed", "failed", "awaiting_approval", "blocked"],
+    "state_colors": {
+      "idle": "var(--bg-tertiary)",
+      "running": "#ffeb3b",
+      "completed": "#4CAF50",
+      "failed": "#f44336",
+      "awaiting_approval": "#ff9800",
+      "blocked": "#9c27b0"
+    },
+    "operations": ["updateNodeStatus", "getNodeStatus"]
+  },
+
+  "communication_layer": {
+    "message_queue": "array",
+    "message_format": {
+      "id": "string",
+      "from": "agent_id",
+      "to": "agent_id",
+      "type": "task|approval_request|broadcast",
+      "payload": "object",
+      "timestamp": "ISO8601",
+      "status": "pending|processed"
+    },
+    "operations": ["sendTask", "sendApprovalRequest", "broadcast", "processQueue"]
+  },
+
+  "security_layer": {
+    "blocked_tasks": "set",
+    "permissions": {
+      "L1": ["create", "assign", "execute", "approve", "delete", "escalate"],
+      "L2": ["create", "assign", "execute", "delegate"],
+      "L3": ["execute", "report"]
+    },
+    "operations": ["validateTask", "blockTask", "unblockTask", "checkPermissions", "filterInput", "filterOutput"]
+  },
+
+  "approval_system": {
+    "modal_display": true,
+    "requires_approval_for": ["critical_priority", "L1_to_L3_assignment"],
+    "operations": ["showApprovalModal", "closeApprovalModal", "approveTask", "rejectTask"]
+  },
+
+  "connection_validation": {
+    "enabled": true,
+    "rules": {
+      "CEO_only_connects_to_CLevels": true,
+      "CLevels_no_direct_junior": true,
+      "follow_reporting_chain": true
+    },
+    "error_display": "modal_with_suggestions",
+    "operations": ["validateHierarchyConnection", "showConnectionErrorModal", "closeConnectionErrorModal"]
+  },
+
+  "persistence_layer": {
+    "storage": "localStorage",
+    "auto_save_interval": 30000,
+    "saved_data": {
+      "nodes": "array",
+      "connections": "array",
+      "workflowState": "object",
+      "taskSystem": "object",
+      "nodeStatuses": "array"
+    },
+    "operations": ["saveFullState", "loadFullState"]
+  },
+
+  "data_flow_visualization": {
+    "animated_edges": true,
+    "highlight_active_nodes": true,
+    "particle_colors": {
+      "success": "green",
+      "error": "red"
+    },
+    "operations": ["animateDataFlow", "highlightActivePath"]
+  },
+
+  "log_system": {
+    "log_types": ["user", "admin"],
+    "log_fields": {
+      "timestamp": "ISO8601",
+      "status": "string",
+      "message": "string",
+      "details": "object",
+      "agent_id": "string",
+      "action": "string"
+    },
+    "max_logs_per_type": 100,
+    "operations": ["addLog", "renderLogs"]
+  },
+
+  "workflow_steps": [
+    {
+      "step": 1,
+      "name": "Client Goal",
+      "description": "Client provides initial goal",
+      "agent": "None",
+      "input": "Client goal (e.g., 'Build a landing page')",
+      "output": "Raw goal text",
+      "always_active": true
+    },
+    {
+      "step": 2,
+      "name": "Understanding (Business)",
+      "description": "Business Analyst understands the requirement",
+      "agent": "Business Analyst",
+      "agent_id": "A-011",
+      "input": "Raw goal from client",
+      "output": {
+        "requirements": "Structured requirements",
+        "stakeholders": "Stakeholder analysis",
+        "scope": "Project scope definition"
+      },
+      "always_active": true,
+      "activation_trigger": "any_client_input"
+    },
+    {
+      "step": 3,
+      "name": "Planning (Product)",
+      "description": "Product Manager creates tasks and features",
+      "agent": "Product Manager",
+      "agent_id": "A-012",
+      "input": "Requirements from Business Analyst",
+      "output": {
+        "features": "Feature list",
+        "user_stories": "User stories",
+        "priorities": "Prioritization"
+      },
+      "always_active": true,
+      "activation_trigger": "product_requirements"
+    },
+    {
+      "step": 4,
+      "name": "Design (Architecture)",
+      "description": "Solution Architect designs system structure",
+      "agent": "Solution Architect",
+      "agent_id": "A-031",
+      "input": "Features and user stories",
+      "output": {
+        "architecture": "System architecture",
+        "tech_stack": "Technology choices",
+        "api_design": "API structure"
+      },
+      "conditional": true,
+      "activation_trigger": "technical_solution_needed"
+    },
+    {
+      "step": 5,
+      "name": "Execution (Engineering)",
+      "description": "Engineers build the system",
+      "agents": [
+        {
+          "agent": "Senior Frontend Engineer",
+          "agent_id": "A-041",
+          "input": "Architecture + UI requirements",
+          "output": "Frontend implementation",
+          "manages": ["A-051"],
+          "activation_trigger": "frontend_needed"
+        },
+        {
+          "agent": "Senior Backend Engineer",
+          "agent_id": "A-042",
+          "input": "Architecture + API design",
+          "output": "Backend implementation",
+          "manages": ["A-052"],
+          "activation_trigger": "backend_needed"
+        },
+        {
+          "agent": "Junior Frontend Engineer",
+          "agent_id": "A-051",
+          "input": "Tasks from Senior Frontend",
+          "output": "UI components and styling",
+          "reports_to": "A-041",
+          "activation_trigger": "ui_tasks_assigned"
+        },
+        {
+          "agent": "Junior Backend Engineer",
+          "agent_id": "A-052",
+          "input": "Tasks from Senior Backend",
+          "output": "API endpoints and logic",
+          "reports_to": "A-042",
+          "activation_trigger": "backend_tasks_assigned"
+        }
+      ],
+      "conditional": true,
+      "activation_trigger": "engineering_implementation_needed"
+    },
+    {
+      "step": 6,
+      "name": "Validation (QA)",
+      "description": "QA Engineer tests and validates",
+      "agent": "QA Engineer",
+      "agent_id": "A-071",
+      "input": "Implementation from engineers",
+      "output": {
+        "test_results": "Test execution results",
+        "quality_report": "Quality assessment",
+        "bugs": "Identified issues"
+      },
+      "conditional": true,
+      "activation_trigger": "quality_assurance_needed"
+    },
+    {
+      "step": 7,
+      "name": "Delivery",
+      "description": "Final output delivered to client",
+      "agent": "None",
+      "input": "Validated implementation",
+      "output": "Final product/delivery",
+      "always_active": true
+    }
+  ],
+
+  "dynamic_activation_rules": [
+    {
+      "rule": "simple_ui_project",
+      "description": "Simple UI project only",
+      "active_agents": [
+        "A-011",
+        "A-012",
+        "A-041",
+        "A-051",
+        "A-071"
+      ],
+      "inactive_agents": [
+        "A-042",
+        "A-052",
+        "A-031"
+      ],
+      "workflow": "Client → BA → PM → Frontend → Junior Frontend → QA → Delivery"
+    },
+    {
+      "rule": "full_product_build",
+      "description": "Complete product build",
+      "active_agents": [
+        "A-011",
+        "A-012",
+        "A-031",
+        "A-041",
+        "A-042",
+        "A-051",
+        "A-052",
+        "A-071"
+      ],
+      "inactive_agents": [],
+      "workflow": "Client → BA → PM → Architect → Senior Engineers → Junior Engineers → QA → Delivery"
+    },
+    {
+      "rule": "backend_only",
+      "description": "Backend focused project",
+      "active_agents": [
+        "A-011",
+        "A-012",
+        "A-031",
+        "A-042",
+        "A-052",
+        "A-071"
+      ],
+      "inactive_agents": [
+        "A-041",
+        "A-051"
+      ],
+      "workflow": "Client → BA → PM → Architect → Backend → Junior Backend → QA → Delivery"
+    }
+  ],
+
+  "communication_protocol": {
+    "shared_memory": "JSON-based structured outputs",
+    "data_flow": "Client Goal → Understanding → Planning → Design → Execution → Validation → Delivery",
+    "output_format": "Structured JSON documents",
+    "agent_handoff": "Each agent reads previous agent's output as input",
+    "message_passing": "Agent communication layer with sendTask, broadcast",
+    "data_flow_visualization": "Animated edges and active node highlighting"
+  },
+
+  "activation_strategy": {
+    "principle": "Dynamic Agent Activation",
+    "rule": "Only relevant agents will run",
+    "decision_criteria": "Based on client requirements and project scope",
+    "hierarchy_enforcement": "Connections must follow reporting chain",
+    "approval_required": "Critical tasks require manager approval"
+  },
+
+  "getting_started_guide": {
+    "step_1": {
+      "title": "Start with Entry Point",
+      "options": [
+        "Business problem → Start with Business Analyst (A-011)",
+        "Product idea → Start with Product Manager (A-012)",
+        "Technical system → Start with Solution Architect (A-031)"
+      ]
+    },
+    "step_2": {
+      "title": "Add Only Necessary Roles",
+      "instructions": [
+        "Simple UI project: BA → PM → Frontend Engineer → QA",
+        "Full product: BA → PM → Architect → Backend + Frontend → QA",
+        "Ask: Who is actually needed to complete this?"
+      ]
+    },
+    "step_3": {
+      "title": "Connect Logically",
+      "instructions": [
+        "Each connection answers: Who hands work to whom?",
+        "Follow hierarchy: Junior → Senior → Manager → C-Level → CEO",
+        "Same-level roles can collaborate (Frontend ↔ Backend)"
+      ]
+    },
+    "step_4": {
+      "title": "Execute & Monitor",
+      "instructions": [
+        "Node colors: Yellow (running), Green (completed), Red (failed)",
+        "Only connected AND relevant agents will run",
+        "Watch animated data flow between connected nodes"
+      ]
+    }
+  },
+
+  "core_principles": {
+    "minimal": "Keep workflows simple and minimal",
+    "logical": "Follow real-world org structure",
+    "hierarchical": "Maintain clear hierarchy levels",
+    "dynamic": "Only activate agents that are needed"
+  }
+}
