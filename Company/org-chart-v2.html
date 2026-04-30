@@ -589,14 +589,15 @@
         .sidebar {
             position: fixed;
             left: 0;
-            top: 106px;
+            top: 100px;
             bottom: 0;
             width: 280px;
             background: var(--bg-secondary);
             border-right: 1px solid var(--border-primary);
             overflow-y: auto;
-            z-index: 100;
+            z-index: 1010;
             transition: transform 0.3s ease;
+            padding-bottom: 20px;
         }
 
         .sidebar.collapsed {
@@ -756,9 +757,19 @@
             overflow: auto;
             margin-left: 280px;
             margin-top: 122px;
-            background: 
+            background:
                 radial-gradient(circle at 1px 1px, #333 1px, transparent 0);
             background-size: 20px 20px;
+            cursor: grab;
+            overscroll-behavior: contain;
+        }
+
+        .workflow-container:active {
+            cursor: grabbing;
+        }
+
+        .workflow-container.panning {
+            cursor: grabbing;
         }
 
         .workflow-canvas {
@@ -923,8 +934,8 @@
             cursor: crosshair;
         }
 
-        .node-control-btn.connect {
-            background: #4CAF50;
+        .node-control-btn.delete {
+            background: #ff6d5a;
             color: var(--text-primary);
         }
 
@@ -933,9 +944,78 @@
             color: var(--text-primary);
         }
 
-        .node-control-btn.delete {
-            background: #ff6d5a;
+        /* Three-dot menu button */
+        .node-menu-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .node-menu-btn:hover {
+            background: var(--bg-quaternary);
             color: var(--text-primary);
+        }
+
+        /* Node context menu */
+        .node-context-menu {
+            position: absolute;
+            top: 30px;
+            right: 8px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-primary);
+            border-radius: 6px;
+            box-shadow: 0 4px 12px var(--shadow);
+            min-width: 140px;
+            z-index: 100;
+            display: none;
+            overflow: hidden;
+        }
+
+        .node-context-menu.show {
+            display: block;
+        }
+
+        .node-context-menu-item {
+            padding: 8px 12px;
+            font-size: 0.8em;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s ease;
+        }
+
+        .node-context-menu-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .node-context-menu-item.danger {
+            color: var(--danger);
+        }
+
+        .node-context-menu-item.danger:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .node-context-menu-divider {
+            height: 1px;
+            background: var(--border-primary);
+            margin: 4px 0;
         }
 
         /* n8n-style connection points */
@@ -4416,6 +4496,7 @@
             drawConnections();
             hideConnectionSuggestions();
             addLog('user', 'success', `Connected ${fromTitle} to ${toTitle}`);
+            markUnsaved();
         }
 
         function validateHierarchyConnection(fromAgentId, toAgentId, fromTitle, toTitle, fromNode, toNode) {
@@ -5047,12 +5128,16 @@
         }
 
         // ===== NEW FEATURE: Auto-Save =====
+        // DISABLED: Auto-save is now disabled to prevent continuous saving
+        // User must explicitly save using the Save button
         function enableAutoSave() {
-            setInterval(() => {
-                if (!workflowState.isDraft) {
-                    saveWorkflow();
-                }
-            }, 30000); // Auto-save every 30 seconds
+            // Auto-save disabled - manual save only
+            console.log('Auto-save is disabled. Use the Save button to save workflow.');
+            // setInterval(() => {
+            //     if (!workflowState.isDraft) {
+            //         saveWorkflow();
+            //     }
+            // }, 30000); // Auto-save every 30 seconds - DISABLED
         }
 
         // ===== NEW FEATURE: Data Validation =====
@@ -5783,6 +5868,7 @@
             'CIO Agent': { maxConnections: 6, canConnectTo: ['all'] },
             'Strategy Officer': { maxConnections: 5, canConnectTo: ['all'] },
             'Legal Officer': { maxConnections: 3, canConnectTo: ['executive', 'management', 'legal'] },
+            'CLO Agent': { maxConnections: 8, canConnectTo: ['all'] },
 
             // Management roles - can connect to executive and their department
             'Business Analyst': { maxConnections: 5, canConnectTo: ['executive', 'management', 'business', 'data'] },
@@ -7148,6 +7234,13 @@
             const imageUrl = getImagePath('John Smith');
             node.innerHTML = `
                 <div class="node-status active"></div>
+                <button class="node-menu-btn" onclick="toggleNodeMenu('node-0', event)">⋮</button>
+                <div class="node-context-menu" id="menu-node-0">
+                    <div class="node-context-menu-item" onclick="openEditModal('node-0'); closeNodeMenu('node-0')">Edit Profile</div>
+                    <div class="node-context-menu-item" onclick="startConnect('node-0'); closeNodeMenu('node-0')">Connect</div>
+                    <div class="node-context-menu-divider"></div>
+                    <div class="node-context-menu-item danger" onclick="shutdownNode('node-0'); closeNodeMenu('node-0')">Shutdown</div>
+                </div>
                 <div class="node-controls">
                     <button class="node-control-btn connect" onclick="startConnect('node-0')">+</button>
                     <button class="node-control-btn delete" onclick="deleteNode('node-0')">×</button>
@@ -7175,6 +7268,13 @@
             const imageUrl = role.imageUrl || getImagePath(role.fullName);
             node.innerHTML = `
                 <div class="node-status active"></div>
+                <button class="node-menu-btn" onclick="toggleNodeMenu('${nodeId}', event)">⋮</button>
+                <div class="node-context-menu" id="menu-${nodeId}">
+                    <div class="node-context-menu-item" onclick="openEditModal('${nodeId}'); closeNodeMenu('${nodeId}')">Edit Profile</div>
+                    <div class="node-context-menu-item" onclick="startConnect('${nodeId}'); closeNodeMenu('${nodeId}')">Connect</div>
+                    <div class="node-context-menu-divider"></div>
+                    <div class="node-context-menu-item danger" onclick="shutdownNode('${nodeId}'); closeNodeMenu('${nodeId}')">Shutdown</div>
+                </div>
                 <div class="node-controls">
                     <button class="node-control-btn connect" onclick="startConnect('${nodeId}')">+</button>
                     <button class="node-control-btn delete" onclick="deleteNode('${nodeId}')">×</button>
@@ -7232,6 +7332,13 @@
             node.style.top = y + 'px';
             node.innerHTML = `
                 <div class="node-status active"></div>
+                <button class="node-menu-btn" onclick="toggleNodeMenu('${nodeId}', event)">⋮</button>
+                <div class="node-context-menu" id="menu-${nodeId}">
+                    <div class="node-context-menu-item" onclick="openEditModal('${nodeId}'); closeNodeMenu('${nodeId}')">Edit Profile</div>
+                    <div class="node-context-menu-item" onclick="startConnect('${nodeId}'); closeNodeMenu('${nodeId}')">Connect</div>
+                    <div class="node-context-menu-divider"></div>
+                    <div class="node-context-menu-item danger" onclick="shutdownNode('${nodeId}'); closeNodeMenu('${nodeId}')">Shutdown</div>
+                </div>
                 <div class="node-controls">
                     <button class="node-control-btn connect" onclick="startConnect('${nodeId}')">+</button>
                     <button class="node-control-btn delete" onclick="deleteNode('${nodeId}')">×</button>
@@ -7293,6 +7400,7 @@
                 connections: connections
             };
             localStorage.setItem('orgChartWorkflow', JSON.stringify(workflowData));
+            clearUnsaved();
             alert('Workflow saved successfully!');
         }
 
@@ -7582,9 +7690,9 @@
             const container = document.getElementById('nodesContainer');
             const node = createNode(role, layer, icon, x, y);
             container.appendChild(node);
-            
+
             const agentId = role.agent_id || generateAgentId(role.filter || 'GEN');
-            
+
             nodes.push({
                 element: node,
                 x,
@@ -7599,6 +7707,7 @@
                 agentId: agentId,
                 agent_id: agentId
             });
+            markUnsaved();
         }
 
         // Start connection mode - drag to connect line interface 
@@ -7711,12 +7820,73 @@
             if (nodeIndex > -1) {
                 nodes[nodeIndex].element.remove();
                 nodes.splice(nodeIndex, 1);
-                
+
                 // Remove connections
                 connections = connections.filter(c => c.from !== nodeId && c.to !== nodeId);
                 drawConnections();
+                markUnsaved();
             }
         }
+
+        // Toggle node context menu (three-dot menu)
+        function toggleNodeMenu(nodeId, event) {
+            event.stopPropagation();
+            closeAllNodeMenus();
+            const menu = document.getElementById(`menu-${nodeId}`);
+            if (menu) {
+                menu.classList.add('show');
+            }
+        }
+
+        // Close specific node menu
+        function closeNodeMenu(nodeId) {
+            const menu = document.getElementById(`menu-${nodeId}`);
+            if (menu) {
+                menu.classList.remove('show');
+            }
+        }
+
+        // Close all node menus
+        function closeAllNodeMenus() {
+            document.querySelectorAll('.node-context-menu').forEach(menu => {
+                menu.classList.remove('show');
+            });
+        }
+
+        // Shutdown node - stop all data transmission
+        function shutdownNode(nodeId) {
+            const node = nodes.find(n => n.id === nodeId);
+            if (!node) return;
+
+            // Update node status to shutdown
+            const statusEl = node.element.querySelector('.node-status');
+            if (statusEl) {
+                statusEl.classList.remove('active', 'pending', 'error');
+                statusEl.classList.add('shutdown');
+                statusEl.style.background = '#666';
+            }
+
+            // Mark node as shutdown
+            node.isShutdown = true;
+            node.shutdownAt = new Date().toISOString();
+
+            // Log the shutdown
+            addLog('admin', 'error', `Node ${nodeId} has been shut down. No data will be transmitted.`);
+
+            // Show toast notification
+            showToast('⛔', 'Node shut down. Data transmission stopped.');
+
+            // Update connections to show this node is disconnected
+            drawConnections();
+            markUnsaved();
+        }
+
+        // Close menus when clicking elsewhere
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.node-menu-btn') && !e.target.closest('.node-context-menu')) {
+                closeAllNodeMenus();
+            }
+        });
 
         // Open edit modal
         function openEditModal(nodeId) {
@@ -8297,15 +8467,34 @@
 
                 if (!fromNode || !toNode) return;
 
+                // Skip drawing connections for shutdown nodes
+                if (fromNode.isShutdown || toNode.isShutdown) return;
+
                 const fromRect = fromNode.element.getBoundingClientRect();
                 const toRect = toNode.element.getBoundingClientRect();
                 const canvasRect = workflowCanvas.getBoundingClientRect();
 
-                // n8n style: connect from output point (right) to input point (left)
-                const fromX = fromRect.right - canvasRect.left;
-                const fromY = fromRect.top - canvasRect.top + fromRect.height / 2;
-                const toX = toRect.left - canvasRect.left;
-                const toY = toRect.top - canvasRect.top + toRect.height / 2;
+                // Get connection points
+                const fromOutputPoint = fromNode.element.querySelector('.connection-point.output');
+                const toInputPoint = toNode.element.querySelector('.connection-point.input');
+
+                let fromX, fromY, toX, toY;
+
+                if (fromOutputPoint && toInputPoint) {
+                    // Use actual connection points for proper line attachment
+                    const fromPointRect = fromOutputPoint.getBoundingClientRect();
+                    const toPointRect = toInputPoint.getBoundingClientRect();
+                    fromX = fromPointRect.left + fromPointRect.width / 2 - canvasRect.left;
+                    fromY = fromPointRect.top + fromPointRect.height / 2 - canvasRect.top;
+                    toX = toPointRect.left + toPointRect.width / 2 - canvasRect.left;
+                    toY = toPointRect.top + toPointRect.height / 2 - canvasRect.top;
+                } else {
+                    // Fallback to node edges if connection points not found
+                    fromX = fromRect.right - canvasRect.left;
+                    fromY = fromRect.top - canvasRect.top + fromRect.height / 2;
+                    toX = toRect.left - canvasRect.left;
+                    toY = toRect.top - canvasRect.top + toRect.height / 2;
+                }
 
                 // Create bezier curve path
                 const dx = Math.abs(toX - fromX);
@@ -8558,7 +8747,11 @@
                 nodes = [];
                 connections = [];
                 nodeIdCounter = 0;
+                // Clear all connection lines from SVG
+                const svg = document.getElementById('svgConnections');
+                if (svg) svg.innerHTML = '';
                 renderCEO();
+                drawConnections();
                 showToast('🧹', 'Canvas cleared');
             }
         }
@@ -9051,11 +9244,42 @@
             }).join('');
         }
 
+        // Track unsaved changes
+        let hasUnsavedChanges = false;
+        let initialWorkflowState = '';
+
+        function markUnsaved() {
+            hasUnsavedChanges = true;
+        }
+
+        function clearUnsaved() {
+            hasUnsavedChanges = false;
+            initialWorkflowState = JSON.stringify({ nodes, connections });
+        }
+
+        // Check if there are unsaved changes
+        function checkUnsavedChanges() {
+            if (!hasUnsavedChanges) return false;
+            const currentState = JSON.stringify({ nodes, connections });
+            return currentState !== initialWorkflowState;
+        }
+
+        // Unsaved changes warning before leaving page
+        window.addEventListener('beforeunload', (e) => {
+            if (checkUnsavedChanges()) {
+                e.preventDefault();
+                e.returnValue = 'You have unsaved changes. Do you want to save before exiting?';
+                return e.returnValue;
+            }
+        });
+
         // Initialize on load
         document.addEventListener('DOMContentLoaded', () => {
             loadTheme();
             loadWorkflowMeta();
             init();
+            // Store initial state for unsaved changes detection
+            initialWorkflowState = JSON.stringify({ nodes, connections });
         });
     </script>
 
