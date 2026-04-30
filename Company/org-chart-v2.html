@@ -282,6 +282,17 @@
             flex-shrink: 0;
         }
 
+        .dropdown-item .shortcut {
+            margin-left: auto;
+            color: var(--text-secondary);
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+
+        .dropdown-item:hover .shortcut {
+            opacity: 1;
+        }
+
         .dropdown-item .icon-purple { color: #a855f7; }
         .dropdown-item .icon-blue { color: #3b82f6; }
         .dropdown-item .icon-accent { color: var(--accent); }
@@ -2614,10 +2625,51 @@
                     </button>
                 </div>
             </div>
-            <div class="zoom-controls" style="margin-left: 8px;">
-                <button class="zoom-btn" onclick="zoomIn()">+</button>
-                <button class="zoom-btn" onclick="zoomOut()">-</button>
-                <button class="zoom-btn" onclick="resetZoom()">⟲</button>
+            <div class="header-dropdown" style="margin-left: 8px;">
+                <button class="action-btn" onclick="toggleDropdown('zoomMenu')">Zoom ▾</button>
+                <div class="header-dropdown-menu" id="zoomMenu">
+                    <button class="dropdown-item" onclick="zoomIn()">
+                        <span>Zoom in</span>
+                        <span class="shortcut">⌘ +</span>
+                    </button>
+                    <button class="dropdown-item" onclick="zoomOut()">
+                        <span>Zoom out</span>
+                        <span class="shortcut">⌘ -</span>
+                    </button>
+                    <button class="dropdown-item" onclick="zoomToFit()">
+                        <span>Zoom to fit</span>
+                        <span class="shortcut">⌥ 1</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" onclick="zoomTo50()">
+                        <span>Zoom to 50%</span>
+                    </button>
+                    <button class="dropdown-item" onclick="resetZoom()">
+                        <span>Zoom to 100%</span>
+                        <span class="shortcut">⌘ 0</span>
+                    </button>
+                    <button class="dropdown-item" onclick="zoomTo200()">
+                        <span>Zoom to 200%</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" onclick="autoLayoutLeftRight()">
+                        <span>Auto layout (left to right)</span>
+                        <span class="shortcut">⌘ ⇧ Y</span>
+                    </button>
+                    <button class="dropdown-item" onclick="autoLayoutTopBottom()">
+                        <span>Auto layout (top to bottom)</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" onclick="zoomIn()">
+                        <span>+</span>
+                    </button>
+                    <button class="dropdown-item" onclick="zoomOut()">
+                        <span>-</span>
+                    </button>
+                    <button class="dropdown-item" onclick="resetZoom()">
+                        <span>⟲</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -8540,6 +8592,71 @@
         function resetZoom() {
             zoom = 1;
             applyZoom();
+        }
+
+        function zoomTo50() {
+            zoom = 0.5;
+            applyZoom();
+        }
+
+        function zoomTo200() {
+            zoom = 2;
+            applyZoom();
+        }
+
+        function zoomToFit() {
+            zoom = 1;
+            offset = { x: 0, y: 0 };
+            applyZoom();
+            applyOffset();
+        }
+
+        function autoLayoutLeftRight() {
+            // Simple left-to-right layout
+            const levels = {};
+            nodes.forEach(node => {
+                if (!levels[node.level]) levels[node.level] = [];
+                levels[node.level].push(node);
+            });
+            
+            const levelKeys = Object.keys(levels).sort((a, b) => parseInt(a) - parseInt(b));
+            let xOffset = 50;
+            
+            levelKeys.forEach(levelKey => {
+                const levelNodes = levels[levelKey];
+                const yOffset = 50;
+                levelNodes.forEach((node, index) => {
+                    node.x = xOffset;
+                    node.y = yOffset + (index * 150);
+                });
+                xOffset += 250;
+            });
+            
+            renderNodes();
+        }
+
+        function autoLayoutTopBottom() {
+            // Simple top-to-bottom layout
+            const levels = {};
+            nodes.forEach(node => {
+                if (!levels[node.level]) levels[node.level] = [];
+                levels[node.level].push(node);
+            });
+            
+            const levelKeys = Object.keys(levels).sort((a, b) => parseInt(a) - parseInt(b));
+            let yOffset = 50;
+            
+            levelKeys.forEach(levelKey => {
+                const levelNodes = levels[levelKey];
+                const xOffset = 50;
+                levelNodes.forEach((node, index) => {
+                    node.x = xOffset + (index * 200);
+                    node.y = yOffset;
+                });
+                yOffset += 200;
+            });
+            
+            renderNodes();
         }
 
         function applyZoom() {
