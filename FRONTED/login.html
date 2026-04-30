@@ -374,6 +374,11 @@ form.addEventListener('submit', async (e) => {
     const data = await response.json();
     
     if (data.success) {
+      // Store user name for profile prompt
+      if (data.data && data.data.user) {
+        const fullName = (data.data.user.firstName || '') + (data.data.user.lastName ? ' ' + data.data.user.lastName : '');
+        sessionStorage.setItem('loggedInUserName', fullName.trim());
+      }
       showSuccess('Login successful! Redirecting...');
       setTimeout(() => {
         window.location.href = 'profile.html';

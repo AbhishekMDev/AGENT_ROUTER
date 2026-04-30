@@ -4117,6 +4117,11 @@
 
             setSpeed(config.speed);
             document.getElementById('configPanel').classList.add('active');
+
+            // Auto-collapse sidebar to prevent overlap
+            if (!sidebarCollapsed) {
+                toggleSidebar();
+            }
         }
 
         function closeConfigPanel() {
@@ -7743,6 +7748,11 @@
 
             // Show profile view by default
             showProfileView();
+
+            // Auto-collapse sidebar to prevent overlap
+            if (!sidebarCollapsed) {
+                toggleSidebar();
+            }
 
             // Show modal
             document.getElementById('editModal').classList.add('active');
