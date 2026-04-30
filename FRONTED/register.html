@@ -503,6 +503,9 @@ form.addEventListener('submit', async (e) => {
     const data = await response.json();
     
     if (data.success) {
+      // Mark as new registration for profile prompt
+      sessionStorage.setItem('newRegistration', 'true');
+      sessionStorage.setItem('newUserName', firstName);
       // Show OTP for development (in production, this would be sent via email)
       if (data.otp) {
         showSuccess(`Account created! Your OTP is: ${data.otp}. Please verify your email.`);

@@ -135,7 +135,7 @@
     
     .danger-zone {
       border: 1px solid rgba(239, 68, 68, 0.3);
-      background: rgba(239, 68, 68, 0.05);
+      background: rgba(239, 68, 68, 0.15);
     }
     
     .danger-zone .section-title {
@@ -231,6 +231,98 @@
       width: 48px;
       height: 48px;
       margin: 0 auto 16px;
+    }
+
+    .profile-prompt-card {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 320px;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      z-index: 1000;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(34, 197, 94, 0.1);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .profile-prompt-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .profile-prompt-card .prompt-dismiss {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .profile-prompt-card .prompt-dismiss:hover {
+      color: #f8fafc;
+    }
+
+    .profile-prompt-card .prompt-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+
+    .profile-prompt-card .prompt-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .profile-prompt-card .prompt-title span {
+      color: #22c55e;
+    }
+
+    .profile-prompt-card .prompt-message {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .profile-prompt-card .prompt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    }
+
+    .profile-prompt-card .prompt-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
     }
   </style>
 </head>
@@ -406,10 +498,10 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
           </svg>
           
-          <h3 class="text-xl font-bold text-red-400 mb-3">Irreversible Account Actions</h3>
+          <h3 class="text-xl font-bold text-red-400 mb-3">Permanent Account Deletion</h3>
           
           <p class="text-gray-300 mb-6 max-w-md mx-auto">
-            Once you delete your account, there is no going back. Please be certain. All your projects, data, and team memberships will be permanently removed within 30 days.
+            Once your account is deleted, all your projects, data, and team memberships will be permanently removed within 30 days. This action cannot be reversed.
           </p>
           
           <button type="button" class="btn-danger" id="deleteAccountBtn">
@@ -420,6 +512,18 @@
 
     </div>
   </section>
+
+  <!-- Profile Completion Prompt Card -->
+  <div class="profile-prompt-card" id="profilePromptCard">
+    <button class="prompt-dismiss" id="promptDismiss">&times;</button>
+    <div class="prompt-icon">😮</div>
+    <div class="prompt-title">Uh-oh, <span id="promptUserName">there!</span></div>
+    <div class="prompt-message">We noticed you haven't finished your profile yet! Don't miss out on the fun – let's add a bit of personality to your profile.</div>
+    <button class="prompt-btn" id="promptActionBtn">
+      Let's go
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
 
   <!-- Copyright Footer -->
   <footer class="text-center py-4 mt-auto">
@@ -582,6 +686,52 @@
         notification.style.display = 'none';
       }, 5000);
     }
+
+    // Profile Completion Prompt Card
+    const profilePromptCard = document.getElementById('profilePromptCard');
+    const promptDismiss = document.getElementById('promptDismiss');
+    const promptActionBtn = document.getElementById('promptActionBtn');
+    const promptUserName = document.getElementById('promptUserName');
+
+    // Show prompt if user just completed registration/onboarding
+    const isNewUser = localStorage.getItem('onboardingData') || sessionStorage.getItem('newRegistration');
+    const promptDismissed = sessionStorage.getItem('profilePromptDismissed');
+
+    if (isNewUser && !promptDismissed) {
+      // Try to get user's name from onboarding data or form
+      try {
+        const onboardingData = JSON.parse(localStorage.getItem('onboardingData') || '{}');
+        const nameInput = document.getElementById('name');
+        const userName = sessionStorage.getItem('loggedInUserName') || sessionStorage.getItem('newUserName') || nameInput?.value || onboardingData.firstName || '';
+        if (userName) {
+          promptUserName.textContent = userName + '!';
+        }
+      } catch (e) {
+        // Keep default "there!"
+      }
+
+      // Show card with delay for smooth entrance
+      setTimeout(() => {
+        profilePromptCard.classList.add('visible');
+      }, 1500);
+    }
+
+    // Dismiss card
+    promptDismiss.addEventListener('click', () => {
+      profilePromptCard.classList.remove('visible');
+      sessionStorage.setItem('profilePromptDismissed', 'true');
+    });
+
+    // "Let's go" button scrolls to profile form
+    promptActionBtn.addEventListener('click', () => {
+      profilePromptCard.classList.remove('visible');
+      sessionStorage.setItem('profilePromptDismissed', 'true');
+      document.getElementById('profileForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Focus the name input
+      setTimeout(() => {
+        document.getElementById('name').focus();
+      }, 600);
+    });
   </script>
 </body>
 </html>
