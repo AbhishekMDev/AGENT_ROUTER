@@ -282,6 +282,17 @@
             flex-shrink: 0;
         }
 
+        .dropdown-item .shortcut {
+            margin-left: auto;
+            color: var(--text-secondary);
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+
+        .dropdown-item:hover .shortcut {
+            opacity: 1;
+        }
+
         .dropdown-item .icon-purple { color: #a855f7; }
         .dropdown-item .icon-blue { color: #3b82f6; }
         .dropdown-item .icon-accent { color: var(--accent); }
@@ -619,6 +630,43 @@
             color: var(--text-primary);
             font-size: 0.9em;
             font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            user-select: none;
+            transition: color 0.2s ease;
+        }
+        
+        .sidebar-title:hover {
+            color: var(--accent);
+        }
+        
+        .sidebar-title::after {
+            content: '▾';
+            font-size: 0.8em;
+            transition: transform 0.2s ease;
+            color: var(--text-secondary);
+        }
+        
+        .sidebar-title.collapsed::after {
+            transform: rotate(-90deg);
+        }
+        
+        .sidebar-section .node-palette {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .sidebar-section.collapsed .node-palette {
+            max-height: 0;
+            opacity: 0;
+        }
+        
+        .sidebar-section:not(.collapsed) .node-palette {
+            max-height: 1000px;
+            opacity: 1;
             margin-bottom: 12px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -2577,10 +2625,51 @@
                     </button>
                 </div>
             </div>
-            <div class="zoom-controls" style="margin-left: 8px;">
-                <button class="zoom-btn" onclick="zoomIn()">+</button>
-                <button class="zoom-btn" onclick="zoomOut()">-</button>
-                <button class="zoom-btn" onclick="resetZoom()">⟲</button>
+            <div class="header-dropdown" style="margin-left: 8px;">
+                <button class="action-btn" onclick="toggleDropdown('zoomMenu')">Zoom ▾</button>
+                <div class="header-dropdown-menu" id="zoomMenu">
+                    <button class="dropdown-item" onclick="zoomIn()">
+                        <span>Zoom in</span>
+                        <span class="shortcut">⌘ +</span>
+                    </button>
+                    <button class="dropdown-item" onclick="zoomOut()">
+                        <span>Zoom out</span>
+                        <span class="shortcut">⌘ -</span>
+                    </button>
+                    <button class="dropdown-item" onclick="zoomToFit()">
+                        <span>Zoom to fit</span>
+                        <span class="shortcut">⌥ 1</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" onclick="zoomTo50()">
+                        <span>Zoom to 50%</span>
+                    </button>
+                    <button class="dropdown-item" onclick="resetZoom()">
+                        <span>Zoom to 100%</span>
+                        <span class="shortcut">⌘ 0</span>
+                    </button>
+                    <button class="dropdown-item" onclick="zoomTo200()">
+                        <span>Zoom to 200%</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" onclick="autoLayoutLeftRight()">
+                        <span>Auto layout (left to right)</span>
+                        <span class="shortcut">⌘ ⇧ Y</span>
+                    </button>
+                    <button class="dropdown-item" onclick="autoLayoutTopBottom()">
+                        <span>Auto layout (top to bottom)</span>
+                    </button>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item" onclick="zoomIn()">
+                        <span>+</span>
+                    </button>
+                    <button class="dropdown-item" onclick="zoomOut()">
+                        <span>-</span>
+                    </button>
+                    <button class="dropdown-item" onclick="resetZoom()">
+                        <span>⟲</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -2593,7 +2682,7 @@
 
     <div class="sidebar" id="sidebar">
         <div class="sidebar-section">
-            <div class="sidebar-title">Departments</div>
+            <div class="sidebar-title" onclick="toggleSidebarSection(this)">Departments</div>
             <div class="node-palette">
                 <div class="palette-item" draggable="true" data-department="executive">
                     <div class="palette-name">Executive</div>
@@ -2635,14 +2724,14 @@
         </div>
 
         <div class="sidebar-section">
-            <div class="sidebar-title">Agents</div>
+            <div class="sidebar-title" onclick="toggleSidebarSection(this)">Agents</div>
             <div class="node-palette" id="agentPalette">
                 <!-- Agents will be populated by JS based on selected department -->
             </div>
         </div>
 
         <div class="sidebar-section">
-            <div class="sidebar-title">Nodes</div>
+            <div class="sidebar-title" onclick="toggleSidebarSection(this)">Nodes</div>
             <div class="node-palette" id="utilityNodePalette">
                 <div class="palette-item utility-palette-item" draggable="true" data-utility="json-extractor">
                     <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
@@ -2683,6 +2772,30 @@
                 <div class="palette-item utility-palette-item" draggable="true" data-utility="data-table">
                     <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg></div>
                     <div class="palette-name">Data Table</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="message-received">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><polyline points="12 7 12 11"/><line x1="12" y1="15" x2="12.01" y2="15"/></svg></div>
+                    <div class="palette-name">Message Received</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="error-handler">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+                    <div class="palette-name">Error Handler</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="remove-duplicates">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8" y="14" width="7" height="7" rx="1"/><line x1="18" y1="14" x2="22" y2="18"/><line x1="22" y1="14" x2="18" y2="18"/></svg></div>
+                    <div class="palette-name">Remove Duplicates</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="prompt-extractor">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/><polyline points="4 11 2 13 4 15"/></svg></div>
+                    <div class="palette-name">Prompt Extractor</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="queue">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+                    <div class="palette-name">Queue</div>
+                </div>
+                <div class="palette-item utility-palette-item" draggable="true" data-utility="cache">
+                    <div class="palette-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+                    <div class="palette-name">Cache</div>
                 </div>
             </div>
         </div>
@@ -3553,6 +3666,36 @@
                 name: 'Data Table',
                 description: 'Provides persistent storage across workflow executions.',
                 icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>`
+            },
+            'message-received': {
+                name: 'Message Received',
+                description: 'Triggers the workflow when a new message is received from a user, system, or external source. Captures payload and starts execution.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><polyline points="12 7 12 11"/><line x1="12" y1="15" x2="12.01" y2="15"/></svg>`
+            },
+            'error-handler': {
+                name: 'Error Handler',
+                description: 'Central node that catches, processes, and manages errors from any part of the workflow. Prevents crash and routes to fallback logic.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`
+            },
+            'remove-duplicates': {
+                name: 'Remove Duplicates',
+                description: 'Detects and removes duplicate items from the data stream, ensuring only unique entries pass through.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8" y="14" width="7" height="7" rx="1"/><line x1="18" y1="14" x2="22" y2="18"/><line x1="22" y1="14" x2="18" y2="18"/></svg>`
+            },
+            'prompt-extractor': {
+                name: 'Prompt Extractor',
+                description: 'Extracts and parses prompt instructions, system messages, and user inputs from the incoming data payload.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/><polyline points="4 11 2 13 4 15"/></svg>`
+            },
+            'queue': {
+                name: 'Queue',
+                description: 'Buffers and processes items sequentially in a first-in-first-out order, managing backpressure and throughput.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`
+            },
+            'cache': {
+                name: 'Cache',
+                description: 'Stores and retrieves data in a fast key-value cache to reduce redundant processing and improve workflow performance.',
+                icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`
             }
         };
 
@@ -7165,6 +7308,13 @@
             }
         }
 
+        // Toggle sidebar sections
+        function toggleSidebarSection(titleElement) {
+            const section = titleElement.parentElement;
+            titleElement.classList.toggle('collapsed');
+            section.classList.toggle('collapsed');
+        }
+
         // Toggle sidebar
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
@@ -8442,6 +8592,71 @@
         function resetZoom() {
             zoom = 1;
             applyZoom();
+        }
+
+        function zoomTo50() {
+            zoom = 0.5;
+            applyZoom();
+        }
+
+        function zoomTo200() {
+            zoom = 2;
+            applyZoom();
+        }
+
+        function zoomToFit() {
+            zoom = 1;
+            offset = { x: 0, y: 0 };
+            applyZoom();
+            applyOffset();
+        }
+
+        function autoLayoutLeftRight() {
+            // Simple left-to-right layout
+            const levels = {};
+            nodes.forEach(node => {
+                if (!levels[node.level]) levels[node.level] = [];
+                levels[node.level].push(node);
+            });
+            
+            const levelKeys = Object.keys(levels).sort((a, b) => parseInt(a) - parseInt(b));
+            let xOffset = 50;
+            
+            levelKeys.forEach(levelKey => {
+                const levelNodes = levels[levelKey];
+                const yOffset = 50;
+                levelNodes.forEach((node, index) => {
+                    node.x = xOffset;
+                    node.y = yOffset + (index * 150);
+                });
+                xOffset += 250;
+            });
+            
+            renderNodes();
+        }
+
+        function autoLayoutTopBottom() {
+            // Simple top-to-bottom layout
+            const levels = {};
+            nodes.forEach(node => {
+                if (!levels[node.level]) levels[node.level] = [];
+                levels[node.level].push(node);
+            });
+            
+            const levelKeys = Object.keys(levels).sort((a, b) => parseInt(a) - parseInt(b));
+            let yOffset = 50;
+            
+            levelKeys.forEach(levelKey => {
+                const levelNodes = levels[levelKey];
+                const xOffset = 50;
+                levelNodes.forEach((node, index) => {
+                    node.x = xOffset + (index * 200);
+                    node.y = yOffset;
+                });
+                yOffset += 200;
+            });
+            
+            renderNodes();
         }
 
         function applyZoom() {
