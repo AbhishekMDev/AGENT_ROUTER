@@ -10,6 +10,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="agent.css">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
 </head>
 
 <body class="bg-gray-900 text-white overflow-x-hidden min-h-screen font-sans" style="scroll-behavior: smooth;">
@@ -18,706 +21,175 @@
 <div class="fixed inset-0 z-0 bg-gradient-to-br from-purple-900/40 via-blue-900/30 to-green-900/40 pointer-events-none"></div>
 
 <!-- NAVIGATION -->
-<nav class="relative z-50 px-4 sm:px-6 py-4">
-  <div class="max-w-6xl mx-auto flex items-center justify-between">
+<nav class="relative z-50 px-4 sm:px-6 lg:px-8 py-4">
+  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
     <a href="index.html" class="flex items-center gap-2">
-      <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
-        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="w-8 h-8 sm:w-10 sm:h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
         </svg>
       </div>
-      <span class="text-white font-bold text-xl">AgentRouter</span>
+      <span class="text-white font-bold text-lg sm:text-xl">AgentRouter</span>
     </a>
-    <a href="philosophy.html" class="text-gray-400 hover:text-white transition-colors">
-      ← Back to Philosophy
+    <a href="philosophy.html" class="text-gray-400 hover:text-white transition-colors text-sm sm:text-base flex items-center gap-1">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+      Back to Philosophy
     </a>
   </div>
 </nav>
 
-<!-- EXECUTIVE HERO -->
-<section class="relative z-20 pt-20 pb-16 px-4 sm:px-6">
-  <div class="max-w-4xl mx-auto text-center">
-    <!-- Clean, stable photo -->
-    <div class="inline-block mb-10 relative">
-      <div class="relative group">
-        <div class="w-36 h-36 mx-auto rounded-full overflow-hidden border-4 border-green-500/50 shadow-xl shadow-green-500/20">
-          <img 
-            id="ceo-photo"
-            src="../Company/person-images/abhishek-roy.jpg" 
-            alt="Abhishek Mishra - CEO & Founder"
-            class="w-full h-full object-cover"
-            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect fill=\'%2322c55e\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=\'80\' fill=\'white\' font-weight=\'bold\'%3EAM%3C/text%3E%3C/svg%3E'"
-          >
-        </div>
-        <!-- Upload Overlay -->
-        <div class="absolute inset-0 bg-black/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer" onclick="document.getElementById('photo-upload').click()">
-          <div class="text-center text-white">
-            <svg class="w-6 h-6 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <p class="text-xs font-semibold">Change</p>
-          </div>
-        </div>
-        <!-- Verified Badge -->
-        <div class="absolute -bottom-1 -right-1 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center border-4 border-gray-900">
-          <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-          </svg>
-        </div>
-      </div>
-      <!-- Hidden File Input -->
-      <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="updateCEOPhoto(event)">
-    </div>
-    
-    <!-- Clean text -->
-    <p class="text-green-400 text-sm font-semibold tracking-[0.3em] uppercase mb-4">Executive Note</p>
-    
-    <h1 class="text-5xl sm:text-6xl font-black tracking-tight text-white">
-      Abhishek Mishra
-    </h1>
-    
-    <p class="text-gray-400 text-lg mt-2">Founder & CEO, AgentRouter</p>
-    
-    <p class="text-gray-500 max-w-xl mx-auto mt-4 leading-relaxed">
-      Building execution systems, not tools. Systems that think, decide, and deliver.
-    </p>
-    
-    <div class="mt-10 w-20 h-px bg-gradient-to-r from-transparent via-green-500 to-transparent mx-auto"></div>
-  </div>
-</section>
-
-<!-- CEO DESK SECTION -->
-<section class="relative z-20 px-4 sm:px-6 pb-24 scroll-reveal">
-  <div class="max-w-4xl mx-auto">
-    <div class="bg-gradient-to-br from-gray-800/40 to-gray-900/40 backdrop-blur-2xl border border-white/10 rounded-3xl p-10 sm:p-12 shadow-2xl shadow-black/20">
+<!-- EXECUTIVE HERO WITH SPLIT LAYOUT -->
+<section class="relative z-20 pt-12 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start">
       
-      <div class="flex items-center gap-3 mb-6">
-        <div class="w-8 h-8 bg-green-500/20 rounded-lg flex items-center justify-center">
-          <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-          </svg>
-        </div>
-        <h2 class="text-xl font-semibold text-white">From the Desk</h2>
-      </div>
-
-      <p class="text-gray-300 leading-relaxed text-lg">
-        Three decades in technology has taught me one thing: the best systems are invisible.
-        They don't demand attention. They don't create work. They simply execute.
-        From writing assembly on 386 processors to orchestrating fleets of autonomous agents, every paradigm shift confirmed the same truth — complexity is the enemy of progress.
-      </p>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10">
-        <div class="group">
-          <div class="flex items-center gap-2 mb-1">
-            <div class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-150 transition-transform"></div>
-            <span class="text-sm font-medium text-white">Execution</span>
-          </div>
-          <p class="text-xs text-gray-500 pl-4">Ship, don't plan</p>
-        </div>
-        <div class="group">
-          <div class="flex items-center gap-2 mb-1">
-            <div class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-150 transition-transform"></div>
-            <span class="text-sm font-medium text-white">Autonomy</span>
-          </div>
-          <p class="text-xs text-gray-500 pl-4">Decentralize decisions</p>
-        </div>
-        <div class="group">
-          <div class="flex items-center gap-2 mb-1">
-            <div class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-150 transition-transform"></div>
-            <span class="text-sm font-medium text-white">Simplicity</span>
-          </div>
-          <p class="text-xs text-gray-500 pl-4">Remove, don't add</p>
-        </div>
-        <div class="group">
-          <div class="flex items-center gap-2 mb-1">
-            <div class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-150 transition-transform"></div>
-            <span class="text-sm font-medium text-white">Outcomes</span>
-          </div>
-          <p class="text-xs text-gray-500 pl-4">Results over activity</p>
-        </div>
-      </div>
-
-      <!-- Experience Badge -->
-      <div class="mt-10 pt-8 border-t border-white/5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-4">
-            <div class="text-center">
-              <p class="text-3xl font-bold text-white">30+</p>
-              <p class="text-xs text-gray-500 uppercase tracking-wider">Years Building</p>
-            </div>
-            <div class="h-10 w-px bg-white/10"></div>
-            <div class="text-center">
-              <p class="text-3xl font-bold text-white">50+</p>
-              <p class="text-xs text-gray-500 uppercase tracking-wider">Teams Scaled</p>
-            </div>
-            <div class="h-10 w-px bg-white/10"></div>
-            <div class="text-center">
-              <p class="text-3xl font-bold text-white">3</p>
-              <p class="text-xs text-gray-500 uppercase tracking-wider">Companies Founded</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- INSIGHTS SECTION -->
-<section class="relative z-20 px-4 sm:px-6 py-20">
-  <div class="max-w-4xl mx-auto">
-    
-    <!-- Blog Post 1 -->
-    <article class="mb-20">
-      <p class="text-xs tracking-widest text-gray-500 uppercase mb-3">Strategic Insight</p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-6">Why We're Betting Everything on Autonomous AI Agents</h2>
-      
-      <div class="flex items-center gap-3 mb-8">
-        <div class="w-10 h-10 rounded-full overflow-hidden border border-green-500/30">
-          <img 
-            src="../Company/person-images/abhishek-roy.jpg" 
-            alt="Abhishek Mishra"
-            class="w-full h-full object-cover"
-            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect fill=\'%2322c55e\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=\'80\' fill=\'white\' font-weight=\'bold\'%3EAM%3C/text%3E%3C/svg%3E'"
-          >
-        </div>
-        <div>
-          <p class="text-white text-sm font-medium">Abhishek Mishra</p>
-          <p class="text-green-400 text-xs">April 15, 2026</p>
-        </div>
-      </div>
-      
-      <div class="space-y-8">
-        <!-- Para 1 with image -->
-        <div class="flex flex-col lg:flex-row gap-6 items-start">
-          <div class="lg:w-2/3">
-            <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
-              In 1996, I watched a team ship a product in six weeks that changed how the industry thought about scale. In 2023, I watched a team of twelve engineers spend six months building what should have been a three-week project. The problem wasn't their skill — it was the tools. They were drowning in dashboards, notifications, and context switching. Three decades of building taught me that talent scales with clarity, not with headcount.
-            </p>
-          </div>
-          <div class="lg:w-1/3 perspective-3d">
-            <div class="card-3d rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+      <!-- LEFT SIDE: ABOUT ME -->
+      <div class="text-center lg:text-left order-1 lg:order-1 relative">
+        <!-- Clean, stable photo -->
+        <div class="inline-block mb-6 sm:mb-8 lg:mb-10 relative z-10">
+          <div class="relative group">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 mx-auto lg:mx-0 rounded-full overflow-hidden border-3 sm:border-4 border-green-500/50 shadow-xl shadow-green-500/20">
               <img 
-                src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&auto=format&fit=crop&q=80" 
-                alt="Multi-agent AI system architecture"
-                class="w-full h-40 object-cover hover:scale-110 transition-transform duration-700"
+                id="ceo-photo"
+                src="" 
+                alt="Abhishek Mishra - CEO & Founder"
+                class="w-full h-full object-cover"
+                style="display:none"
               >
-              <div class="p-3 bg-gray-800/80 backdrop-blur">
-                <p class="text-xs text-green-400 font-medium">Multi-Agent Architecture</p>
+            </div>
+            <!-- Upload Overlay -->
+            <div class="absolute inset-0 bg-black/60 rounded-full opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 flex items-center justify-center cursor-pointer touch-manipulation" onclick="document.getElementById('photo-upload').click()">
+              <div class="text-center text-white">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <p class="text-xs font-semibold">Change</p>
               </div>
             </div>
+            <!-- Verified Badge -->
+            <div class="absolute -bottom-1 -right-1 w-8 h-8 sm:w-10 sm:h-10 bg-green-500 rounded-full flex items-center justify-center border-3 sm:border-4 border-gray-900">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+              </svg>
+            </div>
           </div>
+          <!-- Hidden File Input -->
+          <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="updateCEOPhoto(event)">
         </div>
+        <script>
+          // Immediately load the last uploaded CEO photo from localStorage
+          (function() {
+            var img = document.getElementById('ceo-photo');
+            if (!img) return;
+            var saved = localStorage.getItem('ceoPhoto');
+            if (saved) {
+              img.src = saved;
+            } else {
+              img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect fill='%2322c55e' width='200' height='200'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='80' fill='white' font-weight='bold'%3EAM%3C/text%3E%3C/svg%3E";
+            }
+            img.style.display = '';
+          })();
+        </script>
         
-        <!-- Para 2 with image -->
-        <div class="flex flex-col lg:flex-row-reverse gap-6 items-start">
-          <div class="lg:w-2/3">
-            <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
-              That's when I realized: <strong class="text-white">we don't need better software. We need software that works for us.</strong> Systems that coordinate, execute, and deliver without constant human intervention.
-            </p>
-          </div>
-          <div class="lg:w-1/3 perspective-3d">
-            <div class="card-3d rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=600&auto=format&fit=crop&q=80" 
-                alt="Autonomous AI agents network"
-                class="w-full h-40 object-cover hover:scale-110 transition-transform duration-700"
-              >
-              <div class="p-3 bg-gray-800/80 backdrop-blur">
-                <p class="text-xs text-green-400 font-medium">Autonomous Execution</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Premium 3D Quote Block -->
-        <div class="relative my-12 perspective-3d">
-          <div class="quote-3d bg-gradient-to-br from-gray-800/60 to-gray-900/60 backdrop-blur-xl border border-green-500/20 rounded-2xl p-8 shadow-2xl shadow-green-500/10">
-            <div class="flex items-start gap-4">
-              <div class="quote-icon-3d text-6xl text-green-500/30 font-serif leading-none">"</div>
-              <div class="flex-1">
-                <p class="text-white text-xl font-light leading-relaxed italic">
-                  The companies that win in the next decade won't be the ones with the most AI tools. They'll be the ones with AI systems that can actually execute.
-                </p>
-                <div class="mt-4 flex items-center gap-3">
-                  <div class="h-px w-12 bg-green-500/50"></div>
-                  <span class="text-green-400 text-sm font-medium">Founder's Thesis, 2023 — after 27 years of watching tools fail</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="blog1-extended" class="hidden space-y-8">
-          <!-- Para 3 with image -->
-          <div class="flex flex-col lg:flex-row gap-6 items-start">
-            <div class="lg:w-2/3">
-              <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
-                Today, most AI products are glorified assistants. They generate text, create images, write code — but they stop there. The human still has to take that output, integrate it, deploy it, monitor it, fix it. That's not autonomy. That's just faster typing.
-              </p>
-            </div>
-            <div class="lg:w-1/3 perspective-3d">
-              <div class="card-3d rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=80" 
-                  alt="AI workflow automation"
-                  class="w-full h-40 object-cover hover:scale-110 transition-transform duration-700"
-                >
-                <div class="p-3 bg-gray-800/80 backdrop-blur">
-                  <p class="text-xs text-green-400 font-medium">Workflow Automation</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Para 4 with image -->
-          <div class="flex flex-col lg:flex-row-reverse gap-6 items-start">
-            <div class="lg:w-2/3">
-              <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
-                At AgentRouter, we're building something different. Our multi-agent systems don't just suggest — they act. They don't just analyze — they execute. They don't just respond — they anticipate.
-              </p>
-            </div>
-            <div class="lg:w-1/3 perspective-3d">
-              <div class="card-3d rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&auto=format&fit=crop&q=80" 
-                  alt="Intelligent agent orchestration"
-                  class="w-full h-40 object-cover hover:scale-110 transition-transform duration-700"
-                >
-                <div class="p-3 bg-gray-800/80 backdrop-blur">
-                  <p class="text-xs text-green-400 font-medium">Agent Orchestration</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p class="text-gray-300 leading-relaxed text-base sm:text-lg max-w-3xl">
-            This isn't science fiction. Teams using AgentRouter are shipping 10x faster, not because they're working harder, but because they've removed the dependency bottleneck. Humans set the direction. AI handles the execution.
-          </p>
-        </div>
-      </div>
-
-      <button onclick="toggleBlog('blog1')" class="mt-8 inline-flex items-center gap-2 text-green-400 hover:text-green-300 text-sm font-medium transition-colors">
-        <span id="blog1-btn-text">Read more</span>
-        <svg id="blog1-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-        </svg>
-      </button>
-    </article>
-
-    <!-- Blog Post 2 -->
-    <article class="mb-20">
-      <p class="text-xs tracking-widest text-gray-500 uppercase mb-3">Vision</p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-6">The Death of the Dashboard</h2>
-      
-      <div class="flex items-center gap-3 mb-8">
-        <div class="w-10 h-10 rounded-full overflow-hidden border border-green-500/30">
-          <img 
-            src="../Company/person-images/abhishek-roy.jpg" 
-            alt="Abhishek Mishra"
-            class="w-full h-full object-cover"
-            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect fill=\'%2322c55e\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=\'80\' fill=\'white\' font-weight=\'bold\'%3EAM%3C/text%3E%3C/svg%3E'"
-          >
-        </div>
-        <div>
-          <p class="text-white text-sm font-medium">Abhishek Mishra</p>
-          <p class="text-green-400 text-xs">March 28, 2026</p>
-        </div>
-      </div>
-      
-      <div class="space-y-8">
-        <!-- Para with image -->
-        <div class="flex flex-col lg:flex-row gap-6 items-start">
-          <div class="lg:w-2/3">
-            <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
-              Here's a controversial take from someone who built monitoring systems in the dot-com era: if your AI system needs a dashboard, it's probably failing. We've been trained to believe visibility equals control. More charts, more metrics, more graphs. I've seen this movie three times — mainframes, client-server, cloud — and every time, the winners were the teams who trusted their systems to run autonomously.
-            </p>
-          </div>
-          <div class="lg:w-1/3 perspective-3d">
-            <div class="card-3d rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&auto=format&fit=crop&q=80" 
-                alt="Invisible AI systems"
-                class="w-full h-40 object-cover hover:scale-110 transition-transform duration-700"
-              >
-              <div class="p-3 bg-gray-800/80 backdrop-blur">
-                <p class="text-xs text-green-400 font-medium">Invisible Infrastructure</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <!-- Clean text -->
+        <p class="text-green-400 text-xs sm:text-sm font-semibold tracking-[0.2em] sm:tracking-[0.3em] uppercase mb-3 sm:mb-4 relative z-10">About Me</p>
         
-        <!-- 3D Quote -->
-        <div class="perspective-3d my-10">
-          <div class="quote-3d bg-gradient-to-br from-red-500/10 to-orange-500/5 backdrop-blur-xl border border-red-500/20 rounded-2xl p-8 shadow-2xl">
-            <div class="flex items-start gap-4">
-              <div class="quote-icon-3d text-6xl text-red-500/30 font-serif leading-none">"</div>
-              <div class="flex-1">
-                <p class="text-white text-xl font-light leading-relaxed italic">
-                  Dashboards are a symptom of a deeper problem: <span class="text-red-400 font-medium">systems that can't be trusted to work on their own.</span>
-                </p>
-                <div class="mt-4 flex items-center gap-3">
-                  <div class="h-px w-12 bg-red-500/50"></div>
-                  <span class="text-red-400 text-sm font-medium">The Invisible AI Manifesto</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="blog2-extended" class="hidden space-y-8">
-          <!-- Para with image -->
-          <div class="flex flex-col lg:flex-row-reverse gap-6 items-start">
-            <div class="lg:w-2/3">
-              <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
-                The best technology is invisible. You don't monitor your email client. You don't dashboard your GPS. They just work. When they don't, you abandon them immediately.
-              </p>
-            </div>
-            <div class="lg:w-1/3 perspective-3d">
-              <div class="card-3d rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80" 
-                  alt="Seamless technology integration"
-                  class="w-full h-40 object-cover hover:scale-110 transition-transform duration-700"
-                >
-                <div class="p-3 bg-gray-800/80 backdrop-blur">
-                  <p class="text-xs text-green-400 font-medium">Seamless Integration</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p class="text-gray-300 leading-relaxed text-base sm:text-lg max-w-3xl">
-            That's our standard at AgentRouter. If our multi-agent systems need constant supervision, we've failed. If they produce insights but not actions, we've failed. The future belongs to systems so reliable, so autonomous, that you forget they're there.
-          </p>
-        </div>
-      </div>
-
-      <button onclick="toggleBlog('blog2')" class="mt-8 inline-flex items-center gap-2 text-green-400 hover:text-green-300 text-sm font-medium transition-colors">
-        <span id="blog2-btn-text">Read more</span>
-        <svg id="blog2-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-        </svg>
-      </button>
-    </article>
-
-    <!-- Blog Post 3 -->
-    <article class="mb-20">
-      <p class="text-xs tracking-widest text-gray-500 uppercase mb-3">Architecture</p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-6">Building for 2030</h2>
-      
-      <div class="flex items-center gap-3 mb-8">
-        <div class="w-10 h-10 rounded-full overflow-hidden border border-green-500/30">
-          <img 
-            src="../Company/person-images/abhishek-roy.jpg" 
-            alt="Abhishek Mishra"
-            class="w-full h-full object-cover"
-            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect fill=\'%2322c55e\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=\'80\' fill=\'white\' font-weight=\'bold\'%3EAM%3C/text%3E%3C/svg%3E'"
-          >
-        </div>
-        <div>
-          <p class="text-white text-sm font-medium">Abhishek Mishra</p>
-          <p class="text-green-400 text-xs">March 10, 2026</p>
-        </div>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white mb-3 sm:mb-4 relative z-10">
+          Abhishek Mishra
+        </h1>
+        
+        <p class="text-gray-400 text-base sm:text-lg mt-1 sm:mt-2 mb-4 sm:mb-6 relative z-10">Founder & CEO, AgentRouter</p>
+        
+        <p class="text-gray-500 max-w-md sm:max-w-xl lg:max-w-none mx-auto lg:mx-0 mt-2 sm:mt-4 leading-relaxed text-base sm:text-lg relative z-10">
+          Building execution systems, not tools. Systems that think, decide, and deliver.
+        </p>
+        
+        <div class="mt-6 sm:mt-8 w-16 sm:w-20 h-px bg-gradient-to-r from-transparent via-green-500 to-transparent mx-auto lg:mx-0 relative z-10"></div>
       </div>
       
-      <div class="space-y-8">
-        <!-- Para with image -->
-        <div class="flex flex-col lg:flex-row gap-6 items-start">
-          <div class="lg:w-2/3">
-            <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
-              Every AI startup claims to be building for the future. But most are solving yesterday's problems with today's technology. I've lived through three platform shifts — desktop to web, web to mobile, mobile to cloud — and the same pattern repeats: incumbents optimize the old world while insurgents build the new one. The gap between "AI that helps" and "AI that works" is the same gap that separated AltaVista from Google, or BlackBerry from the iPhone. It's not about features. It's about architecture.
-            </p>
-          </div>
-          <div class="lg:w-1/3 perspective-3d">
-            <div class="card-3d rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&auto=format&fit=crop&q=80" 
-                alt="Future of AI architecture"
-                class="w-full h-40 object-cover hover:scale-110 transition-transform duration-700"
-              >
-              <div class="p-3 bg-gray-800/80 backdrop-blur">
-                <p class="text-xs text-green-400 font-medium">2030 Architecture</p>
-              </div>
+      <!-- RIGHT SIDE: FROM THE DESK -->
+      <div class="scroll-reveal order-2 lg:order-2">
+        <div class="bg-gradient-to-br from-gray-800/40 to-gray-900/40 backdrop-blur-2xl border border-white/10 rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 shadow-2xl shadow-black/20">
+          
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-8 h-8 bg-green-500/20 rounded-lg flex items-center justify-center">
+              <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
             </div>
-          </div>
-        </div>
-
-        <!-- 3D Quote -->
-        <div class="perspective-3d my-10">
-          <div class="quote-3d bg-gradient-to-br from-blue-500/10 to-cyan-500/5 backdrop-blur-xl border border-blue-500/20 rounded-2xl p-8 shadow-2xl">
-            <div class="flex items-start gap-4">
-              <div class="quote-icon-3d text-6xl text-blue-500/30 font-serif leading-none">"</div>
-              <div class="flex-1">
-                <p class="text-white text-xl font-light leading-relaxed italic">
-                  We're optimizing for a world where <span class="text-blue-400 font-medium">AI agents are first-class workers.</span> Not tools. Workers.
-                </p>
-                <div class="mt-4 flex items-center gap-3">
-                  <div class="h-px w-12 bg-blue-500/50"></div>
-                  <span class="text-blue-400 text-sm font-medium">Vision 2030</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="blog3-extended" class="hidden space-y-8">
-          <!-- Para with image -->
-          <div class="flex flex-col lg:flex-row-reverse gap-6 items-start">
-            <div class="lg:w-2/3">
-              <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
-                This requires a fundamentally different architecture. Most AI systems are built as layers on top of existing workflows. We're building AI as the foundation of new workflows. Our multi-agent routing system, agent orchestration, and execution engine are designed from the ground up for autonomy.
-              </p>
-            </div>
-            <div class="lg:w-1/3 perspective-3d">
-              <div class="card-3d rounded-xl overflow-hidden border border-white/10 shadow-2xl">
-                <img 
-                  src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=600&auto=format&fit=crop&q=80" 
-                  alt="Distributed agent architecture"
-                  class="w-full h-40 object-cover hover:scale-110 transition-transform duration-700"
-                >
-                <div class="p-3 bg-gray-800/80 backdrop-blur">
-                  <p class="text-xs text-green-400 font-medium">Distributed Agents</p>
-                </div>
-              </div>
-            </div>
+            <h2 class="text-xl font-semibold text-white">From the Desk</h2>
           </div>
 
-          <p class="text-gray-300 leading-relaxed text-base sm:text-lg max-w-3xl">
-            The companies that will dominate 2030 aren't the ones with the best chatbots. They're the ones that figured out how to distribute execution intelligently, maintain quality at scale, and build trust through reliable multi-agent systems.
+          <p class="text-gray-300 leading-relaxed text-base sm:text-lg mb-6 sm:mb-8">
+            Three decades in technology has taught me one thing: the best systems are invisible.
+            They don't demand attention. They don't create work. They simply execute.
+            From writing assembly on 386 processors to orchestrating fleets of autonomous agents, every paradigm shift confirmed the same truth — complexity is the enemy of progress.
           </p>
-        </div>
-      </div>
 
-      <button onclick="toggleBlog('blog3')" class="mt-8 inline-flex items-center gap-2 text-green-400 hover:text-green-300 text-sm font-medium transition-colors">
-        <span id="blog3-btn-text">Read more</span>
-        <svg id="blog3-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-        </svg>
-      </button>
-    </article>
-
-  </div>
-</section>
-
-<!-- CEO CLOSING STRIP WITH ANIMATION -->
-<section class="relative z-20 py-32 overflow-hidden">
-  <div class="absolute inset-0 flex items-center justify-center">
-    <div class="w-[800px] h-[800px] bg-green-500/5 rounded-full blur-3xl animate-pulse-slow"></div>
-  </div>
-  
-  <div class="max-w-4xl mx-auto text-center px-4 relative">
-    <!-- Animated lines -->
-    <div class="flex items-center justify-center gap-4 mb-12">
-      <div class="h-px w-24 bg-gradient-to-r from-transparent via-green-500/50 to-transparent animate-expand"></div>
-      <div class="w-3 h-3 bg-green-500 rounded-full animate-ping-slow"></div>
-      <div class="h-px w-24 bg-gradient-to-r from-transparent via-green-500/50 to-transparent animate-expand"></div>
-    </div>
-    
-    <!-- Animated text reveal -->
-    <div class="space-y-4">
-      <p class="text-2xl sm:text-3xl font-light text-gray-400 animate-text-reveal">
-        We are not building tools.
-      </p>
-      <p class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight animate-text-reveal-delayed">
-        <span class="bg-gradient-to-r from-green-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent animate-gradient">
-          We are building
-        </span>
-      </p>
-      <p class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight animate-text-reveal-delayed-2">
-        <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent animate-gradient-slow">
-          execution systems.
-        </span>
-      </p>
-    </div>
-    
-    <!-- Floating particles -->
-    <div class="absolute inset-0 pointer-events-none overflow-hidden">
-      <div class="particle particle-1"></div>
-      <div class="particle particle-2"></div>
-      <div class="particle particle-3"></div>
-      <div class="particle particle-4"></div>
-      <div class="particle particle-5"></div>
-    </div>
-  </div>
-</section>
-
-<!-- REAL-WORLD INSIGHTS (OpenAI-style) -->
-<section class="relative z-20 px-4 sm:px-6 py-24">
-  <div class="max-w-5xl mx-auto">
-    <div class="text-center mb-16">
-      <p class="text-xs tracking-[0.3em] text-green-400 uppercase mb-4">Industry Perspectives</p>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Insights from Leaders</h2>
-    </div>
-
-    <!-- Quote 1: Sam Altman -->
-    <div class="mb-12 bg-gradient-to-br from-gray-800/40 to-gray-900/40 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:border-green-500/30 transition-all duration-500">
-      <div class="flex flex-col md:flex-row gap-6 items-start">
-        <div class="flex-shrink-0">
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Sam_Altman_%28cropped%29.jpg/220px-Sam_Altman_%28cropped%29.jpg" 
-            alt="Sam Altman"
-            class="w-20 h-20 rounded-2xl object-cover border-2 border-white/20"
-          >
-        </div>
-        <div class="flex-1">
-          <div class="flex items-center gap-2 mb-4">
-            <h3 class="text-white font-semibold">Sam Altman</h3>
-            <span class="text-gray-500 text-sm">• CEO, OpenAI</span>
+          <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 mt-6 sm:mt-10">
+            <div class="group">
+              <div class="flex items-center gap-2 mb-1">
+                <div class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-150 transition-transform"></div>
+                <span class="text-sm font-medium text-white">Execution</span>
+              </div>
+              <p class="text-xs text-gray-500 pl-4">Ship, don't plan</p>
+            </div>
+            <div class="group">
+              <div class="flex items-center gap-2 mb-1">
+                <div class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-150 transition-transform"></div>
+                <span class="text-sm font-medium text-white">Autonomy</span>
+              </div>
+              <p class="text-xs text-gray-500 pl-4">Decentralize decisions</p>
+            </div>
+            <div class="group">
+              <div class="flex items-center gap-2 mb-1">
+                <div class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-150 transition-transform"></div>
+                <span class="text-sm font-medium text-white">Simplicity</span>
+              </div>
+              <p class="text-xs text-gray-500 pl-4">Remove, don't add</p>
+            </div>
+            <div class="group">
+              <div class="flex items-center gap-2 mb-1">
+                <div class="w-2 h-2 bg-green-500 rounded-full group-hover:scale-150 transition-transform"></div>
+                <span class="text-sm font-medium text-white">Outcomes</span>
+              </div>
+              <p class="text-xs text-gray-500 pl-4">Results over activity</p>
+            </div>
           </div>
-          <blockquote class="text-gray-300 text-lg leading-relaxed mb-4">
-            "The most important thing about AI systems is that they should be able to reason, plan, and execute autonomously. We're moving from tools that assist to systems that can actually get work done."
-          </blockquote>
-          <p class="text-green-400 text-sm font-medium">On AI Autonomy, 2023</p>
-        </div>
-      </div>
-    </div>
 
-    <!-- Quote 2: Jensen Huang -->
-    <div class="mb-12 bg-gradient-to-br from-gray-800/40 to-gray-900/40 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:border-green-500/30 transition-all duration-500">
-      <div class="flex flex-col md:flex-row gap-6 items-start">
-        <div class="flex-shrink-0">
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Jensen_Huang_GTC_Taiwan_2024_%28cropped%29.jpg/220px-Jensen_Huang_GTC_Taiwan_2024_%28cropped%29.jpg" 
-            alt="Jensen Huang"
-            class="w-20 h-20 rounded-2xl object-cover border-2 border-white/20"
-          >
-        </div>
-        <div class="flex-1">
-          <div class="flex items-center gap-2 mb-4">
-            <h3 class="text-white font-semibold">Jensen Huang</h3>
-            <span class="text-gray-500 text-sm">• CEO, NVIDIA</span>
+          <!-- Experience Badge -->
+          <div class="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-white/5">
+            <div class="flex flex-row items-center justify-center gap-4 sm:gap-6">
+              <div class="text-center flex-1">
+                <p class="text-xl sm:text-2xl lg:text-3xl font-bold text-white">30+</p>
+                <p class="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Years Building</p>
+              </div>
+              <div class="h-8 sm:h-10 w-px bg-white/10"></div>
+              <div class="text-center flex-1">
+                <p class="text-xl sm:text-2xl lg:text-3xl font-bold text-white">50+</p>
+                <p class="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Teams Scaled</p>
+              </div>
+              <div class="h-8 sm:h-10 w-px bg-white/10"></div>
+              <div class="text-center flex-1">
+                <p class="text-xl sm:text-2xl lg:text-3xl font-bold text-white">3</p>
+                <p class="text-[10px] sm:text-xs text-gray-500 uppercase tracking-wider">Companies Founded</p>
+              </div>
+            </div>
           </div>
-          <blockquote class="text-gray-300 text-lg leading-relaxed mb-4">
-            "The future of computing is not just about faster chips. It's about building systems that can learn, reason, and execute complex tasks without human intervention."
-          </blockquote>
-          <p class="text-green-400 text-sm font-medium">On Computing Infrastructure, 2024</p>
-        </div>
-      </div>
-    </div>
 
-    <!-- Quote 3: Satya Nadella -->
-    <div class="mb-12 bg-gradient-to-br from-gray-800/40 to-gray-900/40 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:border-green-500/30 transition-all duration-500">
-      <div class="flex flex-col md:flex-row gap-6 items-start">
-        <div class="flex-shrink-0">
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Satya_Nadella_in_2015.jpg/220px-Satya_Nadella_in_2015.jpg" 
-            alt="Satya Nadella"
-            class="w-20 h-20 rounded-2xl object-cover border-2 border-white/20"
-          >
-        </div>
-        <div class="flex-1">
-          <div class="flex items-center gap-2 mb-4">
-            <h3 class="text-white font-semibold">Satya Nadella</h3>
-            <span class="text-gray-500 text-sm">• CEO, Microsoft</span>
-          </div>
-          <blockquote class="text-gray-300 text-lg leading-relaxed mb-4">
-            "We're not just building AI assistants. We're building copilots that can work alongside humans, understand context, and execute complex workflows autonomously."
-          </blockquote>
-          <p class="text-green-400 text-sm font-medium">On AI Copilots, 2023</p>
         </div>
       </div>
-    </div>
-
-    <!-- Quote 4: Andrej Karpathy -->
-    <div class="mb-12 bg-gradient-to-br from-gray-800/40 to-gray-900/40 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:border-green-500/30 transition-all duration-500">
-      <div class="flex flex-col md:flex-row gap-6 items-start">
-        <div class="flex-shrink-0">
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Andrej_Karpathy_%28cropped%29.jpg/220px-Andrej_Karpathy_%28cropped%29.jpg" 
-            alt="Andrej Karpathy"
-            class="w-20 h-20 rounded-2xl object-cover border-2 border-white/20"
-          >
-        </div>
-        <div class="flex-1">
-          <div class="flex items-center gap-2 mb-4">
-            <h3 class="text-white font-semibold">Andrej Karpathy</h3>
-            <span class="text-gray-500 text-sm">• Former AI Director, Tesla</span>
-          </div>
-          <blockquote class="text-gray-300 text-lg leading-relaxed mb-4">
-            "The next phase of AI is about building systems that can operate autonomously in the real world. Software 2.0 is about data-driven systems that can learn and execute without explicit programming."
-          </blockquote>
-          <p class="text-green-400 text-sm font-medium">On Software 2.0, 2022</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Quote 5: Ilya Sutskever -->
-    <div class="bg-gradient-to-br from-gray-800/40 to-gray-900/40 backdrop-blur-xl border border-white/10 rounded-3xl p-8 hover:border-green-500/30 transition-all duration-500">
-      <div class="flex flex-col md:flex-row gap-6 items-start">
-        <div class="flex-shrink-0">
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Ilya_Sutskever_Toronto_2013.jpg/220px-Ilya_Sutskever_Toronto_2013.jpg" 
-            alt="Ilya Sutskever"
-            class="w-20 h-20 rounded-2xl object-cover border-2 border-white/20"
-            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 200 200\'%3E%3Crect fill=\'%2322c55e\' width=\'200\' height=\'200\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-family=\'Arial\' font-size=\'60\' fill=\'white\' font-weight=\'bold\'%3EIS%3C/text%3E%3C/svg%3E'"
-          >
-        </div>
-        <div class="flex-1">
-          <div class="flex items-center gap-2 mb-4">
-            <h3 class="text-white font-semibold">Ilya Sutskever</h3>
-            <span class="text-gray-500 text-sm">• Co-founder, SSI / Former Chief Scientist, OpenAI</span>
-          </div>
-          <blockquote class="text-gray-300 text-lg leading-relaxed mb-4">
-            "Superintelligence is not just about building smarter models. It's about building systems that can reason, reflect, and improve themselves safely. The path to truly autonomous AI requires us to rethink everything about how we architect intelligence."
-          </blockquote>
-          <p class="text-green-400 text-sm font-medium">On Safe Superintelligence, 2025</p>
-        </div>
-      </div>
+      
     </div>
   </div>
 </section>
 
-<!-- POSITIONING LINE -->
-<section class="relative z-20 pb-24 scroll-reveal">
-  <div class="max-w-4xl mx-auto text-center px-4">
-    <div class="flex items-center justify-center gap-4 mb-8">
-      <div class="h-px w-16 bg-gradient-to-r from-transparent to-green-500/30"></div>
-      <div class="w-1.5 h-1.5 bg-green-500/50 rounded-full"></div>
-      <div class="h-px w-16 bg-gradient-to-l from-transparent to-green-500/30"></div>
-    </div>
-    <p class="text-gray-500 text-sm uppercase tracking-[0.2em]">
-      AgentRouter is not software. It is execution infrastructure.
-    </p>
-  </div>
-</section>
 
-<!-- NEWSLETTER SUBSCRIBE -->
-<section class="relative z-20 px-4 sm:px-6 py-20">
-  <div class="max-w-3xl mx-auto">
-    <div class="bg-gradient-to-br from-gray-800/50 to-gray-900/50 backdrop-blur-2xl border border-green-500/20 rounded-3xl p-10 sm:p-14 text-center shadow-2xl shadow-green-500/5">
-      <div class="inline-flex items-center justify-center w-14 h-14 bg-green-500/20 rounded-2xl mb-6">
-        <svg class="w-7 h-7 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-        </svg>
-      </div>
-      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">The Execution Brief</h2>
-      <p class="text-gray-400 text-lg max-w-lg mx-auto mb-8">
-        Weekly dispatches from 30 years of building technology. No hype. No dashboards. Just what works.
-      </p>
-      <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="event.preventDefault(); showNotification('Subscribed! Welcome to The Execution Brief.', 'success');">
-        <input
-          type="email"
-          placeholder="your@email.com"
-          required
-          class="flex-1 px-5 py-3.5 bg-gray-900/80 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-green-500/50 focus:ring-2 focus:ring-green-500/10 transition-all"
-        >
-        <button
-          type="submit"
-          class="px-7 py-3.5 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold rounded-xl hover:from-green-400 hover:to-emerald-500 transition-all shadow-lg shadow-green-500/20 hover:shadow-green-500/30 hover:-translate-y-0.5"
-        >
-          Subscribe
-        </button>
-      </form>
-      <p class="text-gray-600 text-xs mt-5">Unsubscribe anytime. No spam — I respect your inbox like I respect clean architecture.</p>
-    </div>
-  </div>
-</section>
 
 <!-- Copyright Footer -->
-<footer class="text-center py-8">
-  <p class="text-gray-500 text-sm">© 2026 AgentRouter Inc.</p>
+<footer class="text-center py-6 sm:py-8 px-4">
+  <p class="text-gray-500 text-xs sm:text-sm">© 2026 AgentRouter Inc.</p>
 </footer>
 
 <style>
@@ -748,9 +220,73 @@
     }
   }
 
+  @keyframes textReveal {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes textRevealDelayed {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes textRevealDelayed2 {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes textRevealDelayed3 {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
   .animate-fade-up {
     opacity: 0;
     animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-text-reveal {
+    opacity: 0;
+    animation: textReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-text-reveal-delayed {
+    opacity: 0;
+    animation: textRevealDelayed 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  }
+
+  .animate-text-reveal-delayed-2 {
+    opacity: 0;
+    animation: textRevealDelayed2 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  }
+
+  .animate-text-reveal-delayed-3 {
+    opacity: 0;
+    animation: textRevealDelayed3 1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
   }
 
   @keyframes pingSlow {
@@ -897,20 +433,6 @@
     transform: translateZ(60px) scale(1.1);
   }
 
-  /* Floating animation for cards */
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0) rotateY(0deg) rotateX(0deg);
-    }
-    50% {
-      transform: translateY(-10px) rotateY(2deg) rotateX(-2deg);
-    }
-  }
-
-  .card-3d.float-animation {
-    animation: float 6s ease-in-out infinite;
-  }
-
   /* Glow effect on hover */
   .card-3d::after {
     content: '';
@@ -959,6 +481,64 @@
 
   .card-3d:hover img {
     transform: scale(1.15);
+  }
+
+  /* Touch-friendly utilities */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Border width utility */
+  .border-3 {
+    border-width: 3px;
+  }
+
+  /* Responsive typography improvements */
+  @media (max-width: 640px) {
+    .quote-mark {
+      font-size: 2.5rem;
+    }
+    
+    /* Disable 3D tilt on mobile for better scroll performance */
+    .card-3d,
+    .quote-3d {
+      transform: none !important;
+    }
+    
+    .card-3d:hover,
+    .quote-3d:hover {
+      transform: none !important;
+    }
+  }
+
+  /* Reduce motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* Improve form elements on mobile */
+  input, button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Better spacing for small screens */
+  @media (max-width: 380px) {
+    .grid-cols-2 {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* Quote block enhancements */
@@ -1023,15 +603,6 @@
     0%, 100% { transform: translateX(0); }
     10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
     20%, 40%, 60%, 80% { transform: translateX(5px); }
-  }
-
-  /* Card 9: Float */
-  .card-float {
-    animation: float 3s ease-in-out infinite;
-  }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
   }
 
   /* Card 14: Ripple */
@@ -1142,27 +713,6 @@
     animation: gradient 5s ease infinite;
   }
 
-  /* Floating Particles */
-  .particle {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: rgba(34, 197, 94, 0.5);
-    border-radius: 50%;
-    animation: particleFloat 10s infinite;
-  }
-  .particle-1 { left: 10%; animation-delay: 0s; }
-  .particle-2 { left: 30%; animation-delay: 2s; }
-  .particle-3 { left: 50%; animation-delay: 4s; }
-  .particle-4 { left: 70%; animation-delay: 6s; }
-  .particle-5 { left: 90%; animation-delay: 8s; }
-
-  @keyframes particleFloat {
-    0%, 100% { transform: translateY(100px) scale(0); opacity: 0; }
-    10% { opacity: 1; }
-    90% { opacity: 1; }
-    100% { transform: translateY(-100px) scale(1); opacity: 0; }
-  }
 </style>
 
 <script src="agent.js"></script>
@@ -1228,15 +778,11 @@
     reader.readAsDataURL(file);
   }
 
-  // Load saved photo from localStorage on page load
+  // Load saved photo from localStorage on page load (for blog photos)
   window.addEventListener('DOMContentLoaded', function() {
     const savedPhoto = localStorage.getItem('ceoPhoto');
     if (savedPhoto) {
-      const ceoPhoto = document.getElementById('ceo-photo');
-      if (ceoPhoto) {
-        ceoPhoto.src = savedPhoto;
-      }
-      
+      // CEO photo is already handled by inline script above
       const blogPhotos = document.querySelectorAll('article img[alt="Abhishek Mishra"]');
       blogPhotos.forEach(photo => {
         photo.src = savedPhoto;
@@ -1283,71 +829,76 @@
       articleObserver.observe(article);
     });
 
-    // 3D Tilt Effect for Cards
-    const cards3D = document.querySelectorAll('.card-3d');
+    // 3D Tilt Effect for Cards - only on non-touch devices
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     
-    cards3D.forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-        
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
-      });
+    if (!isTouchDevice) {
+      const cards3D = document.querySelectorAll('.card-3d');
       
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+      cards3D.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = (y - centerY) / 10;
+          const rotateY = (centerX - x) / 10;
+          
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+        });
+        
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+        });
       });
-    });
 
-    // 3D Tilt for Quotes
-    const quotes3D = document.querySelectorAll('.quote-3d');
-    
-    quotes3D.forEach(quote => {
-      quote.addEventListener('mousemove', (e) => {
-        const rect = quote.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 20;
-        const rotateY = (centerX - x) / 20;
-        
-        quote.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(30px) scale(1.02)`;
-      });
+      // 3D Tilt for Quotes
+      const quotes3D = document.querySelectorAll('.quote-3d');
       
-      quote.addEventListener('mouseleave', () => {
-        quote.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0) scale(1)';
+      quotes3D.forEach(quote => {
+        quote.addEventListener('mousemove', (e) => {
+          const rect = quote.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = (y - centerY) / 20;
+          const rotateY = (centerX - x) / 20;
+          
+          quote.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(30px) scale(1.02)`;
+        });
+        
+        quote.addEventListener('mouseleave', () => {
+          quote.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0) scale(1)';
+        });
       });
-    });
+    }
   });
 
-  // Notification system
+  // Notification system - mobile friendly
   function showNotification(message, type = 'info') {
+    const isMobile = window.innerWidth < 640;
     const notification = document.createElement('div');
     notification.textContent = message;
     notification.style.cssText = `
       position: fixed;
-      top: 100px;
-      right: 30px;
-      padding: 16px 24px;
+      ${isMobile ? 'top: 20px; left: 16px; right: 16px;' : 'top: 100px; right: 30px; max-width: 400px;'}
+      padding: ${isMobile ? '12px 16px' : '16px 24px'};
       background: ${type === 'success' ? 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)' : 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)'};
       color: white;
-      border-radius: 12px;
+      border-radius: ${isMobile ? '10px' : '12px'};
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
       z-index: 10000;
       font-weight: 600;
-      font-size: 15px;
+      font-size: ${isMobile ? '14px' : '15px'};
       animation: fadeIn 0.3s ease-out;
       backdrop-filter: blur(10px);
+      text-align: center;
     `;
     
     document.body.appendChild(notification);
@@ -1356,7 +907,7 @@
       notification.style.opacity = '0';
       notification.style.transition = 'opacity 0.3s ease';
       setTimeout(() => notification.remove(), 300);
-    }, 2000);
+    }, 2500);
   }
 </script>
 
